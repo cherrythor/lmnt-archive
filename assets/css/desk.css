@@ -151,7 +151,7 @@
 .dk-hall .pager-dots button { width: 6px; height: 6px; border-radius: 3px; background: #4A4A4A; }
 .dk-hall .pager-dots button[aria-current="true"] { width: 24px; background: var(--fg); }
 
-/* Awards cards: picture on top, award + winning projects underneath (PORTO ROCHA office cards) */
+/* Awards cards — PORTO ROCHA news-card form, picture first */
 .dk-cap { align-items: center; }
 .dk-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; letter-spacing: 0; }
 .dk-switch input { position: absolute; opacity: 0; pointer-events: none; }
@@ -159,16 +159,32 @@
 .dk-switch-track span { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #4A4A4A; transition: transform .25s ease, background .2s ease; }
 .dk-switch input:checked + .dk-switch-track span { transform: translateX(24px); background: var(--fg); }
 .dk-switch input:focus-visible + .dk-switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dk-wins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--gap); padding: 0 var(--gap) var(--gap); }
-.dk-win { display: flex; flex-direction: column; gap: var(--gap); }
-.dk-win-img { aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #262626; }
+.dk-wins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--gap); padding: 0 var(--gap) var(--gap); align-items: start; }
+.dk-win { padding: 16px 16px 20px; border-radius: 10px; background: #1F1F1F; }
+.dk-win-img { aspect-ratio: 4 / 3; margin-bottom: 16px; border-radius: 8px; overflow: hidden; background: #262626; }
 .dk-win-img a, .dk-win-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dk-win-info { flex: 1; display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 8px; background: #1F1F1F; }
-.dk-win-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.dk-win-meta { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; color: var(--mute); }
+.dk-win-icon { flex: none; width: 20px; height: 20px; border-radius: 5px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
 .dk-win-icon img { width: 100%; height: 100%; display: block; }
-.dk-win-icon .letter { font-size: 22px; line-height: 1; font-weight: 500; }
-.dk-win-text { min-width: 0; }
-.dk-win-name { margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
-.dk-win-text p.dk-mute { margin: 0; line-height: 1.4; }
-.dk-win-list { list-style: none; margin: 0; padding: 0; line-height: 1.5; }
-.dk-win a:hover span, .dk-win-name a:hover { color: var(--accent); }
+.dk-win-icon .letter { font-size: 11px; line-height: 1; font-weight: 500; }
+.dk-win-title { margin: 0; font-size: 23px; line-height: 27px; font-weight: 400; }
+.dk-win-text { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--mute); }
+.dk-win-text p { margin: 0; }
+.dk-win-text a { color: var(--fg); }
+.dk-win a:hover { color: var(--accent); }
+
+/* Blog pill and mobile jump buttons */
+.dk-jump { display: none; }
+@media (max-width: 900px) {
+  /* Phones: the archive and awards come first, the record list after them (PORTO ROCHA mobile). */
+  .dk-nav { display: contents; }
+  .dk-top { order: 0; height: auto; padding: var(--gap); gap: 32px; }
+  .dk-mid { padding: 24px 0 0; gap: 20px; }
+  .dk-jump { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .dk-main { order: 1; flex: none; width: 100%; }
+  .dk-rooms { order: 2; padding: 0 var(--gap); scroll-margin-top: 8px; }
+  .dk-cards { order: 3; max-height: none; overflow: visible; padding: 0 var(--gap) var(--gap); }
+  .dk-ring-panel { height: 72vh; min-height: 380px; }
+  .dk-wins-grid { grid-template-columns: 1fr; }
+  .dk-cap { font-size: 19px; }
+}

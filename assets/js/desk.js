@@ -155,6 +155,11 @@
     }
     function pic(r) { return r && r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : ''; }
     function linkOpen(r, inner) { return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }
+    // One card each, like PORTO ROCHA's news cards: picture on top, then a grey line, a title and grey text.
+    function card(img, meta, title, text) {
+      return '<article class="dk-win">' + (img ? '<div class="dk-win-img">' + img + '</div>' : '') +
+        '<p class="dk-win-meta">' + meta + '</p><h3 class="dk-win-title">' + title + '</h3>' + (text ? '<div class="dk-win-text">' + text + '</div>' : '') + '</article>';
+    }
     function byAward() {
       var fams = L.config.awards.map(function (a) {
         return { a: a, list: wins.filter(function (r) { return a.match.test(r.source); }) };
@@ -162,25 +167,19 @@
       fams.sort(function (x, y) { return L.sortKey(x.list[0].date) < L.sortKey(y.list[0].date) ? 1 : -1; });
       return fams.map(function (f) {
         var lead = f.list.filter(function (r) { return r.img; })[0];
-        return '<article class="dk-win">' +
-          '<div class="dk-win-img">' + (lead ? linkOpen(lead, pic(lead)) : '') + '</div>' +
-          '<div class="dk-win-info">' + icon(f.a) +
-            '<div class="dk-win-text"><p class="dk-win-name">' + esc(f.a.name) + ' <span class="room-count">' + f.list.length + '</span></p>' +
-            '<ul class="dk-win-list">' + f.list.map(function (r) {
-              var line = L.awardLine(r).split(' · ');
-              return '<li>' + linkOpen(r, '<span>' + esc(L.projectName(r)) + '</span>') + '<span class="dk-mute"> · ' + esc(line[0]) + (line[1] ? ' · ' + esc(line[1]) : '') + '</span></li>';
-            }).join('') + '</ul></div></div></article>';
+        return card(lead ? linkOpen(lead, pic(lead)) : '',
+          icon(f.a) + esc(f.a.eyebrow || '') ,
+          esc(f.a.name) + ' <span class="room-count">' + f.list.length + '</span>',
+          f.list.map(function (r) {
+            return '<p>' + linkOpen(r, esc(L.projectName(r))) + ' · ' + esc(L.awardLine(r).split(' · ')[0]) + '</p>';
+          }).join(''));
       }).join('');
     }
     function latest() {
       return wins.map(function (r) {
         var a = L.awardOf(r) || {};
         var line = L.awardLine(r).split(' · ');
-        return '<article class="dk-win">' +
-          '<div class="dk-win-img">' + linkOpen(r, pic(r)) + '</div>' +
-          '<div class="dk-win-info">' + icon(a) +
-            '<div class="dk-win-text"><p class="dk-win-name">' + linkOpen(r, esc(L.projectName(r))) + '</p>' +
-            '<p class="dk-mute">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + '</p></div></div></article>';
+        return card(linkOpen(r, pic(r)), icon(a) + esc(line[0]), linkOpen(r, esc(L.projectName(r))), line[1] ? '<p>' + esc(line[1]) + '</p>' : '');
       }).join('');
     }
     function draw() {
@@ -239,7 +238,7 @@
     box.addEventListener('mouseleave', function () { focus = null; });
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function frame() {
-      var W = box.clientWidth, H = box.clientHeight, R = Math.min(W, H) * 0.32, unit = Math.max(8, Math.min(W, H) / 34);
+      var W = box.clientWidth, H = box.clientHeight, narrow = W < 520, R = Math.min(W, H) * (narrow ? 0.25 : 0.32), unit = Math.max(7, Math.min(W, H) / 34);
       if (!still) rot += 0.0006;
       tiles.forEach(function (t) {
         var a = t.a + rot, x = W / 2 + Math.cos(a) * R * t.rr, y = H / 2 + Math.sin(a) * R * t.rr * 0.92, sz = unit * t.s;
@@ -248,7 +247,8 @@
         t.el.style.opacity = focus == null ? '' : (t.room === focus ? '1' : '0.15');
       });
       labels.forEach(function (l, i) {
-        var a = l.a + rot, x = W / 2 + Math.cos(a) * R * 1.45, y = H / 2 + Math.sin(a) * R * 1.32;
+        var a = l.a + rot, x = W / 2 + Math.cos(a) * R * (narrow ? 1.5 : 1.45), y = H / 2 + Math.sin(a) * R * (narrow ? 1.6 : 1.32);
+        var hw = (l.el.offsetWidth || 120) / 2 + 4; x = Math.max(hw, Math.min(W - hw, x));
         l.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
         l.el.style.opacity = focus == null || focus === i ? '1' : '0.3';
       });

@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>LMNT Archive</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26120919135">
-<link rel="stylesheet" href="assets/css/desk.css?v=26120919135">
+<link rel="stylesheet" href="assets/css/site.css?v=26120919248">
+<link rel="stylesheet" href="assets/css/desk.css?v=26120919248">
 </head>
 <body class="desk-page">
 <!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, awards cards; #r=CODE opens a record. -->
@@ -18,7 +18,11 @@
     <div class="dk-top">
       <div class="dk-row">
         <button class="dk-pill" id="dk-all" type="button">Show all records</button>
+        <a class="dk-pill dk-pill--quiet" href="https://lmnt.company/insight" target="_blank" rel="noopener">Blog</a>
       </div>
+      <nav class="dk-jump" aria-label="바로가기">
+        <a class="dk-pill" href="#dk-ring-sec">Archive</a><a class="dk-pill" href="#dk-hall">Awards Hall</a><a class="dk-pill" href="#dk-wins-sec">Awards</a><a class="dk-pill" href="#dk-rooms">Records</a>
+      </nav>
       <div class="dk-mid">
         <a class="dk-logo" href="index.html">LMNT ARCHIVE</a>
         <div class="dk-count" id="dk-count"></div>
@@ -30,7 +34,7 @@
 
   <main class="dk-main" id="dk-main">
     <div id="dk-home">
-      <section class="dk-panel dk-ring-panel" aria-label="archive">
+      <section class="dk-panel dk-ring-panel" id="dk-ring-sec" aria-label="archive">
         <div class="dk-cap"><span>Archive</span><span class="dk-mute">7 rooms</span></div>
         <div class="dk-ring" id="dk-ring"><p class="dk-ring-core" id="dk-ring-core"></p></div>
       </section>
@@ -47,7 +51,7 @@
       </div>
     </div>
       </section>
-      <section class="dk-panel dk-wins" aria-label="Awards">
+      <section class="dk-panel dk-wins" id="dk-wins-sec" aria-label="Awards">
         <div class="dk-cap"><span>Awards</span>
           <label class="dk-switch"><span class="dk-mute" id="dk-wins-label">By award</span>
             <input type="checkbox" id="dk-wins-toggle" role="switch" aria-label="최신순으로 보기"><span class="dk-switch-track" aria-hidden="true"><span></span></span></label>
@@ -73,9 +77,9 @@
   <div class="dk-list" id="dk-list" hidden><table class="cat-table"><thead><tr><th>유형</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead><tbody id="dk-tbody"></tbody></table></div>
 </div>
 
-<script src="assets/js/config.js?v=26120919135"></script>
-<script src="assets/js/common.js?v=26120919135"></script>
-<script src="assets/js/main.js?v=26120919135"></script>
-<script src="assets/js/desk.js?v=26120919135"></script>
+<script src="assets/js/config.js?v=26120919248"></script>
+<script src="assets/js/common.js?v=26120919248"></script>
+<script src="assets/js/main.js?v=26120919248"></script>
+<script src="assets/js/desk.js?v=26120919248"></script>
 </body>
 </html>
