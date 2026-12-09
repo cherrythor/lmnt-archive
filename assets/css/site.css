@@ -52,22 +52,30 @@ button { font-family: inherit; }
   display: flex; align-items: center; gap: 20px;
   padding: 0 10px 0 24px;
   border-radius: 999px;
-  background: rgba(29, 29, 31, 0.72);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  /* Clear glass by default; it darkens only over the black Awards Hall. */
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 .nav-logo { flex: none; display: flex; align-items: center; }
-.nav-logo img { height: 24px; width: auto; }
-.nav-rule { flex: none; width: 1px; height: 26px; background: rgba(255, 255, 255, 0.24); }
+.nav-logo img { height: 24px; width: auto; transition: filter 0.35s ease; }
+.nav-rule { flex: none; width: 1px; height: 26px; background: rgba(0, 0, 0, 0.14); }
 .nav-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 28px; }
-.nav-links a { color: #F5F5F7; font-size: 16px; white-space: nowrap; }
-.nav-links a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
+.nav-links a { color: var(--ink); font-size: 16px; white-space: nowrap; transition: color 0.35s ease; }
+.nav-links a[aria-current="page"] { font-weight: 600; }
 .nav-search {
-  flex: none; display: flex; align-items: center; height: 44px; padding: 0 22px;
-  border-radius: 999px; background: var(--mint); color: #000; font-size: 16px; font-weight: 600;
+  flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px;
+  border-radius: 999px; background: transparent; color: var(--ink); font-size: 16px; font-weight: 500;
+  transition: color 0.35s ease, background 0.2s ease;
 }
-.nav-search:hover { text-decoration: none; background: var(--mint-2); }
+.nav-search:hover { text-decoration: none; background: rgba(0, 0, 0, 0.05); }
+.nav.on-dark { background: rgba(29, 29, 31, 0.6); border-color: rgba(255, 255, 255, 0.14); }
+.nav.on-dark .nav-logo img { filter: invert(1); }
+.nav.on-dark .nav-rule { background: rgba(255, 255, 255, 0.24); }
+.nav.on-dark .nav-links a, .nav.on-dark .nav-search { color: #F5F5F7; }
+.nav.on-dark .nav-search:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* ---------- Segmented control ---------- */
 .seg { display: inline-flex; padding: 4px; background: var(--fill); border-radius: 999px; }
@@ -88,7 +96,7 @@ button { font-family: inherit; }
 .pager-dots button[aria-current="true"] { width: 44px; background: var(--ink); }
 
 /* ---------- Intro: a scroll story in four scenes ---------- */
-.story { position: relative; height: 560vh; }
+.story { position: relative; height: 860vh; }
 .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .story-tiles { position: absolute; inset: 0; }
 .tile {
@@ -96,13 +104,18 @@ button { font-family: inherit; }
   transform-origin: 0 0; will-change: transform, opacity; opacity: 0;
 }
 .tile.is-faint { background: #F4F4F6; }
+.tile { transition: filter 0.35s ease; }
+.story.has-focus .tile:not(.is-focus) { filter: opacity(0.16); }
+.story.has-focus .story-rooms .room:not(.is-focus) { opacity: 0.22; }
 .tile img { width: 100%; height: 100%; object-fit: cover; }
 .story-title {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  display: flex; align-items: baseline; gap: 14px; white-space: nowrap;
+  margin: 0; white-space: nowrap; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(40px, 5.8vw, 76px); line-height: 1; color: var(--ink); letter-spacing: -0.01em;
 }
-.story-title img { height: clamp(30px, 4.4vw, 56px); width: auto; align-self: center; }
-.story-title span { font-family: var(--serif); font-size: clamp(38px, 5.6vw, 72px); line-height: 1; color: var(--ink); }
+/* lmnt is italic and 1pt larger than the rest, as in the wordmark. */
+.story-title .t-lmnt { font-style: italic; font-size: calc(1em + 1pt); }
+.story-title .t-rest { margin-left: 0.04em; }
 .story-statement {
   position: absolute; left: 50%; top: 50%; width: min(1100px, calc(100% - 48px));
   transform: translate(-50%, -50%); text-align: center; opacity: 0; pointer-events: none;
@@ -385,17 +398,15 @@ body.has-modal { overflow: hidden; }
   .nav-shell { display: flex; justify-content: center; }
   .nav { justify-content: space-between; width: 100%; }
   .nav-search { height: 40px; padding: 0 18px; }
-  .story { height: 520vh; }
-  .story-rooms .room { width: 108px; }
+  .story { height: 760vh; }
+  .story-rooms .room { width: 104px; }
   .room-name { font-size: 14px; }
   .room-sub, .room-enter { font-size: 11px; }
   .story-core { font-size: 16px; }
   .story-eyebrow { font-size: 14px; margin-bottom: 18px; }
   .scroll-down { margin-top: 36px; }
   .chapters { display: none; }
-  .story-title { gap: 8px; }
-  .story-title img { height: 24px; }
-  .story-title span { font-size: 32px; }
+  .story-title { font-size: 34px; }
   .table-wrap { overflow: visible; }
   .cat-table { min-width: 0; }
   .cat-table thead { display: none; }

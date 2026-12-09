@@ -23,8 +23,9 @@
    * 3. they spread out and the statement appears
    * 4. every record gathers into its room, seven clusters in a ring
    */
-  var STORY = { titleOut: [0.03, 0.11], tilesIn: [0.06, 0.2], spread: [0.28, 0.4], statementIn: [0.32, 0.4],
-    statementOut: [0.54, 0.6], gather: [0.58, 0.8], rooms: 0.78 };
+  // Share of the intro's scroll length at which each scene starts and ends. Long holds keep it from rushing.
+  var STORY = { titleOut: [0.025, 0.08], tilesIn: [0.05, 0.2], spread: [0.27, 0.37], statementIn: [0.31, 0.38],
+    statementOut: [0.48, 0.53], gather: [0.52, 0.72], rooms: 0.7, drift: [0.52, 1] };
   // Where pictures float in scene 2: left, top as a share of the screen, width in px at 1440 wide, p = portrait.
   var SLOTS = [
     [0.15, 0.04, 110, 'p'], [0.42, 0.08, 250, 'p'], [0.73, -0.02, 210, 'l'], [-0.01, 0.38, 110, 'p'],
@@ -42,23 +43,28 @@
     var statement = document.getElementById('s-statement');
     var seed = 11;
     var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var tri = function () { return (rnd() + rnd()) / 2; };   // bunches toward the middle
     var greys = ['#1D1D1F', '#3A3A3C', '#56565A', '#6E6E73', '#86868B', '#A1A1A6', '#AEAEB2', '#C7C7CC'];
 
     var rooms = L.config.rooms.map(function (room) { return Object.assign({ n: 0 }, room); });
+    var N = rooms.length;
     var roomOf = function (r) {
       for (var i = 0; i < rooms.length; i++) if (rooms[i].test(r)) return i;
       return -1;
     };
 
-    // One tile per record, plus two smaller echoes, so each room reads as a cluster.
+    // One tile per record plus two smaller echoes. Rooms with few records are topped up with pale
+    // filler, so all seven arcs together still read as one full circle.
     var tiles = [];
     recs.forEach(function (r) {
       var ri = roomOf(r); if (ri < 0) return;
       rooms[ri].n++;
-      for (var e = 0; e < 3; e++) tiles.push({ room: ri, img: e === 0 || rnd() < 0.5 ? r.img : '', echo: e > 0, code: r.code });
+      for (var e = 0; e < 3; e++) tiles.push({ room: ri, img: e === 0 || rnd() < 0.5 ? r.img : '', echo: e > 0 });
     });
-    // A faint scatter in the middle of the ring, as in Getty's picture.
-    for (var k = 0; k < 46; k++) tiles.push({ room: -1, img: '', ambient: true });
+    rooms.forEach(function (room, ri) {
+      for (var k = room.n * 3; k < 34; k++) tiles.push({ room: ri, img: '', echo: true, filler: true });
+    });
+    for (var k = 0; k < 54; k++) tiles.push({ room: -1, img: '', ambient: true });
 
     // Scene 2: the first pictures go into the slots, real images first, then faint ones.
     var withImg = tiles.filter(function (t) { return t.img && !t.echo; });
@@ -69,11 +75,14 @@
       t.slot = slot; t.order = i;
     });
 
+    var arc = (Math.PI * 2 / N) * 0.82;
     tiles.forEach(function (t) {
-      t.grey = greys[Math.floor(rnd() * greys.length)];
-      t.size = 0.55 + rnd() * 0.9;   // cluster size factor
-      t.ang = rnd() * Math.PI * 2; t.rad = Math.sqrt(rnd());
-      t.from = { x: rnd(), y: rnd() };   // where non-slot tiles appear from
+      t.grey = t.filler ? '#DCDCE0' : greys[Math.floor(rnd() * greys.length)];
+      t.size = 0.55 + rnd() * 0.9;
+      // Polar place on the ring: angle along the room's arc, radius within a band.
+      if (t.ambient) { t.pa = rnd() * Math.PI * 2; t.pr = Math.sqrt(rnd()) * 0.62; }
+      else { t.pa = -Math.PI / 2 + (t.room / N) * Math.PI * 2 + (tri() - 0.5) * arc; t.pr = 1 + (tri() - 0.5) * 0.36; }
+      t.from = { x: rnd(), y: rnd() };
       t.delay = rnd();
       var el = document.createElement('div');
       el.className = 'tile' + (t.img ? '' : ' is-faint');
@@ -89,53 +98,54 @@
     var y0 = recs.map(function (r) { return L.year(r.date); }).sort()[0];
     document.getElementById('story-core').innerHTML = recs.length + ' records<br>' + y0 + '–2026';
 
-    // Room labels.
-    var labels = rooms.map(function (room) {
+    var labels = rooms.map(function (room, i) {
       var a = document.createElement('a');
       a.className = 'room' + (room.href ? '' : ' is-soon');
       a.href = room.href || '#catalog';
       a.innerHTML = '<div class="room-name">' + esc(room.name) + '</div>' +
         '<div class="room-sub">' + esc(room.label) + ' · ' + room.n + '</div>' +
         '<div class="room-enter">' + (room.href ? 'Enter ›' : 'Catalogue에서 보기 ›') + '</div>';
+      a.addEventListener('mouseenter', function () { focus(i); });
+      a.addEventListener('mouseleave', function () { focus(-1); });
+      a.addEventListener('focus', function () { focus(i); });
+      a.addEventListener('blur', function () { focus(-1); });
       roomsEl.appendChild(a);
       return a;
     });
 
-    var W, H, narrow, geo = [];
+    // Hovering a room brings its pictures forward and fades the rest, as in Getty's patrons ring.
+    var focused = -1;
+    function focus(i) {
+      if (i === focused) return;
+      focused = i;
+      story.classList.toggle('has-focus', i >= 0);
+      tiles.forEach(function (t) { t.el.classList.toggle('is-focus', i >= 0 && t.room === i); });
+      labels.forEach(function (l, k) { l.classList.toggle('is-focus', k === i); });
+    }
+
+    var W, H, narrow, RX, RY, rot = 0;
     function measure() {
       W = stage.clientWidth; H = stage.clientHeight; narrow = W < 760;
-      var s = Math.min(W / 1440, H / 900) * (narrow ? 1.5 : 1);
-      var rx = W * (narrow ? 0.35 : 0.25), ry = H * (narrow ? 0.27 : 0.3);
-      geo = rooms.map(function (room, i) {
-        var ang = -Math.PI / 2 + (i / rooms.length) * Math.PI * 2;
-        var cx = W / 2 + Math.cos(ang) * rx, cy = H / 2 + Math.sin(ang) * ry;
-        var spread = (narrow ? 18 : 26) + Math.sqrt(room.n) * (narrow ? 7 : 13) * Math.max(0.7, s);
-        var lx = W / 2 + Math.cos(ang) * rx * (narrow ? 1.25 : 1.5), ly = H / 2 + Math.sin(ang) * ry * (narrow ? 1.42 : 1.38);
+      RX = W * (narrow ? 0.25 : 0.25); RY = H * (narrow ? 0.2 : 0.25);
+      rooms.forEach(function (room, i) {
+        var ang = -Math.PI / 2 + (i / N) * Math.PI * 2;
+        var cx = W / 2 + Math.cos(ang) * RX, cy = H / 2 + Math.sin(ang) * RY;
+        var lx = W / 2 + Math.cos(ang) * RX * (narrow ? 1.62 : 1.5), ly = H / 2 + Math.sin(ang) * RY * (narrow ? 1.62 : 1.52);
         var c = Math.cos(ang);
         var align = c > 0.3 ? 'left' : (c < -0.3 ? 'right' : 'center');
-        // On a phone there is no room beside the ring, so each label sits just under its cluster.
-        if (narrow) { align = 'center'; lx = cx; ly = cy + spread * 0.95 + 30; }
+        // On a phone the labels sit centred just outside a smaller ring.
+        if (narrow) align = 'center';
         var lab = labels[i];
-        // Keep every label on screen and below the floating nav.
-        var lw = lab.offsetWidth || (narrow ? 116 : 230), lh = lab.offsetHeight || 60;
+        var lw = lab.offsetWidth || (narrow ? 108 : 230), lh = lab.offsetHeight || 60;
         var left = align === 'left' ? lx : (align === 'right' ? lx - lw : lx - lw / 2);
         left = Math.max(8, Math.min(W - lw - 8, left));
-        var top = Math.max(narrow ? 92 : 104, Math.min(H - lh - 12, ly - lh / 2));
+        var top = Math.max(narrow ? 92 : 96, Math.min(H - lh - 12, ly - lh / 2));
         lab.style.left = left + 'px'; lab.style.top = top + 'px'; lab.style.textAlign = align;
         lab.style.transform = 'none';
-        return { cx: cx, cy: cy, spread: spread };
       });
-      var unit = Math.max(9, (narrow ? 13 : 20) * Math.min(1.2, W / 1440 * 1.1));
+      var unit = Math.max(9, (narrow ? 12 : 19) * Math.min(1.2, W / 1440 * 1.1));
       tiles.forEach(function (t) {
-        // Final place in the ring.
-        var csz = Math.round(unit * t.size * (t.ambient ? 0.75 : 1));
-        if (t.ambient) {
-          t.c = { x: W / 2 + Math.cos(t.ang) * t.rad * rx * 0.55 - csz / 2, y: H / 2 + Math.sin(t.ang) * t.rad * ry * 0.6 - csz / 2, w: csz };
-        } else {
-          var g = geo[t.room];
-          t.c = { x: g.cx + Math.cos(t.ang) * t.rad * g.spread - csz / 2, y: g.cy + Math.sin(t.ang) * t.rad * g.spread * 0.9 - csz / 2, w: csz };
-        }
-        // Scene 2 slot, and where it drifts in scene 3.
+        t.csz = Math.round(unit * t.size * (t.ambient ? 0.75 : 1));
         if (t.slot) {
           var sl = t.slot, f = narrow ? 0.55 : Math.min(1.1, W / 1440);
           var w = Math.round(sl[2] * f), h = Math.round(w * (sl[3] === 'p' ? 1.32 : 0.74));
@@ -143,19 +153,21 @@
           t.base = { w: w, h: h };
           t.s = { x: x, y: y };
           // Scene 3: move each picture out of the statement's way, keeping its direction from the centre.
-          var mx = x + w / 2 - W / 2, my = y + h / 2 - H / 2;
-          var nx = mx / (W / 2), ny = my / (H / 2), len = Math.hypot(nx, ny) || 1;
+          var nx = (x + w / 2 - W / 2) / (W / 2), ny = (y + h / 2 - H / 2) / (H / 2), len = Math.hypot(nx, ny) || 1;
           if (len < 0.05) { nx = 0.3; ny = 1; len = Math.hypot(nx, ny); }
           var reach = Math.max(len * 1.25, narrow ? 1.02 : 0.92);
           t.d = { x: W / 2 + nx / len * reach * (W / 2) - w / 2, y: H / 2 + ny / len * reach * (H / 2) - h / 2 };
         } else {
-          t.base = { w: csz, h: csz };
-          var edge = t.from;
-          t.s = t.d = { x: edge.x * W, y: edge.y * H };
+          t.base = { w: t.csz, h: t.csz };
+          t.s = t.d = { x: t.from.x * W, y: t.from.y * H };
         }
         t.el.style.width = t.base.w + 'px'; t.el.style.height = t.base.h + 'px';
       });
       render();
+    }
+    function ringXY(t) {
+      var a = t.pa + (t.ambient ? rot * 0.5 : rot);
+      return { x: W / 2 + Math.cos(a) * t.pr * RX - t.csz / 2, y: H / 2 + Math.sin(a) * t.pr * RY - t.csz / 2 };
     }
 
     function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -171,40 +183,64 @@
     function render() {
       ticking = false;
       var p = reduceMotion ? 1 : progress();
-      title.style.opacity = 1 - span(p, STORY.titleOut);
-      title.style.transform = 'translate(-50%, calc(-50% - ' + (span(p, STORY.titleOut) * 24) + 'px))';
+      var tOut = span(p, STORY.titleOut);
+      title.style.opacity = 1 - tOut;
+      title.style.transform = 'translate(-50%, calc(-50% - ' + (tOut * 24) + 'px))';
       var sIn = span(p, STORY.statementIn), sOut = span(p, STORY.statementOut);
       statement.style.opacity = sIn * (1 - sOut);
       statement.style.transform = 'translate(-50%, calc(-50% + ' + ((1 - sIn) * 24 - sOut * 24) + 'px))';
       statement.classList.toggle('is-live', sIn > 0.9 && sOut < 0.1);
       var sp = ease(span(p, STORY.spread)), ga = ease(span(p, STORY.gather));
+      // Once gathering starts, everything drifts slowly round the circle, so the ring never stands still.
+      rot = reduceMotion ? 0 : span(p, STORY.drift) * 0.26;
 
       tiles.forEach(function (t) {
-        var x, y, k, op, veil;
+        var x, y, k, op, veil, c = ringXY(t);
         if (t.slot) {
-          var tin = span(p, [STORY.tilesIn[0] + t.order * 0.007, STORY.tilesIn[0] + t.order * 0.007 + 0.07]);
+          var tin = span(p, [STORY.tilesIn[0] + t.order * 0.008, STORY.tilesIn[0] + t.order * 0.008 + 0.06]);
           var bx = t.s.x + (t.d.x - t.s.x) * sp, by = t.s.y + (t.d.y - t.s.y) * sp + (1 - ease(tin)) * 40;
-          x = bx + (t.c.x - bx) * ga; y = by + (t.c.y - by) * ga;
-          k = 1 + (t.c.w / t.base.w - 1) * ga;
+          x = bx + (c.x - bx) * ga; y = by + (c.y - by) * ga;
+          k = 1 + (t.csz / t.base.w - 1) * ga;
           op = ease(tin);
           veil = 0.94 * (1 - ga);
         } else {
           var gin = ease(span(p, [STORY.gather[0] + t.delay * 0.08, STORY.gather[0] + t.delay * 0.08 + 0.12]));
-          x = t.s.x + (t.c.x - t.s.x) * gin; y = t.s.y + (t.c.y - t.s.y) * gin;
+          x = t.s.x + (c.x - t.s.x) * gin; y = t.s.y + (c.y - t.s.y) * gin;
           k = 1;
-          op = t.ambient ? gin * 0.45 : gin;
-          veil = t.ambient ? 0 : 0.85 * (1 - gin);
+          op = t.ambient ? gin * 0.4 : (t.filler ? gin * 0.55 : gin);
+          veil = t.ambient || t.filler ? 0 : 0.85 * (1 - gin);
         }
         t.el.style.opacity = op.toFixed(3);
         t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
         if (!t.img) t.veil.style.opacity = veil.toFixed(3);
       });
-      story.classList.toggle('is-gathered', p >= STORY.rooms);
+      var gathered = p >= STORY.rooms;
+      story.classList.toggle('is-gathered', gathered);
+      if (!gathered && focused >= 0) focus(-1);
     }
+
+    // Pointer over the ring picks the room under it.
+    stage.addEventListener('mousemove', function (e) {
+      if (!story.classList.contains('is-gathered')) return;
+      if (e.target.closest && e.target.closest('.room')) return;
+      var r = stage.getBoundingClientRect();
+      var dx = (e.clientX - r.left - W / 2) / RX, dy = (e.clientY - r.top - H / 2) / RY;
+      var d = Math.hypot(dx, dy);
+      if (d < 0.7 || d > 1.4) { focus(-1); return; }
+      var a = Math.atan2(dy, dx) - rot + Math.PI / 2;
+      a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      focus(Math.round(a / (Math.PI * 2 / N)) % N);
+    });
+    stage.addEventListener('mouseleave', function () { focus(-1); });
+    stage.addEventListener('click', function (e) {
+      if (focused < 0 || (e.target.closest && e.target.closest('a,button'))) return;
+      labels[focused].click();
+    });
+
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
     window.addEventListener('resize', measure);
     document.getElementById('scroll-down').addEventListener('click', function () {
-      window.scrollTo({ top: story._progressAt(0.84), behavior: 'smooth' });
+      window.scrollTo({ top: story._progressAt(0.76), behavior: 'smooth' });
     });
     measure();
   }
@@ -212,12 +248,13 @@
   /* ---------- Chapter bar on the right edge ---------- */
   function buildChapters() {
     var bar = document.getElementById('chapters');
+    var nav = document.querySelector('.nav');
     var story = document.getElementById('intro');
     var marks = [
       { name: 'Archive', at: function () { return story._progressAt(0); } },
-      { name: 'Collection', at: function () { return story._progressAt(0.2); } },
-      { name: 'Statement', at: function () { return story._progressAt(0.44); } },
-      { name: 'Rooms', at: function () { return story._progressAt(0.84); } },
+      { name: 'Collection', at: function () { return story._progressAt(0.16); } },
+      { name: 'Statement', at: function () { return story._progressAt(0.42); } },
+      { name: 'Rooms', at: function () { return story._progressAt(0.76); } },
       { name: 'Awards Hall', id: 'awards', dark: true },
       { name: 'By award', sel: '.by-award' },
       { name: 'Highlights', id: 'highlights' },
@@ -253,6 +290,8 @@
       var hall = document.getElementById('awards').getBoundingClientRect();
       var mid = window.innerHeight / 2;
       bar.classList.toggle('on-dark', hall.top < mid && hall.bottom > mid);
+      // The nav turns dark glass while it sits over the black hall.
+      nav.classList.toggle('on-dark', hall.top < 48 && hall.bottom > 48);
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', update);
