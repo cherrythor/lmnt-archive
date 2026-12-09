@@ -255,14 +255,14 @@
     var nav = document.querySelector('.nav');
     var story = document.getElementById('intro');
     var marks = [
-      { name: 'archive', at: function () { return story._progressAt(0); } },
-      { name: 'collection', at: function () { return story._progressAt(0.16); } },
-      { name: 'statement', at: function () { return story._progressAt(0.42); } },
-      { name: 'rooms', at: function () { return story._progressAt(0.76); } },
-      { name: 'awards hall', id: 'awards', dark: true },
-      { name: 'by award', sel: '.by-award' },
-      { name: 'highlights', id: 'highlights' },
-      { name: 'catalogue', id: 'catalog' }
+      { name: 'Archive', at: function () { return story._progressAt(0); } },
+      { name: 'Collection', at: function () { return story._progressAt(0.16); } },
+      { name: 'Statement', at: function () { return story._progressAt(0.42); } },
+      { name: 'Rooms', at: function () { return story._progressAt(0.76); } },
+      { name: 'Awards Hall', id: 'awards', dark: true },
+      { name: 'By Award', sel: '.by-award' },
+      { name: 'Highlights', id: 'highlights' },
+      { name: 'Catalogue', id: 'catalog' }
     ];
     marks.forEach(function (m) {
       if (!m.at) {
