@@ -251,14 +251,14 @@
     var nav = document.querySelector('.nav');
     var story = document.getElementById('intro');
     var marks = [
-      { name: 'Archive', at: function () { return story._progressAt(0); } },
-      { name: 'Collection', at: function () { return story._progressAt(0.16); } },
-      { name: 'Statement', at: function () { return story._progressAt(0.42); } },
-      { name: 'Rooms', at: function () { return story._progressAt(0.76); } },
-      { name: 'Awards Hall', id: 'awards', dark: true },
-      { name: 'By award', sel: '.by-award' },
-      { name: 'Highlights', id: 'highlights' },
-      { name: 'Catalogue', id: 'catalog' }
+      { name: 'archive', at: function () { return story._progressAt(0); } },
+      { name: 'collection', at: function () { return story._progressAt(0.16); } },
+      { name: 'statement', at: function () { return story._progressAt(0.42); } },
+      { name: 'rooms', at: function () { return story._progressAt(0.76); } },
+      { name: 'awards hall', id: 'awards', dark: true },
+      { name: 'by award', sel: '.by-award' },
+      { name: 'highlights', id: 'highlights' },
+      { name: 'catalogue', id: 'catalog' }
     ];
     marks.forEach(function (m) {
       if (!m.at) {
@@ -308,9 +308,8 @@
 
     var flow = document.getElementById('flow');
     var pager = document.getElementById('flow-pager');
-    var playBtn = document.getElementById('flow-play');
     var n = items.length;
-    var idx = Math.max(0, n - 2), hov = null, t = 0, paused = reduceMotion;
+    var idx = Math.max(0, n - 2), hov = null;
 
     var sleeves = items.map(function (r, i) {
       var a = L.awardOf(r) || {};
@@ -337,13 +336,12 @@
     var dots = items.map(function (r, i) {
       var d = document.createElement('button');
       d.setAttribute('aria-label', L.projectName(r) + ' 보기');
-      d.innerHTML = '<span></span>';
       d.addEventListener('click', function () { go(i); });
       pager.appendChild(d);
       return d;
     });
 
-    function go(i) { idx = (i + n) % n; hov = null; t = 0; layout(); }
+    function go(i) { idx = (i + n) % n; hov = null; layout(); }
 
     function layout() {
       var narrow = window.innerWidth < 760;
@@ -352,21 +350,18 @@
         var d = i - idx, ad = Math.abs(d), isHov = hov === i && d !== 0, tf;
         var x = (d < 0 ? -1 : 1) * (first + (ad - 1) * gap);
         if (d === 0) tf = 'translateZ(90px)';
-        else if (isHov) tf = 'translateX(' + x + 'px) translateY(-36px) translateZ(20px) rotateY(' + (d < 0 ? 38 : -38) + 'deg)';
+        // Hover: the sleeve slides a little out of the row towards you, like pulling a record from a crate.
+        else if (isHov) tf = 'translateX(' + x + 'px) translateY(-26px) translateZ(-44px) rotateY(' + (d < 0 ? 64 : -64) + 'deg)';
         else tf = 'translateX(' + x + 'px) translateZ(-60px) rotateY(' + (d < 0 ? 68 : -68) + 'deg)';
         el.style.transform = tf;
-        el.style.zIndex = isHov ? 150 : 100 - ad;
+        el.style.zIndex = 100 - ad;
         el.setAttribute('aria-selected', d === 0 ? 'true' : 'false');
         el.tabIndex = d === 0 ? 0 : -1;
       });
       var shown = items[hov != null ? hov : idx];
       document.getElementById('flow-project').textContent = L.projectName(shown);
-      var line = L.awardLine(shown).split(' · ')[0];
-      document.getElementById('flow-award').textContent = line;
-      dots.forEach(function (d, i) {
-        d.setAttribute('aria-current', i === idx ? 'true' : 'false');
-        d.firstChild.style.width = i === idx ? Math.round(t * 100) + '%' : '0';
-      });
+      document.getElementById('flow-award').textContent = L.awardLine(shown).split(' · ')[0];
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
     }
 
     flow.addEventListener('keydown', function (e) {
@@ -382,23 +377,6 @@
       if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
     });
 
-    function setPaused(p) {
-      paused = p;
-      playBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
-      playBtn.setAttribute('aria-label', p ? '자동 넘김 재생' : '자동 넘김 멈추기');
-    }
-    playBtn.addEventListener('click', function () { setPaused(!paused); });
-    setPaused(paused);
-
-    // Advance only while the hall is on screen.
-    var visible = false;
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(flow);
-    setInterval(function () {
-      if (paused || !visible || hov != null || document.hidden) return;
-      t += 0.025;
-      if (t >= 1) { t = 0; idx = (idx + 1) % n; }
-      layout();
-    }, 100);
     window.addEventListener('resize', layout);
     layout();
   }
@@ -516,7 +494,7 @@
     var body = document.getElementById('cat-body');
     var countEl = document.getElementById('cat-count');
     var typesEl = document.getElementById('cat-types');
-    var state = { q: '', scope: '', type: '' };
+    var state = { q: '', type: '' };
     var types = ['어워드', '언론 기사', '해외 매체', '강연·학회', '칼럼·기고', '저서', '기타'];
 
     typesEl.innerHTML = ['전체 유형'].concat(types).map(function (tp, i) {
@@ -526,7 +504,6 @@
     function render() {
       var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       var out = rows.filter(function (r) {
-        if (state.scope && r.scope !== state.scope) return false;
         if (state.type && r.type !== state.type) return false;
         if (!words.length) return true;
         var hay = [r.code, r.type, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
@@ -543,12 +520,6 @@
     }
 
     q.addEventListener('input', function () { state.q = q.value.trim(); render(); });
-    document.getElementById('cat-scope').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      state.scope = b.getAttribute('data-scope');
-      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      render();
-    });
     typesEl.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       state.type = b.getAttribute('data-type');
