@@ -486,3 +486,6 @@ body.has-modal { overflow: hidden; }
 .award-badge img, .work .award-badge img { display: block; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: none; filter: none; }
 .award-badge .letter { font-size: 20px; font-weight: 700; line-height: 1; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Awards Hall: the same prev / next arrows as By Award */
+.hall .hall-nav { margin-top: 28px; }

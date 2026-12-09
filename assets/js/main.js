@@ -311,7 +311,7 @@
     document.getElementById('hall-count').textContent = items.length;
 
     var flow = document.getElementById('flow');
-    var pager = document.getElementById('flow-pager');
+    var fPrev = document.getElementById('flow-prev'), fNext = document.getElementById('flow-next');
     var n = items.length;
     var idx = Math.max(0, n - 2), hov = null;
 
@@ -337,15 +337,10 @@
       return b;
     });
 
-    var dots = items.map(function (r, i) {
-      var d = document.createElement('button');
-      d.setAttribute('aria-label', L.projectName(r) + ' 보기');
-      d.addEventListener('click', function () { go(i); });
-      pager.appendChild(d);
-      return d;
-    });
+    fPrev.addEventListener('click', function () { go(idx - 1); });
+    fNext.addEventListener('click', function () { go(idx + 1); });
 
-    function go(i) { idx = (i + n) % n; hov = null; layout(); }
+    function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = null; layout(); }
 
     function layout() {
       var narrow = window.innerWidth < 760;
@@ -365,7 +360,7 @@
       var shown = items[hov != null ? hov : idx];
       document.getElementById('flow-project').textContent = L.projectName(shown);
       document.getElementById('flow-award').textContent = L.awardLine(shown).split(' · ')[0];
-      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      fPrev.disabled = idx === 0; fNext.disabled = idx === n - 1;
     }
 
     flow.addEventListener('keydown', function (e) {
