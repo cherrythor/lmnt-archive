@@ -62,6 +62,7 @@ window.LMNT = window.LMNT || {};
           var own = L.config.images[o.code], p = pics[o.code];
           // A high-res award photo ("award": true) replaces our smaller copy of the same picture.
           o.img = (p && p.award && p.src) || own || (p && p.src) || '';
+          o.thumb = (p && p.thumb) || '';  // small copy for the cover flow, so 3D motion stays smooth
           o.grain = false;  // grain retired 2026-12-09: pictures now show as they are
           return o;
         });

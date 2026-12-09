@@ -275,12 +275,13 @@
       b.className = 'sleeve';
       b.setAttribute('role', 'option');
       b.setAttribute('aria-label', name + ', ' + L.awardLine(r));
-      var face = r.img
-        ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">'
+      var pic = r.thumb || r.img;
+      var face = pic
+        ? '<img src="' + esc(pic) + '" alt="" decoding="async" draggable="false">'
         : L.placeholder();
       b.innerHTML =
         '<div class="sleeve-face">' + face + '</div>' +
-        '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#1D1D1F' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">' : '') + '</div>';
+        '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#1D1D1F' : a.spine) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" decoding="async" draggable="false">' : '') + '</div>';
       b.addEventListener('click', function () { if (!dragged) go(i); });
       if (canHover) {
         b.addEventListener('mouseenter', function () { hovI = i; kick(); });
@@ -299,21 +300,56 @@
     });
 
     function clamp(v) { return Math.max(0, Math.min(n - 1, v)); }
-    function go(i) { target = clamp(Math.round(i)); kick(); }
-    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-    function tick() {
+
+    // Two kinds of motion.
+    // A click, a dot or an arrow key plays a timed glide: it eases out slowly, picks up speed,
+    // then lands softly on the new cover; the duration grows gently with the distance.
+    // Dragging and trackpad swipes follow the hand directly and settle on their own.
+    // Both run on milliseconds, so the speed is the same on 60 Hz and 120 Hz screens.
+    var glide = null, lastNow = 0;
+    var easeGlide = bezier(0.62, 0, 0.18, 1);
+    function go(i) {
+      var to = clamp(Math.round(i));
+      if (to === target && !glide && pos === to) return;
+      var dist = Math.abs(to - pos);
+      glide = { from: pos, to: to, t0: performance.now(), dur: Math.min(1500, 620 + 260 * Math.sqrt(dist)) };
+      target = to; kick();
+    }
+    function follow(v) { glide = null; target = v; kick(); }
+    function kick() { if (!raf) { lastNow = performance.now(); raf = requestAnimationFrame(tick); } }
+    function tick(now) {
       raf = null;
-      var diff = target - pos;
-      pos = Math.abs(diff) < 0.0008 ? target : pos + diff * 0.16;
-      var moving = pos !== target;
+      var dt = Math.min(64, Math.max(1, now - lastNow)); lastNow = now;
+      var moving;
+      if (glide) {
+        var p = Math.min(1, Math.max(0, (now - glide.t0) / glide.dur));
+        pos = glide.from + (glide.to - glide.from) * easeGlide(p);
+        if (p >= 1) { pos = glide.to; glide = null; }
+        moving = !!glide;
+      } else {
+        var diff = target - pos;
+        pos = Math.abs(diff) < 0.0008 ? target : pos + diff * (1 - Math.exp(-dt / 110));
+        moving = pos !== target;
+      }
+      // Hover lift eases in and out over roughly half a second.
+      var k = 1 - Math.exp(-dt / 150);
       hv = hv.map(function (h, i) {
-        var want = (i === hovI && dragX == null && Math.abs(i - pos) > 0.5) ? 1 : 0;
-        var nh = h + (want - h) * 0.22;
+        var want = (i === hovI && dragX == null && !glide && Math.abs(i - pos) > 0.5) ? 1 : 0;
+        var nh = h + (want - h) * k;
         if (Math.abs(want - nh) < 0.002) nh = want; else moving = true;
         return nh;
       });
       render();
       if (moving) kick();
+    }
+    // CSS-style cubic-bezier easing.
+    function bezier(x1, y1, x2, y2) {
+      function c(a, b, t) { return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t; }
+      return function (x) {
+        var lo = 0, hi = 1, t = x;
+        for (var j = 0; j < 22; j++) { if (c(x1, x2, t) < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+        return c(y1, y2, t);
+      };
     }
 
     function render() {
@@ -350,7 +386,7 @@
     function stepPx() { return window.innerWidth < 760 ? 70 : 110; }
     flow.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
-      dragX = e.clientX; dragPos = target; dragged = false; lastX = e.clientX; lastT = performance.now(); vel = 0;
+      dragX = e.clientX; dragPos = glide ? pos : target; dragged = false; lastX = e.clientX; lastT = performance.now(); vel = 0;
     });
     window.addEventListener('pointermove', function (e) {
       if (dragX == null) return;
@@ -360,12 +396,12 @@
       var now = performance.now(), dt = Math.max(1, now - lastT);
       vel = 0.8 * vel + 0.2 * ((e.clientX - lastX) / dt);
       lastX = e.clientX; lastT = now;
-      target = clamp(dragPos - dx / stepPx()); kick();
+      follow(clamp(dragPos - dx / stepPx()));
     });
     window.addEventListener('pointerup', function () {
       if (dragX == null) return;
       dragX = null;
-      if (dragged) { go(target - vel * 4); setTimeout(function () { dragged = false; }, 0); }
+      if (dragged) { follow(clamp(Math.round(target - vel * 4))); setTimeout(function () { dragged = false; }, 0); }
     });
 
     // Sideways trackpad swipes (or shift + wheel) scrub through the covers; vertical scrolling still scrolls the page.
@@ -374,9 +410,9 @@
       var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
       if (!dx) return;
       e.preventDefault();
-      target = clamp(target + dx / 140); kick();
+      follow(clamp((glide ? pos : target) + dx / 140));
       clearTimeout(wheelEnd);
-      wheelEnd = setTimeout(function () { go(target); }, 120);
+      wheelEnd = setTimeout(function () { follow(clamp(Math.round(target))); }, 120);
     }, { passive: false });
 
     window.addEventListener('resize', render);
