@@ -41,6 +41,15 @@
       document.querySelectorAll('.dk-card[data-code]').forEach(function (c) { var r = byCode[c.getAttribute('data-code')]; c.classList.toggle('is-new', !!r && isNew(r)); });
     }
 
+    /* Awards (and records with no link) open on the right; every other record goes straight to its own link. */
+    function isOwnPage(r) { return r.type === '어워드' || !r.link; }
+    function openLink(r) {
+      return isOwnPage(r) ? 'href="#r=' + esc(r.code) + '"' : 'href="' + esc(r.link) + '" target="_blank" rel="noopener"';
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[target="_blank"][data-code]'); if (a) markRead(a.getAttribute('data-code'));
+    });
+
     /* ---------- left: room chips + cards ---------- */
     var chips = document.getElementById('dk-rooms');
     var cardsEl = document.getElementById('dk-cards');
@@ -58,7 +67,7 @@
       var list = curRoom ? recs.filter(curRoom.test) : recs;
       cardsEl.innerHTML = list.slice(0, limit).map(function (r) {
         var rm = roomOf(r);
-        return '<a class="dk-card" href="#r=' + esc(r.code) + '" data-code="' + esc(r.code) + '">' +
+        return '<a class="dk-card" ' + openLink(r) + ' data-code="' + esc(r.code) + '">' +
           '<span class="dk-card-img' + (r.grain ? ' grain' : '') + '">' + thumb(r) + '</span>' +
           '<span class="dk-card-body"><span class="dk-meta">' + esc(rm ? rm.name : r.type) + ' · ' + esc(r.date) + '</span>' +
           '<span class="dk-card-title">' + esc(r.title) + '</span><span class="dk-meta">' + esc(r.source) + '</span></span></a>';
@@ -144,7 +153,7 @@
     }).join('');
     // In the full view a record opens its own link (article, award page) in a new tab; only records without one open on the right.
     function openAttrs(r) {
-      return r.link ? 'href="' + esc(r.link) + '" target="_blank" rel="noopener"' : 'href="#r=' + esc(r.code) + '" data-close-all';
+      return openLink(r) + (isOwnPage(r) ? ' data-close-all' : '');
     }
     function drawAll() {
       var out = recs.filter(function (r) { return (!fRoom || fRoom.test(r)) && L.matches(r, q.value); });

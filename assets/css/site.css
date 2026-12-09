@@ -186,7 +186,7 @@ button { font-family: inherit; }
 .hall { background: #000; color: #F5F5F7; padding: 88px 0 72px; }
 .hall .lede { color: var(--ink-3); }
 .flow-viewport { max-width: 1440px; margin: 40px auto 0; overflow: hidden; }
-.flow { position: relative; height: 470px; perspective: 1100px; cursor: grab; touch-action: pan-y; }
+.flow { position: relative; height: 470px; cursor: grab; touch-action: pan-y; }
 .flow:active { cursor: grabbing; }
 .sleeve {
   position: absolute; left: 50%; top: 56px; width: 260px; height: 260px; margin-left: -130px;

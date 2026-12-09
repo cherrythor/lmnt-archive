@@ -325,7 +325,9 @@
         var x = ad <= 1 ? d * first : sg * (first + (ad - 1) * gap);
         var z = 90 * (1 - t) - 60 * t + 16 * h;
         var ry = -sg * (tilt - 6 * h) * t;
-        el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateY(' + (-26 * h).toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        // perspective() inside each cover's own transform, so the 3D tilt survives on iOS Safari,
+        // which flattens a parent's perspective inside rounded, clipped panels.
+        el.style.transform = 'perspective(1100px) translateX(' + x.toFixed(1) + 'px) translateY(' + (-26 * h).toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
         el.style.zIndex = 1000 - Math.round(ad * 10);
       });
       var c = Math.round(pos);

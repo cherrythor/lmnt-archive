@@ -236,3 +236,7 @@
 .ph img { width: 44%; max-width: 160px; height: auto !important; object-fit: contain !important; opacity: .8; background: none !important; }
 .dk-card-img .ph img { width: 70%; }
 .sleeve-face .ph { width: 260px; height: 260px; }
+/* Phones: smaller covers so the tilted ones on both sides stay in view */
+@media (max-width: 600px) {
+  .dk-hall .flow { transform: scale(.72); transform-origin: 50% 0; margin-bottom: -112px; }
+}
