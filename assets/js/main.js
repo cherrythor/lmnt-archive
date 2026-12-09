@@ -261,7 +261,9 @@
     var flow = document.getElementById('flow');
     var pager = document.getElementById('flow-pager');
     var n = items.length;
-    var idx = Math.max(0, n - 2), hov = null;
+    // Cover flow on a continuous position: `pos` glides toward `target`, so dragging,
+    // trackpad swipes and clicks all move the row smoothly and always settle with one cover centred.
+    var pos = Math.max(0, n - 2), target = pos, shownIdx = -1, raf = null;
 
     var sleeves = items.map(function (r, i) {
       var a = L.awardOf(r) || {};
@@ -271,16 +273,12 @@
       b.setAttribute('role', 'option');
       b.setAttribute('aria-label', name + ', ' + L.awardLine(r));
       var face = r.img
-        ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">'
+        ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">'
         : '<div class="text-cover" style="background:' + a.spine + ';color:' + a.spineInk + '">' + esc(name) + '</div>';
       b.innerHTML =
         '<div class="sleeve-face">' + face + '</div>' +
-        '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#DDDDDA' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '') + '</div>' +
-        '<div class="spine spine-l" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(a.short || a.name) + '</span></div>' +
-        '<div class="spine spine-r" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(a.short || a.name) + '</span></div>';
-      b.addEventListener('click', function () { go(i); });
-      b.addEventListener('mouseenter', function () { if (i !== idx) { hov = i; layout(); } });
-      b.addEventListener('mouseleave', function () { if (hov === i) { hov = null; layout(); } });
+        '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#1D1D1F' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">' : '') + '</div>';
+      b.addEventListener('click', function () { if (!dragged) go(i); });
       flow.appendChild(b);
       return b;
     });
@@ -293,44 +291,79 @@
       return d;
     });
 
-    function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = null; layout(); }
+    function clamp(v) { return Math.max(0, Math.min(n - 1, v)); }
+    function go(i) { target = clamp(Math.round(i)); kick(); }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function tick() {
+      raf = null;
+      var diff = target - pos;
+      pos = Math.abs(diff) < 0.0008 ? target : pos + diff * 0.16;
+      render();
+      if (pos !== target) kick();
+    }
 
-    function layout() {
+    function render() {
       var narrow = window.innerWidth < 760;
-      var gap = narrow ? 34 : 52, first = narrow ? 150 : 215;
+      var gap = narrow ? 30 : 46, first = narrow ? 150 : 215, tilt = 70;
       sleeves.forEach(function (el, i) {
-        var d = i - idx, ad = Math.abs(d), isHov = hov === i && d !== 0, tf;
-        var x = (d < 0 ? -1 : 1) * (first + (ad - 1) * gap);
-        if (d === 0) tf = 'translateZ(90px)';
-        // Hover: the sleeve slides a little out of the row towards you, like pulling a record from a crate.
-        else if (isHov) tf = 'translateX(' + x + 'px) translateY(-26px) translateZ(-44px) rotateY(' + (d < 0 ? 64 : -64) + 'deg)';
-        else tf = 'translateX(' + x + 'px) translateZ(-60px) rotateY(' + (d < 0 ? 68 : -68) + 'deg)';
-        el.style.transform = tf;
-        el.style.zIndex = 100 - ad;
-        el.setAttribute('aria-selected', d === 0 ? 'true' : 'false');
-        el.tabIndex = d === 0 ? 0 : -1;
+        var d = i - pos, ad = Math.abs(d), sg = d < 0 ? -1 : 1, t = Math.min(ad, 1);
+        var x = ad <= 1 ? d * first : sg * (first + (ad - 1) * gap);
+        var z = 90 * (1 - t) - 60 * t;
+        var ry = -sg * tilt * t;
+        el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        el.style.zIndex = 1000 - Math.round(ad * 10);
       });
-      var shown = items[hov != null ? hov : idx];
-      document.getElementById('flow-project').textContent = L.projectName(shown);
-      document.getElementById('flow-award').textContent = L.awardLine(shown).split(' · ')[0];
-      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      var c = Math.round(pos);
+      if (c !== shownIdx) {
+        shownIdx = c;
+        sleeves.forEach(function (el, i) { el.setAttribute('aria-selected', i === c ? 'true' : 'false'); el.tabIndex = i === c ? 0 : -1; });
+        document.getElementById('flow-project').textContent = L.projectName(items[c]);
+        document.getElementById('flow-award').textContent = L.awardLine(items[c]).split(' · ')[0];
+        dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+      }
     }
 
     flow.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
-      if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); }
-    });
-    // Swipe on touch screens.
-    var sx = null;
-    flow.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    flow.addEventListener('touchend', function (e) {
-      if (sx == null) return;
-      var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+      if (e.key === 'ArrowRight') { go(target + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(target - 1); e.preventDefault(); }
     });
 
-    window.addEventListener('resize', layout);
-    layout();
+    // Drag with mouse or finger: the row follows the pointer, a flick carries on, then it settles on a cover.
+    var dragX = null, dragPos = 0, dragged = false, lastX = 0, lastT = 0, vel = 0;
+    function stepPx() { return window.innerWidth < 760 ? 70 : 110; }
+    flow.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      dragX = e.clientX; dragPos = target; dragged = false; lastX = e.clientX; lastT = performance.now(); vel = 0;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (dragX == null) return;
+      var dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (!dragged) return;
+      var now = performance.now(), dt = Math.max(1, now - lastT);
+      vel = 0.8 * vel + 0.2 * ((e.clientX - lastX) / dt);
+      lastX = e.clientX; lastT = now;
+      target = clamp(dragPos - dx / stepPx()); kick();
+    });
+    window.addEventListener('pointerup', function () {
+      if (dragX == null) return;
+      dragX = null;
+      if (dragged) { go(target - vel * 4); setTimeout(function () { dragged = false; }, 0); }
+    });
+
+    // Sideways trackpad swipes (or shift + wheel) scrub through the covers; vertical scrolling still scrolls the page.
+    var wheelEnd = null;
+    flow.addEventListener('wheel', function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      target = clamp(target + dx / 140); kick();
+      clearTimeout(wheelEnd);
+      wheelEnd = setTimeout(function () { go(target); }, 120);
+    }, { passive: false });
+
+    window.addEventListener('resize', render);
+    render();
   }
 
   /* ---------- By award: one card per award, list in a modal ---------- */

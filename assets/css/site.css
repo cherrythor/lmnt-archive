@@ -186,12 +186,13 @@ button { font-family: inherit; }
 .hall { background: #000; color: #F5F5F7; padding: 88px 0 72px; }
 .hall .lede { color: var(--ink-3); }
 .flow-viewport { max-width: 1440px; margin: 40px auto 0; overflow: hidden; }
-.flow { position: relative; height: 470px; perspective: 1100px; }
+.flow { position: relative; height: 470px; perspective: 1100px; cursor: grab; touch-action: pan-y; }
+.flow:active { cursor: grabbing; }
 .sleeve {
   position: absolute; left: 50%; top: 56px; width: 260px; height: 260px; margin-left: -130px;
   padding: 0; border: 0; background: none; cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-style: preserve-3d; will-change: transform;
+  -webkit-user-select: none; user-select: none; touch-action: pan-y;
 }
 .sleeve-face { position: absolute; left: 0; top: 0; width: 260px; height: 260px; overflow: hidden; background: #DDDDDA; }
 .sleeve-face img, .sleeve-mirror img { width: 260px; height: 260px; object-fit: cover; }
@@ -205,13 +206,6 @@ button { font-family: inherit; }
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 48%, rgba(0,0,0,0.42) 100%);
   mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 48%, rgba(0,0,0,0.42) 100%);
 }
-.spine {
-  position: absolute; top: 0; width: 18px; height: 260px;
-  display: flex; align-items: center; justify-content: center;
-}
-.spine span { writing-mode: vertical-rl; font-size: 10px; letter-spacing: 0.12em; font-weight: 600; }
-.spine-l { left: -18px; transform-origin: right center; transform: rotateY(-90deg); }
-.spine-r { left: 260px; transform-origin: left center; transform: rotateY(90deg); }
 .flow-caption { max-width: 640px; margin: 8px auto 0; padding: 0 24px; text-align: center; min-height: 72px; }
 .flow-caption .project { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
 .flow-caption .award { font-size: 17px; color: var(--ink-3); margin-top: 4px; }
