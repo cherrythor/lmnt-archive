@@ -72,7 +72,7 @@ window.LMNT = window.LMNT || {};
     var inner = ic.logo
       ? '<img src="' + L.esc(ic.logo) + '" alt="" style="object-fit:' + ic.fit + '">'
       : '<span class="letter" style="color:' + ic.ink + '">' + L.esc(ic.letter) + '</span>';
-    var pad = ic.pad ? Math.round(ic.pad * 0.24) : 0;
+    var pad = ic.pad ? Math.round(ic.pad * 0.3) : 0;
     return '<span class="award-badge" title="' + L.esc(a.name) + '" style="background:' + ic.tile + ';padding:' + pad + 'px">' + inner + '<span class="sr">' + L.esc(a.name) + '</span></span>';
   };
   L.openModal = function (modal, opener) {

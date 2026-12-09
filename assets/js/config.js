@@ -21,7 +21,7 @@ LMNT.config = {
       icon: { logo: 'assets/img/logos/adesign.png', tile: '#DA0000', pad: 0, fit: 'cover' },
       eyebrow: 'Gold and Bronze, 2025' },
     { key: 'german', match: /^German Design/, name: 'German Design Award', short: 'German Design Award', spine: '#F2C200', spineInk: '#1E1E1E',
-      icon: { logo: 'assets/img/logos/gda.svg', tile: '#F2C200', pad: 24, fit: 'contain' },
+      icon: { logo: 'assets/img/logos/gda-symbol.png', tile: '#FBEC4F', pad: 0, fit: 'cover' },
       eyebrow: 'Winner, 2021' },
     { key: 'sema', match: /아시아기호학회/, name: '아시아기호학회 SEMA Award', short: 'SEMA Award', spine: '#7A1F2B', spineInk: '#FFFFFF',
       icon: { letter: 'S', tile: '#7A1F2B', ink: '#FFFFFF' },
