@@ -195,6 +195,10 @@
    "grain": true,
    "origin": "https://www.korea.ac.kr/CrossEditor/binary/images/000029/5_%EB%8C%80%EB%AC%B8%EC%82%AC%EC%A7%84_%EC%B5%9C%EC%9E%A5%EC%88%9C_1.jpg"
   },
+  "PR-2026-005": {
+   "src": "https://biz.chosun.com/resizer/v2/FGBM7NW5FNE77GXMHGQYPT5HIE.jpg",
+   "grain": false
+  },
   "PR-2026-006": {
    "src": "assets/img/records/PR-2026-006.jpg",
    "grain": true,
@@ -234,6 +238,10 @@
    "src": "assets/img/records/PR-2026-013.jpg",
    "grain": true,
    "origin": "https://img.hankyung.com/photo/202611/0D.46589395.1.jpg"
+  },
+  "PR-2026-014": {
+   "src": "https://biz.chosun.com/resizer/v2/HEJIFTVM4RFFVISBNQBSD4TU7E.JPG",
+   "grain": false
   },
   "TK-2019-001": {
    "src": "assets/img/records/TK-2019-001.jpg",
