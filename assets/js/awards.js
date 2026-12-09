@@ -57,7 +57,9 @@
       ? '<img src="' + esc(r.img) + '" alt="' + esc(L.projectName(r)) + '" loading="lazy">'
       : '<div class="text-tile" style="background:' + a.spine + ';color:' + a.spineInk + '">' + esc(L.projectName(r)) + '</div>';
     var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
-    return '<div class="work"><div class="work-media">' + pic + L.awardBadge(r) + '</div>' +
+    var media = pic + L.awardBadge(r);
+    media = r.link ? '<a class="work-media" href="' + esc(r.link) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + media + '</a>' : '<div class="work-media">' + media + '</div>';
+    return '<div class="work">' + media +
       '<div class="work-title">' + t + '</div><div class="work-sub">' + esc(sub) + '</div></div>';
   }
 

@@ -32,7 +32,10 @@
         ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">'
         : '<div class="text-tile wk-tile"><span>' + esc(r.source) + '</span></div>';
       var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : esc(r.title);
-      return '<div class="work"><div class="work-media">' + pic + (a ? L.awardBadge(r) : '') + '</div>' +
+      var media = pic + (a ? L.awardBadge(r) : '');
+      // The picture opens the link too, not just the title.
+      media = r.link ? '<a class="work-media" href="' + esc(r.link) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + media + '</a>' : '<div class="work-media">' + media + '</div>';
+      return '<div class="work">' + media +
         '<div class="work-title">' + t + '</div><div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div></div>';
     }
     function row(r) {
