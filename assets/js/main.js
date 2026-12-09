@@ -4,101 +4,259 @@
   var esc = L.esc;
 
   L.load().then(function (recs) {
-    var y0 = recs.map(function (r) { return L.year(r.date); }).sort()[0];
-    document.getElementById('intro-lede').textContent =
-      y0 + '–2026, ' + recs.length + '점의 기록이 일곱 개의 방에 모여 있어요.';
     document.getElementById('updated').textContent = '소장품 목록 시트 기준 · ' + L.updated;
 
-    buildCluster(recs);
+    buildStory(recs);
+    buildChapters();
     buildHall(recs);
     buildCards(recs);
     buildHighlights(recs);
     buildCatalogue(recs);
   }).catch(function (err) {
     console.error(err);
-    document.getElementById('intro-lede').textContent = '기록을 불러오지 못했어요. 새로고침해 주세요.';
+    document.getElementById('updated').textContent = '기록을 불러오지 못했어요. 새로고침해 주세요.';
   });
 
-  /* ---------- Intro: dots gather into seven rooms as you scroll ---------- */
-  function buildCluster(recs) {
-    var box = document.getElementById('cluster');
-    var rooms = L.config.rooms.map(function (room) {
-      return Object.assign({}, room, { n: recs.filter(room.test).length });
-    });
-    var seed = 7;
-    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    var pal = ['#1D1D1F', '#3A3A3C', '#6E6E73', '#86868B', '#AEAEB2', '#C7C7CC', '#D2D2D7', '#CFF7C0', '#E8FFE0'];
-    var narrow = window.matchMedia('(max-width: 760px)').matches;
-    var dots = [];
-    var frag = document.createDocumentFragment();
+  /* ---------- Intro: a scroll story in four scenes ----------
+   * 1. "lmntcompany archive" alone on white
+   * 2. archive pictures float in, some real, most faint
+   * 3. they spread out and the statement appears
+   * 4. every record gathers into its room, seven clusters in a ring
+   */
+  var STORY = { titleOut: [0.03, 0.11], tilesIn: [0.06, 0.2], spread: [0.28, 0.4], statementIn: [0.32, 0.4],
+    statementOut: [0.54, 0.6], gather: [0.58, 0.8], rooms: 0.78 };
+  // Where pictures float in scene 2: left, top as a share of the screen, width in px at 1440 wide, p = portrait.
+  var SLOTS = [
+    [0.15, 0.04, 110, 'p'], [0.42, 0.08, 250, 'p'], [0.73, -0.02, 210, 'l'], [-0.01, 0.38, 110, 'p'],
+    [0.12, 0.5, 150, 'p'], [0.43, 0.44, 280, 'l'], [0.9, 0.38, 200, 'p'], [0.66, 0.72, 170, 'l'],
+    [0.73, 0.64, 210, 'p'], [0.2, 0.8, 190, 'p'], [0.03, 0.88, 110, 'l'], [0.47, 0.86, 210, 'l'],
+    [0.86, 0.86, 230, 'l'], [0.3, 0.24, 90, 'p'], [0.6, 0.24, 120, 'p'], [0.31, 0.62, 140, 'l']
+  ];
 
-    rooms.forEach(function (room, i) {
-      var ang = -Math.PI / 2 + (i / rooms.length) * Math.PI * 2;
-      var rx = narrow ? 22 : 24, ry = narrow ? 30 : 33;
-      var cx = 50 + Math.cos(ang) * rx, cy = 50 + Math.sin(ang) * ry;
-      var count = Math.max(3, room.n * 3);
-      var spread = 0.45 + Math.sqrt(room.n / 26) * 0.75;
-      for (var k = 0; k < count; k++) {
-        var r = Math.sqrt(rnd()) * spread, t = rnd() * Math.PI * 2;
-        var s = (narrow ? 7 : 10) + Math.floor(rnd() * (narrow ? 10 : 16));
-        dots.push({
-          ex: cx + Math.cos(t) * r * (narrow ? 7 : 6.5), ey: cy + Math.sin(t) * r * (narrow ? 5 : 9),
-          sx: 4 + rnd() * 92, sy: 4 + rnd() * 92,
-          w: s, h: Math.round(s * (0.75 + rnd() * 0.5)), bg: pal[Math.floor(rnd() * 6)], o: 1
-        });
-      }
-      var lx = 50 + Math.cos(ang) * (narrow ? 25 : 37), ly = 50 + Math.sin(ang) * (narrow ? 42 : 46);
-      var c = Math.cos(ang);
-      var align = c > 0.3 ? 'left' : (c < -0.3 ? 'right' : 'center');
-      var tf = align === 'left' ? 'translate(0,-50%)' : (align === 'right' ? 'translate(-100%,-50%)' : 'translate(-50%,-50%)');
+  function buildStory(recs) {
+    var story = document.getElementById('intro');
+    var stage = story.querySelector('.story-stage');
+    var box = document.getElementById('tiles');
+    var roomsEl = document.getElementById('rooms');
+    var title = document.getElementById('s-title');
+    var statement = document.getElementById('s-statement');
+    var seed = 11;
+    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var greys = ['#1D1D1F', '#3A3A3C', '#56565A', '#6E6E73', '#86868B', '#A1A1A6', '#AEAEB2', '#C7C7CC'];
+
+    var rooms = L.config.rooms.map(function (room) { return Object.assign({ n: 0 }, room); });
+    var roomOf = function (r) {
+      for (var i = 0; i < rooms.length; i++) if (rooms[i].test(r)) return i;
+      return -1;
+    };
+
+    // One tile per record, plus two smaller echoes, so each room reads as a cluster.
+    var tiles = [];
+    recs.forEach(function (r) {
+      var ri = roomOf(r); if (ri < 0) return;
+      rooms[ri].n++;
+      for (var e = 0; e < 3; e++) tiles.push({ room: ri, img: e === 0 || rnd() < 0.5 ? r.img : '', echo: e > 0, code: r.code });
+    });
+    // A faint scatter in the middle of the ring, as in Getty's picture.
+    for (var k = 0; k < 46; k++) tiles.push({ room: -1, img: '', ambient: true });
+
+    // Scene 2: the first pictures go into the slots, real images first, then faint ones.
+    var withImg = tiles.filter(function (t) { return t.img && !t.echo; });
+    var faint = tiles.filter(function (t) { return !t.img && !t.echo && !t.ambient; });
+    SLOTS.forEach(function (slot, i) {
+      var t = (i % 2 === 0 ? withImg.shift() : faint.shift()) || withImg.shift() || faint.shift();
+      if (!t) return;
+      t.slot = slot; t.order = i;
+    });
+
+    tiles.forEach(function (t) {
+      t.grey = greys[Math.floor(rnd() * greys.length)];
+      t.size = 0.55 + rnd() * 0.9;   // cluster size factor
+      t.ang = rnd() * Math.PI * 2; t.rad = Math.sqrt(rnd());
+      t.from = { x: rnd(), y: rnd() };   // where non-slot tiles appear from
+      t.delay = rnd();
+      var el = document.createElement('div');
+      el.className = 'tile' + (t.img ? '' : ' is-faint');
+      if (t.img) el.innerHTML = '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async">';
+      else el.style.background = t.ambient ? '#E8E8ED' : t.grey;
+      t.veil = document.createElement('div');
+      t.veil.style.cssText = 'position:absolute;inset:0;background:#F4F4F6';
+      if (!t.img) el.appendChild(t.veil);
+      t.el = el;
+      box.appendChild(el);
+    });
+
+    var y0 = recs.map(function (r) { return L.year(r.date); }).sort()[0];
+    document.getElementById('story-core').innerHTML = recs.length + ' records<br>' + y0 + '–2026';
+
+    // Room labels.
+    var labels = rooms.map(function (room) {
       var a = document.createElement('a');
       a.className = 'room' + (room.href ? '' : ' is-soon');
       a.href = room.href || '#catalog';
-      a.style.left = lx + '%'; a.style.top = ly + '%'; a.style.transform = tf; a.style.textAlign = align;
       a.innerHTML = '<div class="room-name">' + esc(room.name) + '</div>' +
         '<div class="room-sub">' + esc(room.label) + ' · ' + room.n + '</div>' +
         '<div class="room-enter">' + (room.href ? 'Enter ›' : 'Catalogue에서 보기 ›') + '</div>';
-      if (!room.href) a.title = '방은 준비 중이에요';
-      frag.appendChild(a);
+      roomsEl.appendChild(a);
+      return a;
     });
-    // A faint core in the middle, so the picture reads as one collection.
-    for (var k2 = 0; k2 < 60; k2++) {
-      var r2 = Math.sqrt(rnd()) * 20, t2 = rnd() * Math.PI * 2, s2 = 6 + Math.floor(rnd() * 10);
-      dots.push({ ex: 50 + Math.cos(t2) * r2, ey: 50 + Math.sin(t2) * r2 * 1.35, sx: 50 + Math.cos(t2) * r2, sy: 50 + Math.sin(t2) * r2 * 1.35,
-        w: s2, h: s2, bg: pal[Math.floor(rnd() * pal.length)], o: +(0.15 + rnd() * 0.45).toFixed(2) });
-    }
-    dots.forEach(function (d) {
-      var el = document.createElement('div');
-      el.className = 'dot';
-      el.style.width = d.w + 'px'; el.style.height = d.h + 'px';
-      el.style.background = d.bg; el.style.opacity = d.o;
-      d.el = el;
-      frag.insertBefore(el, frag.firstChild);
-    });
-    box.appendChild(frag);
 
-    var W = 0, H = 0, ticking = false;
-    function measure() { W = box.clientWidth; H = box.clientHeight; render(); }
-    function progress() {
-      if (reduceMotion) return 1;
-      // Scattered when the page opens; gathered after about half a screen of scrolling.
-      var p = window.scrollY / Math.max(240, window.innerHeight * 0.45);
-      return Math.max(0, Math.min(1, p));
+    var W, H, narrow, geo = [];
+    function measure() {
+      W = stage.clientWidth; H = stage.clientHeight; narrow = W < 760;
+      var s = Math.min(W / 1440, H / 900) * (narrow ? 1.5 : 1);
+      var rx = W * (narrow ? 0.35 : 0.25), ry = H * (narrow ? 0.27 : 0.3);
+      geo = rooms.map(function (room, i) {
+        var ang = -Math.PI / 2 + (i / rooms.length) * Math.PI * 2;
+        var cx = W / 2 + Math.cos(ang) * rx, cy = H / 2 + Math.sin(ang) * ry;
+        var spread = (narrow ? 18 : 26) + Math.sqrt(room.n) * (narrow ? 7 : 13) * Math.max(0.7, s);
+        var lx = W / 2 + Math.cos(ang) * rx * (narrow ? 1.25 : 1.5), ly = H / 2 + Math.sin(ang) * ry * (narrow ? 1.42 : 1.38);
+        var c = Math.cos(ang);
+        var align = c > 0.3 ? 'left' : (c < -0.3 ? 'right' : 'center');
+        // On a phone there is no room beside the ring, so each label sits just under its cluster.
+        if (narrow) { align = 'center'; lx = cx; ly = cy + spread * 0.95 + 30; }
+        var lab = labels[i];
+        // Keep every label on screen and below the floating nav.
+        var lw = lab.offsetWidth || (narrow ? 116 : 230), lh = lab.offsetHeight || 60;
+        var left = align === 'left' ? lx : (align === 'right' ? lx - lw : lx - lw / 2);
+        left = Math.max(8, Math.min(W - lw - 8, left));
+        var top = Math.max(narrow ? 92 : 104, Math.min(H - lh - 12, ly - lh / 2));
+        lab.style.left = left + 'px'; lab.style.top = top + 'px'; lab.style.textAlign = align;
+        lab.style.transform = 'none';
+        return { cx: cx, cy: cy, spread: spread };
+      });
+      var unit = Math.max(9, (narrow ? 13 : 20) * Math.min(1.2, W / 1440 * 1.1));
+      tiles.forEach(function (t) {
+        // Final place in the ring.
+        var csz = Math.round(unit * t.size * (t.ambient ? 0.75 : 1));
+        if (t.ambient) {
+          t.c = { x: W / 2 + Math.cos(t.ang) * t.rad * rx * 0.55 - csz / 2, y: H / 2 + Math.sin(t.ang) * t.rad * ry * 0.6 - csz / 2, w: csz };
+        } else {
+          var g = geo[t.room];
+          t.c = { x: g.cx + Math.cos(t.ang) * t.rad * g.spread - csz / 2, y: g.cy + Math.sin(t.ang) * t.rad * g.spread * 0.9 - csz / 2, w: csz };
+        }
+        // Scene 2 slot, and where it drifts in scene 3.
+        if (t.slot) {
+          var sl = t.slot, f = narrow ? 0.55 : Math.min(1.1, W / 1440);
+          var w = Math.round(sl[2] * f), h = Math.round(w * (sl[3] === 'p' ? 1.32 : 0.74));
+          var x = sl[0] * W, y = sl[1] * H;
+          t.base = { w: w, h: h };
+          t.s = { x: x, y: y };
+          // Scene 3: move each picture out of the statement's way, keeping its direction from the centre.
+          var mx = x + w / 2 - W / 2, my = y + h / 2 - H / 2;
+          var nx = mx / (W / 2), ny = my / (H / 2), len = Math.hypot(nx, ny) || 1;
+          if (len < 0.05) { nx = 0.3; ny = 1; len = Math.hypot(nx, ny); }
+          var reach = Math.max(len * 1.25, narrow ? 1.02 : 0.92);
+          t.d = { x: W / 2 + nx / len * reach * (W / 2) - w / 2, y: H / 2 + ny / len * reach * (H / 2) - h / 2 };
+        } else {
+          t.base = { w: csz, h: csz };
+          var edge = t.from;
+          t.s = t.d = { x: edge.x * W, y: edge.y * H };
+        }
+        t.el.style.width = t.base.w + 'px'; t.el.style.height = t.base.h + 'px';
+      });
+      render();
     }
-    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function span(p, r) { return clamp01((p - r[0]) / (r[1] - r[0])); }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function progress() {
+      var top = story.offsetTop, range = story.offsetHeight - stage.clientHeight;
+      return clamp01((window.scrollY - top) / range);
+    }
+    story._progressAt = function (p) { return story.offsetTop + p * (story.offsetHeight - stage.clientHeight); };
+
+    var ticking = false;
     function render() {
       ticking = false;
-      var p = ease(progress());
-      dots.forEach(function (d) {
-        var x = (d.sx + (d.ex - d.sx) * p) / 100 * W - d.w / 2;
-        var y = (d.sy + (d.ey - d.sy) * p) / 100 * H - d.h / 2;
-        d.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      var p = reduceMotion ? 1 : progress();
+      title.style.opacity = 1 - span(p, STORY.titleOut);
+      title.style.transform = 'translate(-50%, calc(-50% - ' + (span(p, STORY.titleOut) * 24) + 'px))';
+      var sIn = span(p, STORY.statementIn), sOut = span(p, STORY.statementOut);
+      statement.style.opacity = sIn * (1 - sOut);
+      statement.style.transform = 'translate(-50%, calc(-50% + ' + ((1 - sIn) * 24 - sOut * 24) + 'px))';
+      statement.classList.toggle('is-live', sIn > 0.9 && sOut < 0.1);
+      var sp = ease(span(p, STORY.spread)), ga = ease(span(p, STORY.gather));
+
+      tiles.forEach(function (t) {
+        var x, y, k, op, veil;
+        if (t.slot) {
+          var tin = span(p, [STORY.tilesIn[0] + t.order * 0.007, STORY.tilesIn[0] + t.order * 0.007 + 0.07]);
+          var bx = t.s.x + (t.d.x - t.s.x) * sp, by = t.s.y + (t.d.y - t.s.y) * sp + (1 - ease(tin)) * 40;
+          x = bx + (t.c.x - bx) * ga; y = by + (t.c.y - by) * ga;
+          k = 1 + (t.c.w / t.base.w - 1) * ga;
+          op = ease(tin);
+          veil = 0.94 * (1 - ga);
+        } else {
+          var gin = ease(span(p, [STORY.gather[0] + t.delay * 0.08, STORY.gather[0] + t.delay * 0.08 + 0.12]));
+          x = t.s.x + (t.c.x - t.s.x) * gin; y = t.s.y + (t.c.y - t.s.y) * gin;
+          k = 1;
+          op = t.ambient ? gin * 0.45 : gin;
+          veil = t.ambient ? 0 : 0.85 * (1 - gin);
+        }
+        t.el.style.opacity = op.toFixed(3);
+        t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+        if (!t.img) t.veil.style.opacity = veil.toFixed(3);
       });
-      box.classList.toggle('is-gathered', p > 0.92);
+      story.classList.toggle('is-gathered', p >= STORY.rooms);
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
     window.addEventListener('resize', measure);
+    document.getElementById('scroll-down').addEventListener('click', function () {
+      window.scrollTo({ top: story._progressAt(0.84), behavior: 'smooth' });
+    });
     measure();
+  }
+
+  /* ---------- Chapter bar on the right edge ---------- */
+  function buildChapters() {
+    var bar = document.getElementById('chapters');
+    var story = document.getElementById('intro');
+    var marks = [
+      { name: 'Archive', at: function () { return story._progressAt(0); } },
+      { name: 'Collection', at: function () { return story._progressAt(0.2); } },
+      { name: 'Statement', at: function () { return story._progressAt(0.44); } },
+      { name: 'Rooms', at: function () { return story._progressAt(0.84); } },
+      { name: 'Awards Hall', id: 'awards', dark: true },
+      { name: 'By award', sel: '.by-award' },
+      { name: 'Highlights', id: 'highlights' },
+      { name: 'Catalogue', id: 'catalog' }
+    ];
+    marks.forEach(function (m) {
+      if (!m.at) {
+        var el = m.id ? document.getElementById(m.id) : document.querySelector(m.sel);
+        m.el = el;
+        m.at = function () { return el.getBoundingClientRect().top + window.scrollY - 1; };
+      }
+      var b = document.createElement('button');
+      b.setAttribute('aria-label', m.name + '(으)로 이동');
+      b.title = m.name;
+      b.innerHTML = '<span></span>';
+      b.addEventListener('click', function () { window.scrollTo({ top: m.at() + 2, behavior: 'smooth' }); });
+      bar.appendChild(b);
+      m.btn = b;
+    });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY + 4, cur = 0;
+      var tops = marks.map(function (m) { return m.at(); });
+      tops.forEach(function (t, i) { if (y >= t) cur = i; });
+      var next = tops[cur + 1] != null ? tops[cur + 1] : document.documentElement.scrollHeight - window.innerHeight;
+      var fill = Math.max(0, Math.min(1, (y - tops[cur]) / Math.max(1, next - tops[cur])));
+      marks.forEach(function (m, i) {
+        m.btn.setAttribute('aria-current', i === cur ? 'step' : 'false');
+        m.btn.firstChild.style.height = i === cur ? Math.round(fill * 100) + '%' : '0';
+      });
+      // Light bar over white sections, dark bar over the black hall.
+      var hall = document.getElementById('awards').getBoundingClientRect();
+      var mid = window.innerHeight / 2;
+      bar.classList.toggle('on-dark', hall.top < mid && hall.bottom > mid);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   /* ---------- Awards Hall: cover flow of every award ---------- */

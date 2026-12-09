@@ -27,15 +27,21 @@
 </div>
 
 <main>
-  <section id="intro" class="intro">
-    <div class="wrap center">
-      <h1 class="h-hero">Nine years of records</h1>
-      <p class="lede" id="intro-lede">2017–2026, 엘레멘트컴퍼니의 기록이 일곱 개의 방에 모여 있어요.</p>
+  <section id="intro" class="story" aria-label="LMNT Archive 소개">
+    <div class="story-stage">
+      <div class="story-tiles" id="tiles" aria-hidden="true"></div>
+      <div class="story-rooms" id="rooms" aria-label="유형별 기록 묶음"></div>
+      <p class="story-core" id="story-core"></p>
+      <div class="story-title" id="s-title">
+        <img src="assets/img/logos/lmnt-wordmark-black.svg" alt="lmnt company">
+        <span>archive</span>
+      </div>
+      <div class="story-statement" id="s-statement">
+        <p class="story-eyebrow">Nine Years of Records, 2017–2026</p>
+        <h1 class="h-hero">A business humanist that designs stakeholders&#8217; brand experiences for their business impact.</h1>
+        <button class="scroll-down" id="scroll-down"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1.5 8.5 7 14l5.5-5.5" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll down</button>
+      </div>
     </div>
-    <div class="cluster-stage">
-      <div class="cluster" id="cluster" aria-label="유형별 기록 묶음"></div>
-    </div>
-    <p class="intro-note">스크롤하면 기록이 방마다 모여요</p>
   </section>
 
   <section id="awards" class="hall" aria-labelledby="hall-title">
@@ -120,6 +126,8 @@
     <span id="updated"></span>
   </div>
 </footer>
+
+<nav class="chapters" id="chapters" aria-label="장면 이동"></nav>
 
 <div class="modal" id="award-modal" aria-hidden="true">
   <div class="modal-scrim" data-close></div>

@@ -12,6 +12,7 @@
   --orange: #F26B1D;
   --wide: 1200px;
   --gutter: 22px;
+  --serif: "Times New Roman", Times, "Nanum Myeongjo", "AppleMyungjo", serif;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -38,8 +39,9 @@ button { font-family: inherit; }
 .center { text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.h-hero { margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
-.h-section { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.07; font-weight: 700; letter-spacing: -0.015em; }
+/* Big titles are set in Times New Roman Regular, the archive voice. Everything else stays in the system face. */
+.h-hero { margin: 0; font-family: var(--serif); font-size: clamp(40px, 6vw, 84px); line-height: 1.08; font-weight: 400; letter-spacing: -0.01em; }
+.h-section { margin: 0; font-family: var(--serif); font-size: clamp(40px, 5.2vw, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -0.01em; }
 .lede { margin: 12px 0 0; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; font-weight: 500; color: var(--ink-2); }
 .more { font-size: 17px; white-space: nowrap; }
 
@@ -85,25 +87,71 @@ button { font-family: inherit; }
 }
 .pager-dots button[aria-current="true"] { width: 44px; background: var(--ink); }
 
-/* ---------- Intro: records gathering into rooms ---------- */
-.intro { padding: 136px 0 40px; }
-.cluster-stage { position: relative; max-width: 1440px; margin: 24px auto 0; padding: 0 32px; overflow: hidden; }
-.cluster { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 600px; }
-.cluster .dot {
-  position: absolute; left: 0; top: 0; border-radius: 3px;
-  will-change: transform;
+/* ---------- Intro: a scroll story in four scenes ---------- */
+.story { position: relative; height: 560vh; }
+.story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.story-tiles { position: absolute; inset: 0; }
+.tile {
+  position: absolute; left: 0; top: 0; overflow: hidden; background: #F2F2F4;
+  transform-origin: 0 0; will-change: transform, opacity; opacity: 0;
 }
-.cluster .room {
-  position: absolute; z-index: 2; width: 220px; color: var(--ink); text-decoration: none;
-  opacity: 0; transition: opacity 0.5s ease;
+.tile.is-faint { background: #F4F4F6; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.story-title {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: baseline; gap: 14px; white-space: nowrap;
 }
-.cluster.is-gathered .room { opacity: 1; }
-.cluster .room:hover { text-decoration: none; }
+.story-title img { height: clamp(30px, 4.4vw, 56px); width: auto; align-self: center; }
+.story-title span { font-family: var(--serif); font-size: clamp(38px, 5.6vw, 72px); line-height: 1; color: var(--ink); }
+.story-statement {
+  position: absolute; left: 50%; top: 50%; width: min(1100px, calc(100% - 48px));
+  transform: translate(-50%, -50%); text-align: center; opacity: 0; pointer-events: none;
+}
+.story-statement.is-live { pointer-events: auto; }
+.story-eyebrow { margin: 0 0 28px; font-size: 17px; font-weight: 600; }
+.story-statement .h-hero { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.2; letter-spacing: -0.02em; }
+.scroll-down {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 56px; height: 52px; padding: 0 24px;
+  border: 0; border-radius: 14px; background: #F0F0F2; color: var(--ink); font-size: 17px; font-weight: 500; cursor: pointer;
+}
+.scroll-down:hover { background: var(--fill); }
+.story-rooms { position: absolute; inset: 0; pointer-events: none; }
+.story-rooms .room {
+  position: absolute; width: 230px; color: var(--ink); text-decoration: none;
+  opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
+}
+.story.is-gathered .story-rooms .room { opacity: 1; pointer-events: auto; }
+.story-rooms .room:hover { text-decoration: none; }
+.story-rooms .room:hover .room-name { color: var(--orange); }
 .room-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .room-sub { font-size: 14px; line-height: 1.4; color: var(--ink-2); margin-top: 2px; }
 .room-enter { font-size: 14px; color: var(--orange); margin-top: 4px; }
 .room.is-soon .room-enter { color: var(--ink-3); }
-.intro-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+.story-core {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
+  font-family: var(--serif); font-size: 22px; line-height: 1.25; text-align: center; color: var(--ink);
+  opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
+}
+.story.is-gathered .story-core { opacity: 1; }
+
+/* ---------- Chapter bar (right edge) ---------- */
+.chapters {
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 16px 10px; border-radius: 18px; background: rgba(240, 240, 242, 0.86);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.chapters button {
+  position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px;
+  background: var(--ink); cursor: pointer; transition: height 0.35s ease, background 0.35s ease;
+}
+.chapters button::after { content: ""; position: absolute; inset: -6px -10px; }
+.chapters button[aria-current="step"] { height: 56px; background: #D2D2D7; overflow: hidden; }
+.chapters button span { position: absolute; left: 0; top: 0; width: 8px; height: 0; border-radius: 4px; background: var(--ink); }
+.chapters.on-dark { background: rgba(40, 40, 42, 0.8); }
+.chapters.on-dark button { background: #F5F5F7; }
+.chapters.on-dark button[aria-current="step"] { background: #48484A; }
+.chapters.on-dark button span { background: #F5F5F7; }
 
 /* ---------- Awards Hall (cover flow) ---------- */
 .hall { background: #000; color: #F5F5F7; padding: 88px 0 72px; }
@@ -280,6 +328,7 @@ body.has-modal { overflow: hidden; }
 
 /* ---------- Awards room ---------- */
 .room-hero { padding: 136px 0 56px; text-align: center; }
+.singles h2, .founder-box h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
 .room-hero .seg { margin-top: 40px; }
 .room-hero .seg button { height: 48px; padding: 0 24px; font-size: 17px; }
 .view-text { max-width: 760px; margin: 28px auto 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
@@ -320,10 +369,10 @@ body.has-modal { overflow: hidden; }
 .masonry { column-width: 260px; column-gap: 24px; margin-top: 32px; }
 .masonry .work { break-inside: avoid; margin-bottom: 32px; }
 .singles { padding: 64px 0 0; }
-.singles h2 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.015em; }
+.singles h2 { margin: 0; font-size: 48px; }
 .founder-box { margin-top: 56px; padding: 40px; background: var(--bg-2); border-radius: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
 .founder-box > div:first-child { flex: 1 1 260px; }
-.founder-box h2 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.015em; }
+.founder-box h2 { margin: 0; font-size: 40px; }
 .founder-cards { flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .founder-card { background: #FFF; border-radius: 18px; padding: 24px; }
 .founder-card img { width: 140px; height: auto; border-radius: 10px; margin-bottom: 14px; }
@@ -336,12 +385,17 @@ body.has-modal { overflow: hidden; }
   .nav-shell { display: flex; justify-content: center; }
   .nav { justify-content: space-between; width: 100%; }
   .nav-search { height: 40px; padding: 0 18px; }
-  .intro { padding-top: 112px; }
-  .cluster { aspect-ratio: auto; height: 720px; min-height: 0; }
-  .cluster-stage { padding: 0 8px; }
-  .cluster .room { width: 118px; }
-  .room-name { font-size: 15px; }
+  .story { height: 520vh; }
+  .story-rooms .room { width: 108px; }
+  .room-name { font-size: 14px; }
   .room-sub, .room-enter { font-size: 11px; }
+  .story-core { font-size: 16px; }
+  .story-eyebrow { font-size: 14px; margin-bottom: 18px; }
+  .scroll-down { margin-top: 36px; }
+  .chapters { display: none; }
+  .story-title { gap: 8px; }
+  .story-title img { height: 24px; }
+  .story-title span { font-size: 32px; }
   .table-wrap { overflow: visible; }
   .cat-table { min-width: 0; }
   .cat-table thead { display: none; }
@@ -368,5 +422,5 @@ body.has-modal { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sleeve, .hl-slide, .award-card, .cluster .room { transition: none; }
+  .sleeve, .hl-slide, .award-card, .story-rooms .room { transition: none; }
 }
