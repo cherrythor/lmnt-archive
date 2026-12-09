@@ -75,6 +75,26 @@ window.LMNT = window.LMNT || {};
     var pad = ic.pad ? Math.round(ic.pad * 0.3) : 0;
     return '<span class="award-badge" title="' + L.esc(a.name) + '" style="background:' + ic.tile + ';padding:' + pad + 'px">' + inner + '<span class="sr">' + L.esc(a.name) + '</span></span>';
   };
+  // Search text for a record: its fields plus the other-language names of anything it mentions,
+  // so "카카오" finds Kakao AI Campus and "award" finds 어워드.
+  L.searchText = function (r) {
+    if (r._hay) return r._hay;
+    var base = [r.code, r.type, r.scope, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
+    var flat = base.replace(/\s+/g, '');
+    var extra = [];
+    (L.config.searchAliases || []).forEach(function (group) {
+      if (group.some(function (w) { w = w.toLowerCase(); return base.indexOf(w) > -1 || flat.indexOf(w.replace(/\s+/g, '')) > -1; })) extra.push(group.join(' '));
+    });
+    var hay = (base + ' ' + extra.join(' ')).toLowerCase();
+    r._hay = hay + ' ' + hay.replace(/\s+/g, '');
+    return r._hay;
+  };
+  L.matches = function (r, q) {
+    var words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    var hay = L.searchText(r);
+    return words.every(function (w) { return hay.indexOf(w) > -1; });
+  };
   L.openModal = function (modal, opener) {
     modal._opener = opener || document.activeElement;
     modal.classList.add('is-open');
@@ -103,7 +123,7 @@ window.LMNT = window.LMNT || {};
     menuBtn.innerHTML = '<span></span><span></span>';
     var panel = document.createElement('div');
     panel.className = 'nav-panel'; panel.hidden = true;
-    panel.innerHTML = links ? links.innerHTML : '';
+    panel.innerHTML = (links ? links.innerHTML : '') + '<a href="#" class="nav-panel-search">Search</a>';
     nav.appendChild(menuBtn);
     nav.parentNode.appendChild(panel);
     function setMenu(open) {
@@ -111,7 +131,10 @@ window.LMNT = window.LMNT || {};
       panel.hidden = !open; nav.classList.toggle('menu-open', open);
     }
     menuBtn.addEventListener('click', function () { setMenu(panel.hidden); });
-    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('.nav-panel-search')) { e.preventDefault(); openSearch(); return; }
+      if (e.target.closest('a')) setMenu(false);
+    });
 
     // Search opens a panel right here instead of jumping to the catalogue.
     var box = document.createElement('div');
@@ -121,7 +144,7 @@ window.LMNT = window.LMNT || {};
       '<div class="search-sheet" role="dialog" aria-modal="true" aria-label="검색">' +
         '<div class="search-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 15 15"><circle cx="6.3" cy="6.3" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
         '<input type="search" placeholder="Search the archive — 제목, 매체, 프로젝트" autocomplete="off" aria-label="아카이브 검색">' +
-        '<button class="search-close" data-close aria-label="닫기">Cancel</button></div>' +
+        '<button class="search-close" data-close aria-label="닫기"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>' +
         '<p class="search-hint"></p><ul class="search-results"></ul>' +
       '</div>';
     document.body.appendChild(box);
@@ -129,11 +152,8 @@ window.LMNT = window.LMNT || {};
     var recs = null;
     function draw() {
       if (!recs) return;
-      var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      var out = !words.length ? recs.slice(0, 8) : recs.filter(function (r) {
-        var hay = [r.code, r.type, r.scope, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) >= 0; });
-      });
+      var words = input.value.trim().split(/\s+/).filter(Boolean);
+      var out = !words.length ? recs.slice(0, 8) : recs.filter(function (r) { return L.matches(r, input.value); });
       hint.textContent = words.length ? out.length + ' records' : 'Latest records';
       list.innerHTML = out.slice(0, 40).map(function (r) {
         var meta = '<span class="sr-meta">' + L.esc(r.type) + ' · ' + L.esc(r.source) + ' · ' + L.esc(r.date) + '</span>';

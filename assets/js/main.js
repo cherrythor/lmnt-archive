@@ -495,6 +495,9 @@
     var countEl = document.getElementById('cat-count');
     var typesEl = document.getElementById('cat-types');
     var state = { q: '', type: '' };
+    var STEP = 12, limit = STEP;
+    var moreBtn = document.getElementById('cat-more');
+    moreBtn.addEventListener('click', function () { limit += STEP * 2; render(); });
     var types = ['어워드', '언론 기사', '해외 매체', '강연·학회', '칼럼·기고', '저서', '기타'];
 
     typesEl.innerHTML = ['전체 유형'].concat(types).map(function (tp, i) {
@@ -502,16 +505,17 @@
     }).join('');
 
     function render() {
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       var out = rows.filter(function (r) {
         if (state.type && r.type !== state.type) return false;
-        if (!words.length) return true;
-        var hay = [r.code, r.type, r.scope, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) > -1; });
+        return L.matches(r, state.q);
       });
       countEl.textContent = out.length === rows.length ? '전체 ' + rows.length + '건' : rows.length + '건 중 ' + out.length + '건';
-      if (!out.length) { body.innerHTML = '<tr><td colspan="5" class="cat-empty">맞는 기록이 없어요.</td></tr>'; return; }
-      body.innerHTML = out.map(function (r) {
+      if (!out.length) { moreBtn.hidden = true; body.innerHTML = '<tr><td colspan="5" class="cat-empty">맞는 기록이 없어요.</td></tr>'; return; }
+      // Long lists open in steps: the first rows, then "Show more".
+      var shown = out.slice(0, limit);
+      moreBtn.hidden = out.length <= limit;
+      moreBtn.lastChild.textContent = 'Show more · ' + (out.length - limit);
+      body.innerHTML = shown.map(function (r) {
         var title = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : esc(r.title);
         return '<tr><td class="c-muted" style="color:var(--ink)">' + esc(r.type) + '</td>' +
           '<td class="c-muted">' + esc(r.scope) + '</td><td class="c-muted">' + esc(r.date) + '</td>' +
@@ -519,10 +523,10 @@
       }).join('');
     }
 
-    q.addEventListener('input', function () { state.q = q.value.trim(); render(); });
+    q.addEventListener('input', function () { state.q = q.value.trim(); limit = STEP; render(); });
     typesEl.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      state.type = b.getAttribute('data-type');
+      state.type = b.getAttribute('data-type'); limit = STEP;
       typesEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       render();
     });

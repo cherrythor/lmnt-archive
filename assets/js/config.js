@@ -69,6 +69,48 @@ LMNT.config = {
   },
   highlightCount: 3,
 
+  // Names that should find each other in search, in Korean and English.
+  // Add a line when a new project, client or medium appears.
+  searchAliases: [
+    ['lmnt', '엘레멘트', '엘레멘트컴퍼니', 'lmnt company', 'element'],
+    ['최장순', 'choi jangsoon', 'jangsoon choi', 'choi', '대표', 'founder', 'ceo'],
+    ['어워드', 'award', 'awards', '수상', 'prize', 'winner'],
+    ['언론 기사', 'press', 'news', 'article', '기사', '언론'],
+    ['해외 매체', 'international', 'global', 'overseas', '해외'],
+    ['강연·학회', 'talk', 'talks', 'lecture', 'conference', '강연', '학회', '세미나'],
+    ['칼럼·기고', 'column', 'essay', '칼럼', '기고'],
+    ['저서', 'book', 'books', 'published', '책', '출간'],
+    ['기타', 'other', 'misc'],
+    ['lg u+', 'lg uplus', 'lgu+', 'lg유플러스', '엘지유플러스', '유플러스', 'simply. u+', 'simply u+'],
+    ['namuh', '나무증권', '나무', 'nh investment', 'nh투자증권', '엔에이치'],
+    ['kakao', '카카오', 'kakao ai campus', '카카오 ai 캠퍼스'],
+    ['parata', '파라타', '파라타항공', 'parata air'],
+    ['hidden hour', '히든아워'],
+    ['lotte duty free', '롯데면세점', '롯데'],
+    ['soomgo', '숨고'],
+    ['8perscent', '에잇퍼센트', '8퍼센트'],
+    ['365 days market', '365일장', '삼육오일장'],
+    ['stradvision', '스트라드비젼', '스트라드비전'],
+    ['barogo', '바로고'],
+    ['i3io', '아이쓰리아이오', '오리온', 'orion'],
+    ['made in gwangjang', '메이드인광장', '광장시장', '광장'],
+    ['skylife', '스카이라이프'],
+    ['lmnt schnitt', '엘레멘트슈니트', '슈니트'],
+    ['sebasi', '세바시'],
+    ['red dot', '레드닷'],
+    ['if design', 'if 디자인', '아이에프'],
+    ['world brand design', 'wbds', '월드브랜드디자인'],
+    ['a′ design', "a' design", 'a design award', '에이디자인'],
+    ['german design', '저먼디자인', '독일 디자인'],
+    ['sema', '세마', '아시아기호학회', 'semiotic'],
+    ['국가경쟁력', 'national competitiveness'],
+    ['월간 디자인', 'monthly design', 'design+', '디자인플러스'],
+    ['헤이팝', 'heypop'], ['롱블랙', 'longblack'], ['중앙일보', 'joongang'], ['매일경제', 'maeil', 'mk'],
+    ['한국경제', 'hankyung'], ['헤럴드경제', 'herald'], ['코리아헤럴드', 'korea herald'], ['조선비즈', 'chosun biz'],
+    ['아시아경제', 'asiae', 'asia economy'], ['비즈한국', 'bizhankook', 'bbconf']
+  ],
+
+
   // The seven rooms of the intro, in clockwise order from the top.
   // Rooms without a page yet open the catalogue already filtered to their records (`find`).
   rooms: [
