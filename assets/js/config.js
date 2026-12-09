@@ -111,17 +111,15 @@ LMNT.config = {
   ],
 
 
-  // The eight rooms of the intro, in clockwise order from the top.
-  // Every room but Awards opens its tab in the wunderkammer.
+  // The six rooms of the archive, in clockwise order from the top. Rooms are by kind of record only;
+  // the founder's own records sit with the rest (decided 2026-12-09).
   rooms: [
-    { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' && r.scope === '회사' },
-    { name: 'Press', label: '언론 기사', en: 'News, Features', test: r => r.type === '언론 기사' && r.scope === '회사', key: 'press', href: 'wunderkammer.html?room=press' },
-    { name: 'International', label: '해외 매체', en: 'Global Media', test: r => r.type === '해외 매체', key: 'international', href: 'wunderkammer.html?room=international' },
-    { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회' && r.scope === '회사', key: 'talks', href: 'wunderkammer.html?room=talks' },
-    { name: 'Columns', label: '칼럼·기고', en: 'Columns, Essays', test: r => r.type === '칼럼·기고', key: 'columns', href: 'wunderkammer.html?room=columns' },
-    { name: 'Miscellany', label: '기타', en: 'Other Records', test: r => r.type === '기타' && r.scope === '회사', key: 'miscellany', href: 'wunderkammer.html?room=miscellany' },
-    { name: 'Books', label: '저서', en: 'Published Books', test: r => r.type === '저서', key: 'books' },
-    { name: 'The Founder', label: '최장순 대표 · 인터뷰, 강연', en: 'Interview, Lecture', test: r => r.scope === '대표 개인' && r.type !== '저서', key: 'founder', href: 'wunderkammer.html?room=founder' }
+    { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' },
+    { name: 'Press', label: '언론 기사', en: 'News, Features, Interviews', test: r => r.type === '언론 기사', key: 'press' },
+    { name: 'International', label: '해외 매체', en: 'Global Media', test: r => r.type === '해외 매체', key: 'international' },
+    { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회', key: 'talks' },
+    { name: 'Books & Columns', label: '저서·칼럼', en: 'Books, Columns, Essays', test: r => r.type === '저서' || r.type === '칼럼·기고', key: 'books' },
+    { name: 'Other', label: '기타', en: 'Other Records', test: r => r.type === '기타', key: 'other' }
   ],
 
   // A short introduction shown on a record's page (books for now), in our own words.
