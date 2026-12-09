@@ -42,7 +42,7 @@
   </section>
 </main>
 <script>
-Promise.all([fetch('data/records.json').then(r => r.json()), fetch('data/image-candidates.json').then(r => r.json())]).then(function (res) {
+Promise.all([fetch('data/records.json?t=' + Date.now()).then(r => r.json()), fetch('data/image-candidates.json?t=' + Date.now()).then(r => r.json())]).then(function (res) {
   var recs = {}; res[0].records.forEach(function (r) { recs[r[0]] = { title: r[4], source: r[5], date: r[3] }; });
   var c = res[1].candidates, esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
   var codes = Object.keys(c);
