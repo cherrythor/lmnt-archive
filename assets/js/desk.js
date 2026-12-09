@@ -96,6 +96,7 @@
       if (!r) { detail.hidden = true; home.hidden = false; markActive(); return; }
       markRead(r.code);
       var rm = roomOf(r);
+      var intro = (L.config.intros || {})[r.code] || '';
       var related = r.project ? recs.filter(function (x) { return x !== r && x.project && (x.project.indexOf(r.project) > -1 || r.project.indexOf(x.project) > -1); }) : [];
       detail.innerHTML =
         '<a class="dk-pill dk-back" href="#">← Back</a>' +
@@ -104,10 +105,11 @@
           '<div class="dk-rec-text">' +
             '<p class="dk-mute dk-small">' + esc(rm ? rm.name : r.type) + '</p>' +
             '<h1>' + esc(r.title) + '</h1>' +
-            '<dl class="dk-facts"><div><dt>Source</dt><dd>' + esc(r.source) + '</dd></div><div><dt>Date</dt><dd>' + esc(r.date) + '</dd></div>' +
+            (intro ? '<p class="dk-intro">' + esc(intro) + '</p>' : '') +
+            '<dl class="dk-facts"><div><dt>' + (r.type === '저서' ? 'Publisher' : 'Source') + '</dt><dd>' + esc(r.source) + '</dd></div><div><dt>Date</dt><dd>' + esc(r.date) + '</dd></div>' +
               (r.project ? '<div><dt>Project</dt><dd>' + esc(r.project) + '</dd></div>' : '') +
               '<div><dt>Scope</dt><dd>' + esc(r.scope) + '</dd></div></dl>' +
-            (r.link ? '<a class="dk-pill dk-pill--white" href="' + esc(r.link) + '" target="_blank" rel="noopener">Open site ↗</a>' : '<p class="dk-mute dk-small">링크 없음</p>') +
+            (r.link ? '<a class="dk-pill dk-pill--white" href="' + esc(r.link) + '" target="_blank" rel="noopener">Open site ↗</a>' : (intro ? '' : '<p class="dk-mute dk-small">링크 없음</p>')) +
           '</div>' +
         '</article>' +
         (related.length ? '<section class="dk-panel dk-rel"><p class="dk-mute dk-small">Related records</p>' + related.map(function (x) {

@@ -240,3 +240,6 @@
 @media (max-width: 600px) {
   .dk-hall .flow { transform: scale(.72); transform-origin: 50% 0; margin-bottom: -112px; }
 }
+
+/* Short introduction on a record's page (books). */
+.dk-intro { font-size: 17px; line-height: 1.6; color: var(--fg); margin: -8px 0 28px; max-width: 560px; }

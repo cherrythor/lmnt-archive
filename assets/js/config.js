@@ -111,7 +111,7 @@ LMNT.config = {
   ],
 
 
-  // The seven rooms of the intro, in clockwise order from the top.
+  // The eight rooms of the intro, in clockwise order from the top.
   // Every room but Awards opens its tab in the wunderkammer.
   rooms: [
     { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' && r.scope === '회사' },
@@ -120,6 +120,15 @@ LMNT.config = {
     { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회' && r.scope === '회사', key: 'talks', href: 'wunderkammer.html?room=talks' },
     { name: 'Columns', label: '칼럼·기고', en: 'Columns, Essays', test: r => r.type === '칼럼·기고', key: 'columns', href: 'wunderkammer.html?room=columns' },
     { name: 'Miscellany', label: '기타', en: 'Other Records', test: r => r.type === '기타' && r.scope === '회사', key: 'miscellany', href: 'wunderkammer.html?room=miscellany' },
-    { name: 'The Founder', label: '최장순 대표 · 저서, 인터뷰, 강연', en: 'Published, Interview, Lecture', test: r => r.scope === '대표 개인', key: 'founder', href: 'wunderkammer.html?room=founder' }
-  ]
+    { name: 'Books', label: '저서', en: 'Published Books', test: r => r.type === '저서', key: 'books' },
+    { name: 'The Founder', label: '최장순 대표 · 인터뷰, 강연', en: 'Interview, Lecture', test: r => r.scope === '대표 개인' && r.type !== '저서', key: 'founder', href: 'wunderkammer.html?room=founder' }
+  ],
+
+  // A short introduction shown on a record's page (books for now), in our own words.
+  intros: {
+    'BK-2017-001': '업(業)의 본질에서 출발해 브랜드 컨셉을 찾아가는 방법을 인문학의 시선으로 정리한 첫 책. 실제 브랜딩 프로젝트를 사례로, 경영과 인문학이 현장에서 어떻게 만나는지 보여준다.',
+    'BK-2018-001': '좋은 기획은 일상의 습관에서 나온다는 생각으로, 관찰하고 질문하고 생각을 다듬는 크리에이티브 디렉터의 방법을 모았다. 기획자·마케터에게 오래 읽혀 온 책으로, 2023년 개정판이 나왔다.',
+    'BK-2020-001': '물건이 아니라 의미를 파는 법. 기호학을 바탕으로 브랜드에 담긴 의미를 찾고, 옮기고, 넓혀 가는 사고법을 국내외 브랜드 사례와 함께 풀었다.',
+    'BK-2023-001': '길에 떨어진 전단처럼 그냥 지나치기 쉬운 일상의 장면에서 기획의 단서를 읽어내는 책. 관점만 바꾸면 누구나 생활 속에서 크리에이티브를 연습할 수 있다고 말한다.'
+  }
 };
