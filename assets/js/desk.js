@@ -142,17 +142,21 @@
     filters.innerHTML = '<button class="dk-chip" data-room="" aria-pressed="true">All</button>' + rooms.map(function (rm) {
       return '<button class="dk-chip" data-room="' + esc(rm.name) + '" aria-pressed="false">' + esc(rm.name) + '</button>';
     }).join('');
+    // In the full view a record opens its own link (article, award page) in a new tab; only records without one open on the right.
+    function openAttrs(r) {
+      return r.link ? 'href="' + esc(r.link) + '" target="_blank" rel="noopener"' : 'href="#r=' + esc(r.code) + '" data-close-all';
+    }
     function drawAll() {
       var out = recs.filter(function (r) { return (!fRoom || fRoom.test(r)) && L.matches(r, q.value); });
       grid.hidden = mode !== 'grid'; listEl.hidden = mode !== 'list';
       if (mode === 'grid') grid.innerHTML = out.map(function (r) {
-        return '<a class="dk-tile" href="#r=' + esc(r.code) + '" data-close-all>' +
+        return '<a class="dk-tile" ' + openAttrs(r) + '>' +
           '<span class="dk-tile-img">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg dk-noimg--big">' + esc(r.source) + '</span>') + '</span>' +
           '<span class="dk-tile-cap"><span>' + esc(r.title) + '</span><span class="dk-mute">' + esc(r.source) + ' · ' + esc(r.date) + '</span></span></a>';
       }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
       else listEl.innerHTML = out.map(function (r) {
         var rm = roomOf(r);
-        return '<a class="dk-lrow" href="#r=' + esc(r.code) + '" data-close-all>' +
+        return '<a class="dk-lrow" ' + openAttrs(r) + '>' +
           '<span class="dk-l-room">' + esc(rm ? rm.name : r.type) + '</span><span class="dk-l-title">' + esc(r.title) + '</span>' +
           '<span class="dk-l-src">' + esc(r.source) + '</span><span class="dk-l-date">' + esc(r.date) + '</span></a>';
       }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
