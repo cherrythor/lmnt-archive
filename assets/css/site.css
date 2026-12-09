@@ -203,8 +203,8 @@ button { font-family: inherit; }
 .sleeve-mirror {
   position: absolute; left: 0; top: 262px; width: 260px; height: 260px; overflow: hidden; border-radius: 8px;
   transform: scaleY(-1); pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,0.16) 100%);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,0.16) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,0.128) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,0.128) 100%);
 }
 .flow-caption { max-width: 640px; margin: 8px auto 0; padding: 0 24px; text-align: center; min-height: 72px; }
 .flow-caption .project { font-size: 23px; font-weight: 400; letter-spacing: -0.01em; margin-top: 6px; }
