@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>이미지 검토 · LMNT Archive</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .rv { max-width: 1200px; margin: 0 auto; padding: 56px 22px 96px; }
+  .rv h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 56px; }
+  .rv .lede { font-size: 19px; }
+  .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; margin-top: 40px; }
+  .rv-card { margin: 0; }
+  .rv-img { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 13px; }
+  .rv-img img { width: 100%; height: 100%; object-fit: cover; }
+  .rv-code { margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .rv-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+  .rv-src { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .rv-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mint); font-size: 11px; color: #000; }
+  .rv-missing { margin-top: 64px; }
+  .rv-missing h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; margin: 0; }
+  .rv-missing li { font-size: 15px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main class="rv">
+  <h1>Image review</h1>
+  <p class="lede" id="lede">각 기록 링크에서 가져온 대표 이미지 후보예요. 바꾸거나 뺄 것을 소장번호로 알려주세요.</p>
+  <div class="rv-grid" id="grid"></div>
+  <section class="rv-missing">
+    <h2>Still missing</h2>
+    <p class="group-sub">링크가 없거나 사이트가 막혀 이미지를 못 찾은 기록이에요. 폴더나 인스타그램에서 채워야 해요.</p>
+    <ul id="missing"></ul>
+  </section>
+</main>
+<script>
+Promise.all([fetch('data/records.json').then(r => r.json()), fetch('data/image-candidates.json').then(r => r.json())]).then(function (res) {
+  var recs = {}; res[0].records.forEach(function (r) { recs[r[0]] = { title: r[4], source: r[5], date: r[3] }; });
+  var c = res[1].candidates, esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
+  var codes = Object.keys(c);
+  document.getElementById('lede').textContent = '각 기록 링크에서 가져온 대표 이미지 후보 ' + codes.length + '장이에요. 바꾸거나 뺄 것을 소장번호로 알려주세요.';
+  document.getElementById('grid').innerHTML = codes.map(function (k) {
+    var r = recs[k] || {}, it = c[k];
+    var tag = it.from === 'youtube' ? 'YouTube 썸네일' : (it.from === 'focus9-project' ? 'Focus 9 안의 LMNT 이미지' : (it.from.indexOf('same') === 0 ? '같은 링크' : '기사 대표 이미지'));
+    return '<figure class="rv-card"><div class="rv-img"><img src="' + esc(it.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'불러오지 못함\'"></div>' +
+      '<div class="rv-code">' + esc(k) + '</div><div class="rv-title">' + esc(r.title) + '</div>' +
+      '<div class="rv-src">' + esc(r.source) + ' · ' + esc(r.date) + '</div><span class="rv-tag">' + tag + '</span></figure>';
+  }).join('');
+  document.getElementById('missing').innerHTML = res[1].missing.map(function (k) {
+    var r = recs[k] || {}; return '<li><strong>' + esc(k) + '</strong> ' + esc(r.title) + ' <span style="color:var(--ink-2)">— ' + esc(r.source) + '</span></li>';
+  }).join('');
+});
+</script>
+</body>
+</html>
