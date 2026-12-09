@@ -1,383 +1,383 @@
 {
-  "updated": "2026-12-09",
-  "note": "승인된 대표 이미지(기사·영상 원본 주소). 수상작 사진은 config.js images(assets/img/awards)가 우선.",
-  "images": {
-    "AW-2022-001": {
-      "src": "assets/img/records/AW-2022-001.jpg",
-      "grain": false,
-      "award": true,
-      "origin": "https://ifdalivestorage.blob.core.windows.net/user-uploads/781477/350063/00000000-0000-0000-0000-000000000000/01_main_entry_img.jpg",
-      "thumb": "assets/img/thumbs/AW-2022-001.jpg?v=20261209"
-    },
-    "AW-2022-002": {
-      "src": "assets/img/records/AW-2022-002.jpg?v=20261209c",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2022-002.jpg?v=20261209"
-    },
-    "AW-2022-004": {
-      "src": "assets/img/records/AW-2022-004.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2022-004.jpg?v=20261209"
-    },
-    "AW-2023-001": {
-      "src": "assets/img/records/AW-2023-001.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2023-001.jpg?v=20261209"
-    },
-    "AW-2024-001": {
-      "src": "assets/img/records/AW-2024-001.jpg",
-      "grain": true,
-      "origin": "https://cdn.iconsumer.or.kr/news/photo/202412/27001_35169_3239.jpg",
-      "thumb": "assets/img/thumbs/AW-2024-001.jpg?v=20261209"
-    },
-    "AW-2025-002": {
-      "src": "assets/img/records/AW-2025-002.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2025-002.jpg?v=20261209"
-    },
-    "AW-2025-003": {
-      "src": "assets/img/records/AW-2025-003.jpg?v=20261209b",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2025-003.jpg?v=20261209"
-    },
-    "AW-2026-001": {
-      "src": "assets/img/records/AW-2026-001.jpg",
-      "grain": false,
-      "award": true,
-      "origin": "https://worldbranddesign.com/api/storage/objects/uploads/entry-media/99326dbb-af1e-47a0-9e25-b3a32cde26c1/entry-28289-208965-main.webp",
-      "thumb": "assets/img/thumbs/AW-2026-001.jpg?v=20261209"
-    },
-    "AW-2026-002": {
-      "src": "assets/img/records/AW-2026-002.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2026-002.jpg?v=20261209"
-    },
-    "BK-2018-001": {
-      "src": "assets/img/records/BK-2018-001.jpg",
-      "grain": true,
-      "origin": "https://img.ridicdn.net/cover/754037736/xxlarge"
-    },
-    "CL-2025-001": {
-      "src": "assets/img/records/CL-2025-001.jpg",
-      "grain": true,
-      "origin": "https://static.wixstatic.com/media/f14780_a6be45e16973474f8d557152d52a110c~mv2.jpg/v1/fill/w_1564,h_1044,al_c/f14780_a6be45e16973474f8d557152d52a110c~mv2.jpg"
-    },
-    "FT-2024-001": {
-      "src": "assets/img/records/FT-2024-001.jpg",
-      "grain": true,
-      "origin": "https://www.koreadaily.com/data/photo/thumbnail/2024/07/04/56b79717-0739-443c-8902-564048f1f207.jpg"
-    },
-    "FT-2025-001": {
-      "src": "assets/img/records/FT-2025-001.png",
-      "grain": true,
-      "origin": "https://competition.adesignaward.com/award-winner-design-1200.php?ID=167330"
-    },
-    "FT-2025-002": {
-      "src": "assets/img/records/FT-2025-002.png",
-      "grain": true,
-      "origin": "https://competition.adesignaward.com/award-winner-design-1200.php?ID=170399"
-    },
-    "OT-2024-001": {
-      "src": "assets/img/records/OT-2024-001.jpg",
-      "grain": true,
-      "origin": "https://s.bizhankook.com/attachments_og/2026/08/92677_og_325634ad.jpg"
-    },
-    "PR-2017-002": {
-      "src": "assets/img/records/PR-2017-002.jpg",
-      "grain": true,
-      "origin": "https://image.fnnews.com/resource/media/image/2017/08/03/201708031742279145_e.jpg"
-    },
-    "PR-2018-001": {
-      "src": "assets/img/records/PR-2018-001.jpg",
-      "grain": true,
-      "origin": "http://archivenew.vop.co.kr/images/mobilethumbnail/2018-12/17011953_DSC_5461.JPG"
-    },
-    "PR-2019-001": {
-      "src": "assets/img/records/PR-2019-001.jpg",
-      "grain": true,
-      "origin": "https://cdn.skkuw.com/news/photo/201903/20849_9902_5122.jpg"
-    },
-    "PR-2020-002": {
-      "src": "assets/img/records/PR-2020-002.jpg",
-      "grain": true,
-      "origin": "https://s.bizhankook.com/attachments/2026/05/baf1254e496f.jpg"
-    },
-    "PR-2020-003": {
-      "src": "assets/img/records/PR-2020-003.jpg",
-      "grain": true,
-      "origin": "https://cdn.startuptoday.kr/news/photo/202010/40577_20657_4532.jpg"
-    },
-    "PR-2020-004": {
-      "src": "assets/img/records/PR-2020-004.jpg",
-      "grain": true,
-      "origin": "https://image.yes24.com/images/chyes24/e/8/b/9/e8b9cd6c60a18e4f1d207e963737c63d.jpg"
-    },
-    "PR-2021-002": {
-      "src": "assets/img/records/PR-2021-002.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2021/11/05170226/211026000000554_O-832x436-1.jpg"
-    },
-    "PR-2022-001": {
-      "src": "assets/img/records/PR-2022-001.jpg",
-      "grain": true,
-      "origin": "https://cphoto.asiae.co.kr/listimglink/1/2022112215081725850_1669097297.png"
-    },
-    "PR-2022-002": {
-      "src": "assets/img/records/PR-2022-002.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/02/05170226/220228000000241_O-832x830-1.jpg"
-    },
-    "PR-2022-003": {
-      "src": "assets/img/records/PR-2022-003.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/M0yDBlY2A-s/maxresdefault.jpg"
-    },
-    "PR-2023-004": {
-      "src": "assets/img/records/PR-2023-004.png",
-      "grain": true,
-      "origin": "https://c.longblack.co/image/20230707/168870620218c2c7d8c0394aa2b0c3551d81490b67.png"
-    },
-    "PR-2023-005": {
-      "src": "assets/img/records/PR-2023-005.png",
-      "grain": true,
-      "origin": "https://artmore.kr/upfile/editor/images/000028/20231128140428769_VC9PDYN3.png"
-    },
-    "PR-2023-006": {
-      "src": "assets/img/records/PR-2023-006.png",
-      "grain": true,
-      "origin": "https://cdn.imweb.me/thumbnail/20230613/e4a69bb3e48b2.png"
-    },
-    "PR-2024-001": {
-      "src": "assets/img/records/PR-2024-001.jpg",
-      "grain": true,
-      "origin": "https://storage.heypop.kr/assets/2024/03/28010232/1-4.jpg"
-    },
-    "PR-2025-001": {
-      "src": "assets/img/records/PR-2025-001.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/12/01212651/20251220_122024-832x520.jpg"
-    },
-    "PR-2025-003": {
-      "src": "assets/img/records/PR-2025-003.jpg",
-      "grain": true,
-      "origin": "https://img1.daumcdn.net/thumb/S1200x630/?fname=https://t1.daumcdn.net/news/202510/31/chosunbiz/20251031094249544pkwr.jpg"
-    },
-    "PR-2025-004": {
-      "src": "assets/img/records/PR-2025-004.jpg",
-      "grain": true,
-      "origin": "https://image.brandbrief.co.kr/site/data/img/2025/08/29/2025082908817_5.jpg"
-    },
-    "PR-2025-005": {
-      "src": "assets/img/records/PR-2025-005.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/04/05162135/Skylife_File-No_1-832x1040.jpg"
-    },
-    "PR-2025-006": {
-      "src": "assets/img/records/PR-2025-006.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/10/23222922/resize_Parata_lmnt_06-832x555.jpg"
-    },
-    "PR-2026-001": {
-      "src": "assets/img/records/PR-2026-001.png",
-      "grain": true,
-      "origin": "https://c.longblack.co/image/20260116/17685563091d0c238a11d510547659b2483c2e3864.png"
-    },
-    "PR-2026-002": {
-      "src": "assets/img/records/PR-2026-002.jpg",
-      "grain": true,
-      "origin": "https://img.hankyung.com/photo/202604/0D.44021114.1.jpg"
-    },
-    "PR-2026-003": {
-      "src": "assets/img/records/PR-2026-003.jpg",
-      "grain": true,
-      "origin": "https://www.korea.ac.kr/CrossEditor/binary/images/000029/5_%EB%8C%80%EB%AC%B8%EC%82%AC%EC%A7%84_%EC%B5%9C%EC%9E%A5%EC%88%9C_1.jpg"
-    },
-    "PR-2026-005": {
-      "src": "assets/img/records/PR-2026-005.jpg",
-      "grain": false,
-      "origin": "04 LMNT PR (company folder)"
-    },
-    "PR-2026-006": {
-      "src": "assets/img/records/PR-2026-006.jpg",
-      "grain": true,
-      "origin": "https://wimg.heraldcorp.com/news/cms/2026/11/12/news-p.v1.20261112.b96ec60a259e48c2b6aa41d73354e344_P1.jpg"
-    },
-    "PR-2026-007": {
-      "src": "assets/img/records/PR-2026-007.jpg",
-      "grain": true,
-      "origin": "https://cdn.kunews.ac.kr/news/photo/202503/43606_33662_449.jpg"
-    },
-    "PR-2026-008": {
-      "src": "assets/img/records/PR-2026-008.jpg",
-      "grain": true,
-      "origin": "https://wimg.heraldcorp.com/news/cms/2026/11/30/news-p.v1.20261130.9653b09e6bd341a7ba4f7425cac76656_P2.jpg"
-    },
-    "PR-2026-009": {
-      "src": "assets/img/records/PR-2026-009.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/01/01210436/20260108_024210-832x858.jpg"
-    },
-    "PR-2026-010": {
-      "src": "assets/img/records/PR-2026-010.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/03/31111524/Ifaward-Soomgo_4-832x468.jpg"
-    },
-    "PR-2026-011": {
-      "src": "assets/img/records/PR-2026-011.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/06/04155127/20260604065125-20260604_065125-832x555.jpg"
-    },
-    "PR-2026-012": {
-      "src": "assets/img/records/PR-2026-012.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/07/01172704/20260701082704-20260701_082704.jpg"
-    },
-    "PR-2026-013": {
-      "src": "assets/img/records/PR-2026-013.jpg",
-      "grain": true,
-      "origin": "https://img.hankyung.com/photo/202611/0D.46589395.1.jpg"
-    },
-    "PR-2026-014": {
-      "src": "assets/img/records/PR-2026-014.jpg",
-      "grain": false,
-      "origin": "04 LMNT PR (company folder)"
-    },
-    "TK-2019-001": {
-      "src": "assets/img/records/TK-2019-001.jpg",
-      "grain": true,
-      "origin": "https://s.bizhankook.com/attachments/2026/05/a587f09391c3.jpg"
-    },
-    "TK-2020-001": {
-      "src": "assets/img/records/TK-2020-001.jpg",
-      "grain": true,
-      "origin": "https://static.ebs.co.kr/images/public/2020/10/13/14/58/48/cbc67836-15a5-4006-97f1-b318aec520d4.jpg"
-    },
-    "TK-2020-002": {
-      "src": "assets/img/records/TK-2020-002.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/cKzd2ep3cQE/maxresdefault.jpg"
-    },
-    "TK-2021-001": {
-      "src": "assets/img/records/TK-2021-001.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/UG-_m-AARmA/maxresdefault.jpg"
-    },
-    "TK-2021-002": {
-      "src": "assets/img/records/TK-2021-002.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/L4FRFHDtF20/maxresdefault.jpg"
-    },
-    "TK-2021-003": {
-      "src": "assets/img/records/TK-2021-003.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/CGyMu-d5lBE/maxresdefault.jpg"
-    },
-    "TK-2023-001": {
-      "src": "assets/img/records/TK-2023-001.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/LWP0RvjaB-E/maxresdefault.jpg"
-    },
-    "TK-2023-002": {
-      "src": "assets/img/records/TK-2023-002.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxresdefault.jpg"
-    },
-    "TK-2024-001": {
-      "src": "assets/img/records/TK-2024-001.jpg",
-      "grain": true,
-      "origin": "https://www.koreadaily.com/data/photo/thumbnail/2024/07/04/56b79717-0739-443c-8902-564048f1f207.jpg"
-    },
-    "TK-2024-002": {
-      "src": "assets/img/records/TK-2024-002.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxresdefault.jpg"
-    },
-    "TK-2024-003": {
-      "src": "assets/img/records/TK-2024-003.png",
-      "grain": true,
-      "origin": "https://design-science.or.kr/society/designScience/board/downloadBoardImage?uploadedFileId=93912"
-    },
-    "TK-2024-004": {
-      "src": "assets/img/records/TK-2024-004.jpg",
-      "grain": true,
-      "origin": "https://londonkoreanlinks.net/wp-content/uploads/2024/09/Poster-of-2nd-Hallyu-Festival-hero.jpg"
-    },
-    "TK-2024-005": {
-      "src": "assets/img/records/TK-2024-005.jpg",
-      "grain": true,
-      "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2024/04/05201730/%EA%B9%80%EB%8C%80%EC%8B%9D%EA%B5%90%EC%88%98-4.jpg"
-    },
-    "TK-2025-001": {
-      "src": "assets/img/records/TK-2025-001.jpg",
-      "grain": true,
-      "origin": "https://www.korea.ac.kr/CrossEditor/binary/images/000029/5_%EB%8C%80%EB%AC%B8%EC%82%AC%EC%A7%84_%EC%B5%9C%EC%9E%A5%EC%88%9C_1.jpg"
-    },
-    "TK-2025-002": {
-      "src": "assets/img/records/TK-2025-002.png",
-      "grain": true,
-      "origin": "https://storage.ghost.io/c/b6/51/b651c236-8ffa-4b60-89e0-a48718ab78eb/content/images/2025/06/Group-5125-1.png"
-    },
-    "TK-2025-003": {
-      "src": "assets/img/records/TK-2025-003.jpg",
-      "grain": true,
-      "origin": "https://i.ytimg.com/vi/E8YJhFoz0NI/maxresdefault.jpg"
-    },
-    "TK-2026-002": {
-      "src": "assets/img/records/TK-2026-002.jpg",
-      "grain": true,
-      "origin": "https://s.bizhankook.com/attachments_og/2026/10/136766_og_616052c7.jpg"
-    },
-    "AW-2026-003": {
-      "src": "assets/img/records/AW-2026-003.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2026-003.jpg?v=20261209"
-    },
-    "AW-2025-005": {
-      "src": "assets/img/records/AW-2025-005.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2025-005.jpg?v=20261209"
-    },
-    "AW-2025-004": {
-      "src": "assets/img/records/AW-2025-004.jpg?v=20261209",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2025-004.jpg?v=20261209"
-    },
-    "AW-2022-003": {
-      "src": "assets/img/records/AW-2022-003.jpg?v=20261209c",
-      "grain": false,
-      "award": true,
-      "origin": "supplied by LMNT (chat upload, 2026-12-09)",
-      "thumb": "assets/img/thumbs/AW-2022-003.jpg?v=20261209"
-    },
-    "AW-2021-001": {
-      "thumb": "assets/img/thumbs/AW-2021-001.jpg?v=20261209"
-    },
-    "AW-2025-001": {
-      "thumb": "assets/img/thumbs/AW-2025-001.jpg?v=20261209"
-    },
-    "AW-2026-004": {
-      "thumb": "assets/img/thumbs/AW-2026-004.jpg?v=20261209"
-    },
-    "AW-2026-005": {
-      "thumb": "assets/img/thumbs/AW-2026-005.jpg?v=20261209"
-    }
+ "updated": "2026-12-09",
+ "note": "승인된 대표 이미지(기사·영상 원본 주소). 수상작 사진은 config.js images(assets/img/awards)가 우선.",
+ "images": {
+  "AW-2022-001": {
+   "src": "assets/img/records/AW-2022-001.jpg",
+   "grain": false,
+   "award": true,
+   "origin": "https://ifdalivestorage.blob.core.windows.net/user-uploads/781477/350063/00000000-0000-0000-0000-000000000000/01_main_entry_img.jpg",
+   "thumb": "assets/img/thumbs/AW-2022-001.jpg?v=20261209"
+  },
+  "AW-2022-002": {
+   "src": "assets/img/records/AW-2022-002.jpg?v=20261209c",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2022-002.jpg?v=20261209"
+  },
+  "AW-2022-004": {
+   "src": "assets/img/records/AW-2022-004.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2022-004.jpg?v=20261209"
+  },
+  "AW-2023-001": {
+   "src": "assets/img/records/AW-2023-001.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2023-001.jpg?v=20261209"
+  },
+  "AW-2024-001": {
+   "src": "assets/img/records/AW-2024-001.jpg",
+   "grain": true,
+   "origin": "https://cdn.iconsumer.or.kr/news/photo/202412/27001_35169_3239.jpg",
+   "thumb": "assets/img/thumbs/AW-2024-001.jpg?v=20261209"
+  },
+  "AW-2025-002": {
+   "src": "assets/img/records/AW-2025-002.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2025-002.jpg?v=20261209"
+  },
+  "AW-2025-003": {
+   "src": "assets/img/records/AW-2025-003.jpg?v=20261209b",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2025-003.jpg?v=20261209"
+  },
+  "AW-2026-001": {
+   "src": "assets/img/records/AW-2026-001.jpg",
+   "grain": false,
+   "award": true,
+   "origin": "https://worldbranddesign.com/api/storage/objects/uploads/entry-media/99326dbb-af1e-47a0-9e25-b3a32cde26c1/entry-28289-208965-main.webp",
+   "thumb": "assets/img/thumbs/AW-2026-001.jpg?v=20261209"
+  },
+  "AW-2026-002": {
+   "src": "assets/img/records/AW-2026-002.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2026-002.jpg?v=20261209"
+  },
+  "BK-2018-001": {
+   "src": "assets/img/records/BK-2018-001.jpg",
+   "grain": true,
+   "origin": "https://img.ridicdn.net/cover/754037736/xxlarge"
+  },
+  "CL-2025-001": {
+   "src": "assets/img/records/CL-2025-001.jpg",
+   "grain": true,
+   "origin": "https://static.wixstatic.com/media/f14780_a6be45e16973474f8d557152d52a110c~mv2.jpg/v1/fill/w_1564,h_1044,al_c/f14780_a6be45e16973474f8d557152d52a110c~mv2.jpg"
+  },
+  "FT-2024-001": {
+   "src": "assets/img/records/FT-2024-001.jpg",
+   "grain": true,
+   "origin": "https://www.koreadaily.com/data/photo/thumbnail/2024/07/04/56b79717-0739-443c-8902-564048f1f207.jpg"
+  },
+  "FT-2025-001": {
+   "src": "assets/img/records/FT-2025-001.png",
+   "grain": true,
+   "origin": "https://competition.adesignaward.com/award-winner-design-1200.php?ID=167330"
+  },
+  "FT-2025-002": {
+   "src": "assets/img/records/FT-2025-002.png",
+   "grain": true,
+   "origin": "https://competition.adesignaward.com/award-winner-design-1200.php?ID=170399"
+  },
+  "OT-2024-001": {
+   "src": "assets/img/records/OT-2024-001.jpg",
+   "grain": true,
+   "origin": "https://s.bizhankook.com/attachments_og/2026/08/92677_og_325634ad.jpg"
+  },
+  "PR-2017-002": {
+   "src": "assets/img/records/PR-2017-002.jpg",
+   "grain": true,
+   "origin": "https://image.fnnews.com/resource/media/image/2017/08/03/201708031742279145_e.jpg"
+  },
+  "PR-2018-001": {
+   "src": "assets/img/records/PR-2018-001.jpg",
+   "grain": true,
+   "origin": "http://archivenew.vop.co.kr/images/mobilethumbnail/2018-12/17011953_DSC_5461.JPG"
+  },
+  "PR-2019-001": {
+   "src": "assets/img/records/PR-2019-001.jpg",
+   "grain": true,
+   "origin": "https://cdn.skkuw.com/news/photo/201903/20849_9902_5122.jpg"
+  },
+  "PR-2020-002": {
+   "src": "assets/img/records/PR-2020-002.jpg",
+   "grain": true,
+   "origin": "https://s.bizhankook.com/attachments/2026/05/baf1254e496f.jpg"
+  },
+  "PR-2020-003": {
+   "src": "assets/img/records/PR-2020-003.jpg",
+   "grain": true,
+   "origin": "https://cdn.startuptoday.kr/news/photo/202010/40577_20657_4532.jpg"
+  },
+  "PR-2020-004": {
+   "src": "assets/img/records/PR-2020-004.jpg",
+   "grain": true,
+   "origin": "https://image.yes24.com/images/chyes24/e/8/b/9/e8b9cd6c60a18e4f1d207e963737c63d.jpg"
+  },
+  "PR-2021-002": {
+   "src": "assets/img/records/PR-2021-002.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2021/11/05170226/211026000000554_O-832x436-1.jpg"
+  },
+  "PR-2022-001": {
+   "src": "assets/img/records/PR-2022-001.jpg",
+   "grain": true,
+   "origin": "https://cphoto.asiae.co.kr/listimglink/1/2022112215081725850_1669097297.png"
+  },
+  "PR-2022-002": {
+   "src": "assets/img/records/PR-2022-002.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/02/05170226/220228000000241_O-832x830-1.jpg"
+  },
+  "PR-2022-003": {
+   "src": "assets/img/records/PR-2022-003.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/M0yDBlY2A-s/maxresdefault.jpg"
+  },
+  "PR-2023-004": {
+   "src": "assets/img/records/PR-2023-004.png",
+   "grain": true,
+   "origin": "https://c.longblack.co/image/20230707/168870620218c2c7d8c0394aa2b0c3551d81490b67.png"
+  },
+  "PR-2023-005": {
+   "src": "assets/img/records/PR-2023-005.png",
+   "grain": true,
+   "origin": "https://artmore.kr/upfile/editor/images/000028/20231128140428769_VC9PDYN3.png"
+  },
+  "PR-2023-006": {
+   "src": "assets/img/records/PR-2023-006.png",
+   "grain": true,
+   "origin": "https://cdn.imweb.me/thumbnail/20230613/e4a69bb3e48b2.png"
+  },
+  "PR-2024-001": {
+   "src": "assets/img/records/PR-2024-001.jpg",
+   "grain": true,
+   "origin": "https://storage.heypop.kr/assets/2024/03/28010232/1-4.jpg"
+  },
+  "PR-2025-001": {
+   "src": "assets/img/records/PR-2025-001.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/12/01212651/20251220_122024-832x520.jpg"
+  },
+  "PR-2025-003": {
+   "src": "assets/img/records/PR-2025-003.jpg",
+   "grain": true,
+   "origin": "https://img1.daumcdn.net/thumb/S1200x630/?fname=https://t1.daumcdn.net/news/202510/31/chosunbiz/20251031094249544pkwr.jpg"
+  },
+  "PR-2025-004": {
+   "src": "assets/img/records/PR-2025-004.jpg",
+   "grain": true,
+   "origin": "https://image.brandbrief.co.kr/site/data/img/2025/08/29/2025082908817_5.jpg"
+  },
+  "PR-2025-005": {
+   "src": "assets/img/records/PR-2025-005.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/04/05162135/Skylife_File-No_1-832x1040.jpg"
+  },
+  "PR-2025-006": {
+   "src": "assets/img/records/PR-2025-006.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2025/10/23222922/resize_Parata_lmnt_06-832x555.jpg"
+  },
+  "PR-2026-001": {
+   "src": "assets/img/records/PR-2026-001.png",
+   "grain": true,
+   "origin": "https://c.longblack.co/image/20260116/17685563091d0c238a11d510547659b2483c2e3864.png"
+  },
+  "PR-2026-002": {
+   "src": "assets/img/records/PR-2026-002.jpg",
+   "grain": true,
+   "origin": "https://img.hankyung.com/photo/202604/0D.44021114.1.jpg"
+  },
+  "PR-2026-003": {
+   "src": "assets/img/records/PR-2026-003.jpg",
+   "grain": true,
+   "origin": "https://www.korea.ac.kr/CrossEditor/binary/images/000029/5_%EB%8C%80%EB%AC%B8%EC%82%AC%EC%A7%84_%EC%B5%9C%EC%9E%A5%EC%88%9C_1.jpg"
+  },
+  "PR-2026-005": {
+   "src": "assets/img/records/PR-2026-005.jpg",
+   "grain": false,
+   "origin": "04 LMNT PR (company folder)"
+  },
+  "PR-2026-006": {
+   "src": "assets/img/records/PR-2026-006.jpg",
+   "grain": true,
+   "origin": "https://wimg.heraldcorp.com/news/cms/2026/11/12/news-p.v1.20261112.b96ec60a259e48c2b6aa41d73354e344_P1.jpg"
+  },
+  "PR-2026-007": {
+   "src": "assets/img/records/PR-2026-007.jpg",
+   "grain": true,
+   "origin": "https://cdn.kunews.ac.kr/news/photo/202503/43606_33662_449.jpg"
+  },
+  "PR-2026-008": {
+   "src": "assets/img/records/PR-2026-008.jpg",
+   "grain": true,
+   "origin": "https://wimg.heraldcorp.com/news/cms/2026/11/30/news-p.v1.20261130.9653b09e6bd341a7ba4f7425cac76656_P2.jpg"
+  },
+  "PR-2026-009": {
+   "src": "assets/img/records/PR-2026-009.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/01/01210436/20260108_024210-832x858.jpg"
+  },
+  "PR-2026-010": {
+   "src": "assets/img/records/PR-2026-010.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/03/31111524/Ifaward-Soomgo_4-832x468.jpg"
+  },
+  "PR-2026-011": {
+   "src": "assets/img/records/PR-2026-011.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/06/04155127/20260604065125-20260604_065125-832x555.jpg"
+  },
+  "PR-2026-012": {
+   "src": "assets/img/records/PR-2026-012.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2026/07/01172704/20260701082704-20260701_082704.jpg"
+  },
+  "PR-2026-013": {
+   "src": "assets/img/records/PR-2026-013.jpg",
+   "grain": true,
+   "origin": "https://img.hankyung.com/photo/202611/0D.46589395.1.jpg"
+  },
+  "PR-2026-014": {
+   "src": "assets/img/records/PR-2026-014.jpg",
+   "grain": false,
+   "origin": "04 LMNT PR (company folder)"
+  },
+  "TK-2019-001": {
+   "src": "assets/img/records/TK-2019-001.jpg",
+   "grain": true,
+   "origin": "https://s.bizhankook.com/attachments/2026/05/a587f09391c3.jpg"
+  },
+  "TK-2020-001": {
+   "src": "assets/img/records/TK-2020-001.jpg",
+   "grain": true,
+   "origin": "https://static.ebs.co.kr/images/public/2020/10/13/14/58/48/cbc67836-15a5-4006-97f1-b318aec520d4.jpg"
+  },
+  "TK-2020-002": {
+   "src": "assets/img/records/TK-2020-002.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/cKzd2ep3cQE/maxresdefault.jpg"
+  },
+  "TK-2021-001": {
+   "src": "assets/img/records/TK-2021-001.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/UG-_m-AARmA/maxresdefault.jpg"
+  },
+  "TK-2021-002": {
+   "src": "assets/img/records/TK-2021-002.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/L4FRFHDtF20/maxresdefault.jpg"
+  },
+  "TK-2021-003": {
+   "src": "assets/img/records/TK-2021-003.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/CGyMu-d5lBE/maxresdefault.jpg"
+  },
+  "TK-2023-001": {
+   "src": "assets/img/records/TK-2023-001.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/LWP0RvjaB-E/maxresdefault.jpg"
+  },
+  "TK-2023-002": {
+   "src": "assets/img/records/TK-2023-002.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxresdefault.jpg"
+  },
+  "TK-2024-001": {
+   "src": "assets/img/records/TK-2024-001.jpg",
+   "grain": true,
+   "origin": "https://www.koreadaily.com/data/photo/thumbnail/2024/07/04/56b79717-0739-443c-8902-564048f1f207.jpg"
+  },
+  "TK-2024-002": {
+   "src": "assets/img/records/TK-2024-002.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxresdefault.jpg"
+  },
+  "TK-2024-003": {
+   "src": "assets/img/records/TK-2024-003.png",
+   "grain": true,
+   "origin": "https://design-science.or.kr/society/designScience/board/downloadBoardImage?uploadedFileId=93912"
+  },
+  "TK-2024-004": {
+   "src": "assets/img/records/TK-2024-004.jpg",
+   "grain": true,
+   "origin": "https://londonkoreanlinks.net/wp-content/uploads/2024/09/Poster-of-2nd-Hallyu-Festival-hero.jpg"
+  },
+  "TK-2024-005": {
+   "src": "assets/img/records/TK-2024-005.jpg",
+   "grain": true,
+   "origin": "https://design-plus.storage.googleapis.com/wp-content/uploads/2024/04/05201730/%EA%B9%80%EB%8C%80%EC%8B%9D%EA%B5%90%EC%88%98-4.jpg"
+  },
+  "TK-2025-001": {
+   "src": "assets/img/records/TK-2025-001.jpg",
+   "grain": true,
+   "origin": "https://www.korea.ac.kr/CrossEditor/binary/images/000029/5_%EB%8C%80%EB%AC%B8%EC%82%AC%EC%A7%84_%EC%B5%9C%EC%9E%A5%EC%88%9C_1.jpg"
+  },
+  "TK-2025-002": {
+   "src": "assets/img/records/TK-2025-002.png",
+   "grain": true,
+   "origin": "https://storage.ghost.io/c/b6/51/b651c236-8ffa-4b60-89e0-a48718ab78eb/content/images/2025/06/Group-5125-1.png"
+  },
+  "TK-2025-003": {
+   "src": "assets/img/records/TK-2025-003.jpg",
+   "grain": true,
+   "origin": "https://i.ytimg.com/vi/E8YJhFoz0NI/maxresdefault.jpg"
+  },
+  "TK-2026-002": {
+   "src": "assets/img/records/TK-2026-002.jpg",
+   "grain": true,
+   "origin": "https://s.bizhankook.com/attachments_og/2026/10/136766_og_616052c7.jpg"
+  },
+  "AW-2026-003": {
+   "src": "assets/img/records/AW-2026-003.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2026-003.jpg?v=20261209"
+  },
+  "AW-2025-005": {
+   "src": "assets/img/records/AW-2025-005.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2025-005.jpg?v=20261209"
+  },
+  "AW-2025-004": {
+   "src": "assets/img/records/AW-2025-004.jpg?v=20261209",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2025-004.jpg?v=20261209"
+  },
+  "AW-2022-003": {
+   "src": "assets/img/records/AW-2022-003.jpg?v=20261209c",
+   "grain": false,
+   "award": true,
+   "origin": "supplied by LMNT (chat upload, 2026-12-09)",
+   "thumb": "assets/img/thumbs/AW-2022-003.jpg?v=20261209"
+  },
+  "AW-2021-001": {
+   "thumb": "assets/img/thumbs/AW-2021-001.jpg?v=20261209"
+  },
+  "AW-2025-001": {
+   "thumb": "assets/img/thumbs/AW-2025-001.jpg?v=20261209"
+  },
+  "AW-2026-004": {
+   "thumb": "assets/img/thumbs/AW-2026-004.jpg?v=20261209"
+  },
+  "AW-2026-005": {
+   "thumb": "assets/img/thumbs/AW-2026-005.jpg?v=20261209"
   }
+ }
 }
