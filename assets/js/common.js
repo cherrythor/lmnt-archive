@@ -106,6 +106,19 @@ window.LMNT = window.LMNT || {};
   L.placeholder = function () {
     return '<span class="ph"><img src="assets/img/logos/lmnt-wordmark-black.svg" alt=""></span>';
   };
+
+  // Any picture that fails to load (a host refusing it, a dead link) becomes the LMNT tile instead of a broken icon.
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.phDone || img.closest('.ph')) return;
+    if (/logos\/|icons\//.test(img.getAttribute('src') || '')) return;
+    img.dataset.phDone = '1';
+    var t = document.createElement('span');
+    t.innerHTML = L.placeholder();
+    var ph = t.firstChild;
+    ph.style.width = '100%'; ph.style.height = '100%';
+    img.replaceWith(ph);
+  }, true);
   L.openModal = function (modal, opener) {
     modal._opener = opener || document.activeElement;
     modal.classList.add('is-open');
