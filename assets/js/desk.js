@@ -117,8 +117,8 @@
     window.addEventListener('hashchange', route);
 
     /* ---------- right: awards cards ----------
-       Switch off: one card per award (newest award first) with every winning project listed under it.
-       Switch on: one card per win, newest first. */
+       Switch off (default): one card per win, newest first.
+       Switch on: one card per award (newest award first) with every winning project listed under it. */
     buildWins(recs);
 
     /* Phones: two tabs under the archive, like PORTO ROCHA's About us / Studio updates. */
@@ -213,8 +213,8 @@
       }).join('');
     }
     function draw() {
-      grid.innerHTML = toggle.checked ? latest() : byAward();
-      toggle.title = toggle.checked ? 'Latest' : 'By award';
+      grid.innerHTML = toggle.checked ? byAward() : latest();
+      toggle.title = toggle.checked ? 'By award' : 'Latest';
     }
     toggle.addEventListener('change', draw);
     draw();
