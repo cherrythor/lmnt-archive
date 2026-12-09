@@ -385,15 +385,14 @@ body.has-modal { overflow: hidden; }
 .group-rel a { color: var(--ink-2); }
 .group-rel a:hover { color: var(--orange); }
 .group-items { flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; align-items: start; }
-.work img { width: 100%; height: auto; border-radius: 8px; background: var(--bg-2); }
+.work img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; background: var(--bg-2); }
 .work .text-tile { aspect-ratio: 4 / 3; border-radius: 8px; display: flex; align-items: flex-end; padding: 22px; font-size: 22px; font-weight: 600; line-height: 1.15; }
 .work-code { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 14px; }
 .work-title { font-size: 19px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
 .work-title a { color: var(--ink); }
 .work-title a:hover { color: var(--orange); }
 .work-sub { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
-.masonry { column-width: 260px; column-gap: 24px; margin-top: 32px; }
-.masonry .work { break-inside: avoid; margin-bottom: 32px; }
+.masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; margin-top: 32px; align-items: start; }
 .singles { padding: 64px 0 0; }
 .singles h2 { margin: 0; font-size: 48px; }
 .founder-box { margin-top: 56px; padding: 40px; background: var(--bg-2); border-radius: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
@@ -401,7 +400,7 @@ body.has-modal { overflow: hidden; }
 .founder-box h2 { margin: 0; font-size: 40px; }
 .founder-cards { flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .founder-card { background: #FFF; border-radius: 18px; padding: 24px; }
-.founder-card img { width: 140px; height: auto; border-radius: 6px; margin-bottom: 14px; }
+.founder-card img { width: 140px; aspect-ratio: 4 / 3; object-fit: cover; height: auto; border-radius: 6px; margin-bottom: 14px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
