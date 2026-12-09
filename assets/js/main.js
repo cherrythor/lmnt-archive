@@ -212,6 +212,9 @@
         }
         t.el.style.opacity = op.toFixed(3);
         t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+        // Rounded corners that look the same at every size: about 12% of the visible width, 3 to 10px on screen.
+        var shown = t.base.w * k, rad = Math.max(3, Math.min(10, shown * 0.12));
+        t.el.style.borderRadius = (rad / k).toFixed(2) + 'px';
         if (!t.img) t.veil.style.opacity = veil.toFixed(3);
       });
       var gathered = p >= STORY.rooms;
