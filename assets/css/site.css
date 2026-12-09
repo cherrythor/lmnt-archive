@@ -459,8 +459,16 @@ body.has-modal { overflow: hidden; }
 .theme-dark .seg button[aria-pressed="true"] { background: #F5F5F7; color: #000; }
 
 /* Info popup (관련 기사 / 수상 정보) — always a white card, even on the dark Awards page */
-.theme-dark .modal-card { --ink: #1D1D1F; --ink-2: #6E6E73; --ink-3: #86868B; --fill: #E8E8ED; --line: #D2D2D7; color: var(--ink); }
-.theme-dark .modal-scrim { background: rgba(0, 0, 0, 0.55); }
+.theme-dark .modal-card {
+  --fill: rgba(255,255,255,.1); --line: rgba(255,255,255,.12);
+  background: rgba(40,40,44,.55); color: var(--ink);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6); backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 24px 60px rgba(0,0,0,.35);
+}
+.theme-dark .modal-scrim { background: rgba(0,0,0,.18); -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); }
+.theme-dark .modal-close { background: rgba(255,255,255,.12); color: #F5F5F7; }
+.theme-dark .modal-close:hover { background: rgba(255,255,255,.2); }
+.theme-dark .modal-thumb { background: rgba(255,255,255,.08); }
 .modal-body { margin-top: 28px; font-size: 19px; line-height: 1.55; }
 .info-text { margin: 0; }
 .info-meta { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px; }
