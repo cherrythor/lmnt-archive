@@ -1,0 +1,24 @@
+# Copies record pictures from their outside addresses into this repo, so the
+# archive keeps them even if an article is taken down.
+# Runs when data/record-images.json changes, or by hand from the Actions tab.
+name: Fetch record images
+on:
+  push:
+    branches: [main]
+    paths: ['data/record-images.json', 'tools/fetch_images.py', '.github/workflows/fetch-images.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_images.py
+      - name: Commit the copies
+        run: |
+          git config user.name "lmnt-archive-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/img/records data/record-images.json
+          git diff --cached --quiet || git commit -m "Copy record pictures into the repo"
+          git push
