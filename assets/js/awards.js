@@ -57,7 +57,7 @@
       ? '<img src="' + esc(r.img) + '" alt="' + esc(L.projectName(r)) + '" loading="lazy">'
       : '<div class="text-tile" style="background:' + a.spine + ';color:' + a.spineInk + '">' + esc(L.projectName(r)) + '</div>';
     var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
-    return '<div class="work">' + pic + '<div class="work-code">' + esc(r.code) + '</div>' +
+    return '<div class="work"><div class="work-media">' + pic + '<span class="work-tag">' + esc(r.code) + '</span></div>' +
       '<div class="work-title">' + t + '</div><div class="work-sub">' + esc(sub) + '</div></div>';
   }
 
@@ -169,9 +169,9 @@
       var title = L.projectName(r);
       var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
       return '<div class="founder-card">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '') +
-        '<div class="work-code" style="margin-top:0">' + esc(r.code) + '</div>' +
         '<div class="work-title">' + t + '</div>' +
-        '<div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div></div>';
+        '<div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div>' +
+        '<div class="work-code">' + esc(r.code) + '</div></div>';
     }).join('');
   }
 

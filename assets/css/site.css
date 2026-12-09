@@ -384,15 +384,19 @@ body.has-modal { overflow: hidden; }
 .group-rel { margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
 .group-rel a { color: var(--ink-2); }
 .group-rel a:hover { color: var(--orange); }
-.group-items { flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; align-items: start; }
+.group-items { flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 28px; align-items: start; }
 .work img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; background: var(--bg-2); }
 .work .text-tile { aspect-ratio: 4 / 3; border-radius: 8px; display: flex; align-items: flex-end; padding: 22px; font-size: 22px; font-weight: 600; line-height: 1.15; }
-.work-code { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 14px; }
-.work-title { font-size: 19px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+.work-media { position: relative; }
+.work-tag { position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--ink); background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.work-code { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 6px; }
+.work-title { font-size: 21px; font-weight: 600; line-height: 1.3; margin-top: 16px; }
 .work-title a { color: var(--ink); }
 .work-title a:hover { color: var(--orange); }
 .work-sub { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
-.masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; margin-top: 32px; align-items: start; }
+.masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; margin-top: 32px; align-items: start; }
+@media (max-width: 900px) { .masonry { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .masonry { grid-template-columns: 1fr; } }
 .singles { padding: 64px 0 0; }
 .singles h2 { margin: 0; font-size: 48px; }
 .founder-box { margin-top: 56px; padding: 40px; background: var(--bg-2); border-radius: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
