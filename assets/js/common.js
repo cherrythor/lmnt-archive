@@ -48,7 +48,7 @@ window.LMNT = window.LMNT || {};
   };
 
   // Records plus their pictures: our own award photos first (config.images), then the approved
-  // pictures from each record's article or video (data/record-images.json), which get a light grain.
+  // pictures from each record's article or video (data/record-images.json).
   L.load = function () {
     if (L._loading) return L._loading;
     var get = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; }); };
@@ -61,7 +61,7 @@ window.LMNT = window.LMNT || {};
           f.forEach(function (k, i) { o[k] = row[i]; });
           var own = L.config.images[o.code], p = pics[o.code];
           o.img = own || (p && p.src) || '';
-          o.grain = !own && !!(p && p.grain);
+          o.grain = false;  // grain retired 2026-12-09: pictures now show as they are
           return o;
         });
         L.updated = json.updated;
