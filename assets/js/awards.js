@@ -29,6 +29,10 @@
       view = b.getAttribute('data-view');
       history.replaceState(null, '', '?view=' + view);
       render();
+      // Jump straight to the list that changed, below the Latest block.
+      var list = document.getElementById('groups');
+      var top = list.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: top, behavior: 'smooth' });
     });
 
     function render() {

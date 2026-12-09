@@ -194,14 +194,14 @@ button { font-family: inherit; }
   transform-style: preserve-3d; will-change: transform;
   -webkit-user-select: none; user-select: none; touch-action: pan-y;
 }
-.sleeve-face { position: absolute; left: 0; top: 0; width: 260px; height: 260px; overflow: hidden; background: #DDDDDA; }
+.sleeve-face { position: absolute; left: 0; top: 0; width: 260px; height: 260px; overflow: hidden; border-radius: 4px; background: #DDDDDA; }
 .sleeve-face img, .sleeve-mirror img { width: 260px; height: 260px; object-fit: cover; }
 .sleeve-face .text-cover {
   width: 260px; height: 260px; padding: 26px; display: flex; align-items: flex-end;
   font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; text-align: left;
 }
 .sleeve-mirror {
-  position: absolute; left: 0; top: 262px; width: 260px; height: 260px; overflow: hidden;
+  position: absolute; left: 0; top: 262px; width: 260px; height: 260px; overflow: hidden; border-radius: 4px;
   transform: scaleY(-1); pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 48%, rgba(0,0,0,0.42) 100%);
   mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 48%, rgba(0,0,0,0.42) 100%);
