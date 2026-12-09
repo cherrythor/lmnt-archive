@@ -114,7 +114,7 @@ LMNT.config = {
   // The seven rooms of the intro, in clockwise order from the top.
   // Every room but Awards opens its tab in the wunderkammer.
   rooms: [
-    { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' && r.scope === '회사', href: '#awards' },
+    { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' && r.scope === '회사' },
     { name: 'Press', label: '언론 기사', en: 'News, Features', test: r => r.type === '언론 기사' && r.scope === '회사', key: 'press', href: 'wunderkammer.html?room=press' },
     { name: 'International', label: '해외 매체', en: 'Global Media', test: r => r.type === '해외 매체', key: 'international', href: 'wunderkammer.html?room=international' },
     { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회' && r.scope === '회사', key: 'talks', href: 'wunderkammer.html?room=talks' },

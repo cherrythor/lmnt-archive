@@ -8,17 +8,16 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>LMNT Archive</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26120919004">
-<link rel="stylesheet" href="assets/css/desk.css?v=26120919004">
+<link rel="stylesheet" href="assets/css/site.css?v=26120919135">
+<link rel="stylesheet" href="assets/css/desk.css?v=26120919135">
 </head>
 <body class="desk-page">
-<!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, by award; #awards swaps in the awards views, #r=CODE a record. -->
+<!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, awards cards; #r=CODE opens a record. -->
 <div class="dk" id="dk">
   <aside class="dk-nav" id="dk-nav">
     <div class="dk-top">
       <div class="dk-row">
         <button class="dk-pill" id="dk-all" type="button">Show all records</button>
-        <a class="dk-pill dk-pill--quiet" id="dk-awards-btn" href="#awards">Awards</a>
       </div>
       <div class="dk-mid">
         <a class="dk-logo" href="index.html">LMNT ARCHIVE</a>
@@ -27,17 +26,16 @@
     </div>
     <div class="dk-rooms" id="dk-rooms" role="group" aria-label="방"></div>
     <div class="dk-cards" id="dk-cards"></div>
-    <p class="dk-foot">LMNT Archive · 엘레멘트컴퍼니 내부 기록용</p>
   </aside>
 
   <main class="dk-main" id="dk-main">
     <div id="dk-home">
       <section class="dk-panel dk-ring-panel" aria-label="archive">
-        <div class="dk-cap"><span>archive</span><span class="dk-mute">7 rooms</span></div>
+        <div class="dk-cap"><span>Archive</span><span class="dk-mute">7 rooms</span></div>
         <div class="dk-ring" id="dk-ring"><p class="dk-ring-core" id="dk-ring-core"></p></div>
       </section>
       <section class="dk-panel dk-hall" id="dk-hall" aria-label="awards hall">
-        <div class="dk-cap"><span>awards hall<sup class="h-count" id="hall-count"></sup></span><a class="dk-mute" href="#awards">Awards ›</a></div>
+        <div class="dk-cap"><span>Awards Hall<sup class="h-count" id="hall-count"></sup></span></div>
     <div class="flow-viewport">
       <div class="flow" id="flow" role="listbox" aria-label="수상작" tabindex="0"></div>
       <div class="flow-caption" aria-live="polite">
@@ -49,46 +47,15 @@
       </div>
     </div>
       </section>
-      <section class="dk-panel by-award" aria-label="by award">
-        <div class="dk-cap"><span>by award</span></div>
-    <div class="card-rail" id="card-rail">
-      <div class="card-track" id="card-track"></div>
-    </div>
-    <div class="wrap">
-      <div class="rail-nav">
-        <button id="rail-prev" aria-label="이전 카드"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button id="rail-next" aria-label="다음 카드"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
+      <section class="dk-panel dk-wins" aria-label="Awards">
+        <div class="dk-cap"><span>Awards</span>
+          <label class="dk-switch"><span class="dk-mute" id="dk-wins-label">By award</span>
+            <input type="checkbox" id="dk-wins-toggle" role="switch" aria-label="최신순으로 보기"><span class="dk-switch-track" aria-hidden="true"><span></span></span></label>
+        </div>
+        <div class="dk-wins-grid" id="dk-wins"></div>
       </section>
     </div>
     <div id="dk-detail" hidden></div>
-    <div id="dk-awards" class="dk-awards" hidden>
-      <a class="dk-pill dk-back" href="#">← Back</a>
-      <div class="dk-panel dk-awards-panel">
-  <section class="room-hero">
-    <div class="wrap">
-      <h1 class="h-hero">awards</h1>
-      <div class="seg" role="group" aria-label="보기" id="views">
-        <button aria-pressed="true" data-view="project">Project</button>
-        <button aria-pressed="false" data-view="award">Award</button>
-        <button aria-pressed="false" data-view="year">Year</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="feature" id="feature" aria-label="최근 수상"></section>
-
-  <div class="room-main">
-    <div id="groups"></div>
-    <section class="singles" id="singles" aria-labelledby="singles-title">
-      <h2 id="singles-title">single entries</h2>
-      <p class="group-sub">수상이 한 건씩인 프로젝트와 수상</p>
-      <div class="masonry" id="singles-list"></div>
-    </section>
-  </div>
-      </div>
-    </div>
   </main>
 </div>
 
@@ -106,31 +73,9 @@
   <div class="dk-list" id="dk-list" hidden><table class="cat-table"><thead><tr><th>유형</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead><tbody id="dk-tbody"></tbody></table></div>
 </div>
 
-<div class="modal" id="award-modal" aria-hidden="true">
-  <div class="modal-scrim" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-close" data-close aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <p class="modal-eyebrow" id="modal-eyebrow"></p>
-    <p class="modal-title" id="modal-title"></p>
-    <div class="modal-list" id="modal-list"></div>
-    <a class="modal-more" id="modal-more" href="awards.html">Awards 방에서 보기 ›</a>
-  </div>
-</div>
-
-<div class="modal" id="info-modal" aria-hidden="true">
-  <div class="modal-scrim" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
-    <button class="modal-close" data-close aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <p class="modal-eyebrow" id="info-eyebrow"></p>
-    <p class="modal-title" id="info-title"></p>
-    <div class="modal-body" id="info-body"></div>
-  </div>
-</div>
-
-<script src="assets/js/config.js?v=26120919004"></script>
-<script src="assets/js/common.js?v=26120919004"></script>
-<script src="assets/js/main.js?v=26120919004"></script>
-<script src="assets/js/awards.js?v=26120919004"></script>
-<script src="assets/js/desk.js?v=26120919004"></script>
+<script src="assets/js/config.js?v=26120919135"></script>
+<script src="assets/js/common.js?v=26120919135"></script>
+<script src="assets/js/main.js?v=26120919135"></script>
+<script src="assets/js/desk.js?v=26120919135"></script>
 </body>
 </html>

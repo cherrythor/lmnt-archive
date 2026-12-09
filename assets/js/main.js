@@ -262,7 +262,8 @@
     var n = items.length;
     // Cover flow on a continuous position: `pos` glides toward `target`, so dragging,
     // trackpad swipes and clicks all move the row smoothly and always settle with one cover centred.
-    var pos = Math.max(0, n - 2), target = pos, shownIdx = -1, raf = null;
+    // Opens on the middle cover, so there are sleeves on both sides.
+    var pos = Math.floor((n - 1) / 2), target = pos, shownIdx = -1, raf = null;
     // On a mouse, hovering a side cover pulls it a little out of the row, like taking a record from a crate.
     var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var hv = items.map(function () { return 0; }), hovI = null;

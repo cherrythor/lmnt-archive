@@ -82,21 +82,22 @@
         (related.length ? '<section class="dk-panel dk-rel"><p class="dk-mute dk-small">Related records</p>' + related.map(function (x) {
           return '<a class="dk-rel-row" href="#r=' + esc(x.code) + '"><span>' + esc(x.title) + '</span><span class="dk-mute">' + esc(x.source) + ' · ' + esc(x.date) + '</span></a>';
         }).join('') + '</section>' : '');
-      home.hidden = true; detail.hidden = false; document.getElementById('dk-awards').hidden = true;
+      home.hidden = true; detail.hidden = false;
       window.scrollTo({ top: 0 });
       markActive();
     }
-    var awardsView = document.getElementById('dk-awards'), awardsBtn = document.getElementById('dk-awards-btn');
     function route() {
       var h = location.hash, m = h.match(/^#r=(.+)$/);
-      var onAwards = h === '#awards';
-      awardsView.hidden = !onAwards;
-      awardsBtn.setAttribute('aria-pressed', onAwards ? 'true' : 'false');
-      if (m) { awardsView.hidden = true; showRecord(decodeURIComponent(m[1])); }
-      else { detail.hidden = true; home.hidden = onAwards; markActive(); if (onAwards) window.scrollTo({ top: 0 }); }
+      if (m) showRecord(decodeURIComponent(m[1]));
+      else { detail.hidden = true; home.hidden = false; markActive(); }
       if (h === '#all') { history.replaceState(null, '', location.pathname); openAll(); }
     }
     window.addEventListener('hashchange', route);
+
+    /* ---------- right: awards cards ----------
+       Switch off: one card per award (newest award first) with every winning project listed under it.
+       Switch on: one card per win, newest first. */
+    buildWins(recs);
 
     /* ---------- right: the archive ring ---------- */
     buildRing(recs, rooms, setRoom);
@@ -144,6 +145,52 @@
     route();
   });
 
+  function buildWins(recs) {
+    var grid = document.getElementById('dk-wins'), toggle = document.getElementById('dk-wins-toggle'), label = document.getElementById('dk-wins-label');
+    var wins = recs.filter(function (r) { return r.type === '어워드'; });   // already newest first
+    function icon(a) {
+      var ic = a.icon || {};
+      var inner = ic.logo ? '<img src="' + esc(ic.logo) + '" alt="" style="object-fit:' + ic.fit + '">' : '<span class="letter" style="color:' + ic.ink + '">' + esc(ic.letter) + '</span>';
+      return '<span class="dk-win-icon" style="background:' + ic.tile + ';padding:' + Math.round((ic.pad || 0) * 0.28) + 'px">' + inner + '</span>';
+    }
+    function pic(r) { return r && r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : ''; }
+    function linkOpen(r, inner) { return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }
+    function byAward() {
+      var fams = L.config.awards.map(function (a) {
+        return { a: a, list: wins.filter(function (r) { return a.match.test(r.source); }) };
+      }).filter(function (f) { return f.list.length; });
+      fams.sort(function (x, y) { return L.sortKey(x.list[0].date) < L.sortKey(y.list[0].date) ? 1 : -1; });
+      return fams.map(function (f) {
+        var lead = f.list.filter(function (r) { return r.img; })[0];
+        return '<article class="dk-win">' +
+          '<div class="dk-win-img">' + (lead ? linkOpen(lead, pic(lead)) : '') + '</div>' +
+          '<div class="dk-win-info">' + icon(f.a) +
+            '<div class="dk-win-text"><p class="dk-win-name">' + esc(f.a.name) + ' <span class="room-count">' + f.list.length + '</span></p>' +
+            '<ul class="dk-win-list">' + f.list.map(function (r) {
+              var line = L.awardLine(r).split(' · ');
+              return '<li>' + linkOpen(r, '<span>' + esc(L.projectName(r)) + '</span>') + '<span class="dk-mute"> · ' + esc(line[0]) + (line[1] ? ' · ' + esc(line[1]) : '') + '</span></li>';
+            }).join('') + '</ul></div></div></article>';
+      }).join('');
+    }
+    function latest() {
+      return wins.map(function (r) {
+        var a = L.awardOf(r) || {};
+        var line = L.awardLine(r).split(' · ');
+        return '<article class="dk-win">' +
+          '<div class="dk-win-img">' + linkOpen(r, pic(r)) + '</div>' +
+          '<div class="dk-win-info">' + icon(a) +
+            '<div class="dk-win-text"><p class="dk-win-name">' + linkOpen(r, esc(L.projectName(r))) + '</p>' +
+            '<p class="dk-mute">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + '</p></div></div></article>';
+      }).join('');
+    }
+    function draw() {
+      grid.innerHTML = toggle.checked ? latest() : byAward();
+      label.textContent = toggle.checked ? 'Latest' : 'By award';
+    }
+    toggle.addEventListener('change', draw);
+    draw();
+  }
+
   /* The ring: every record as a tile, gathered by room around a circle, turning slowly.
      Hovering a room brings it forward; clicking it filters the list on the left. */
   function buildRing(recs, rooms, onRoom) {
@@ -168,7 +215,7 @@
       lab.className = 'dk-room';
       lab.innerHTML = '<span class="dk-room-name">' + L.esc(rm.name) + ' <span class="room-count">' + mine.length + '</span></span><span class="dk-mute">' + L.esc(rm.en || '') + '</span>';
       lab.addEventListener('click', function () {
-        if (rm.href === '#awards') location.hash = 'awards'; else { onRoom(rm.name); document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' }); }
+        onRoom(rm.name); document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' });
       });
       lab.addEventListener('mouseenter', function () { focus = ri; });
       lab.addEventListener('mouseleave', function () { focus = null; });
