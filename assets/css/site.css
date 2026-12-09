@@ -40,9 +40,9 @@ button { font-family: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Big titles are set in Times New Roman Regular, the archive voice. Everything else stays in the system face. */
-.h-hero { margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; }
-.h-section { margin: 0; font-size: clamp(40px, 5.2vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -0.005em; }
-.h-count { margin-left: .12em; font-size: .36em; font-weight: 600; vertical-align: super; line-height: 0; color: var(--ink-3); letter-spacing: 0; }
+.h-hero { margin: 0; font-family: var(--serif); font-size: clamp(40px, 6vw, 84px); line-height: 1.08; font-weight: 400; letter-spacing: -0.01em; }
+.h-section { margin: 0; font-family: var(--serif); font-size: clamp(40px, 5.2vw, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -0.01em; }
+.h-count { margin-left: .12em; font-family: var(--font); font-size: .3em; font-weight: 500; vertical-align: super; line-height: 0; color: var(--ink-3); letter-spacing: 0; }
 .lede { margin: 12px 0 0; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; font-weight: 500; color: var(--ink-2); }
 .more { font-size: 17px; white-space: nowrap; }
 
@@ -158,7 +158,7 @@ button { font-family: inherit; }
 .room-enter { font-size: 14px; color: var(--orange); margin-top: 4px; }
 .story-core {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
-  font-size: 21px; line-height: 1.3; text-align: center; color: var(--ink);
+  font-family: var(--serif); font-size: 22px; line-height: 1.25; text-align: center; color: var(--ink);
   opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
 }
 .story.is-gathered .story-core { opacity: 1; }
@@ -357,7 +357,7 @@ body.has-modal { overflow: hidden; }
 
 /* ---------- Awards room ---------- */
 .room-hero { padding: 136px 0 56px; text-align: center; }
-.singles h2, .founder-box h2 { font-weight: 600; }
+.singles h2, .founder-box h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
 .room-hero .seg { margin-top: 40px; }
 .room-hero .seg button { height: 48px; padding: 0 24px; font-size: 17px; }
 .view-text { max-width: 760px; margin: 28px auto 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
@@ -487,8 +487,6 @@ body.has-modal { overflow: hidden; }
 .award-badge .letter { font-size: 20px; font-weight: 700; line-height: 1; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Awards Hall: the same prev / next arrows as By Award */
-.hall .hall-nav { margin-top: 28px; }
 
 /* Whole-archive dark preview (index.html?theme=dark) */
 html.theme-dark, html.theme-dark body { background: #000; }
@@ -501,3 +499,5 @@ html.theme-dark, html.theme-dark body { background: #000; }
 .theme-dark .rail-nav button:disabled path { stroke: #48484A; }
 .theme-dark .scroll-down { background: #1D1D1F; color: var(--ink); }
 .theme-dark .scroll-down:hover { background: #2C2C2E; }
+.theme-dark .hall .pager-dots { background: #1D1D1F; }
+.theme-dark .hall .pager-dots button { background: #48484A; }

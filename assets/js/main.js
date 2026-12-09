@@ -7,7 +7,6 @@
     document.getElementById('updated').textContent = '소장품 목록 시트 기준 · ' + L.updated;
 
     buildStory(recs);
-    buildChapters();
     buildHall(recs);
     buildCards(recs);
     buildHighlights(recs);
@@ -251,59 +250,6 @@
   }
 
   /* ---------- Chapter bar on the right edge ---------- */
-  function buildChapters() {
-    var bar = document.getElementById('chapters');
-    var nav = document.querySelector('.nav');
-    var story = document.getElementById('intro');
-    var marks = [
-      { name: 'Archive', at: function () { return story._progressAt(0); } },
-      { name: 'Collection', at: function () { return story._progressAt(0.16); } },
-      { name: 'Statement', at: function () { return story._progressAt(0.42); } },
-      { name: 'Rooms', at: function () { return story._progressAt(0.76); } },
-      { name: 'Awards Hall', id: 'awards', dark: true },
-      { name: 'By Award', sel: '.by-award' },
-      { name: 'Highlights', id: 'highlights' },
-      { name: 'Catalogue', id: 'catalog' }
-    ];
-    marks.forEach(function (m) {
-      if (!m.at) {
-        var el = m.id ? document.getElementById(m.id) : document.querySelector(m.sel);
-        m.el = el;
-        m.at = function () { return el.getBoundingClientRect().top + window.scrollY - 1; };
-      }
-      var b = document.createElement('button');
-      b.setAttribute('aria-label', m.name + '(으)로 이동');
-      b.title = m.name;
-      b.innerHTML = '<span></span>';
-      b.addEventListener('click', function () { window.scrollTo({ top: m.at() + 2, behavior: 'smooth' }); });
-      bar.appendChild(b);
-      m.btn = b;
-    });
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var y = window.scrollY + 4, cur = 0;
-      var tops = marks.map(function (m) { return m.at(); });
-      tops.forEach(function (t, i) { if (y >= t) cur = i; });
-      var next = tops[cur + 1] != null ? tops[cur + 1] : document.documentElement.scrollHeight - window.innerHeight;
-      var fill = Math.max(0, Math.min(1, (y - tops[cur]) / Math.max(1, next - tops[cur])));
-      marks.forEach(function (m, i) {
-        m.btn.setAttribute('aria-current', i === cur ? 'step' : 'false');
-        m.btn.firstChild.style.height = i === cur ? Math.round(fill * 100) + '%' : '0';
-      });
-      // Light bar over white sections, dark bar over the black hall.
-      var hall = document.getElementById('awards').getBoundingClientRect();
-      var mid = window.innerHeight / 2;
-      var allDark = document.documentElement.classList.contains('theme-dark');
-      bar.classList.toggle('on-dark', allDark || (hall.top < mid && hall.bottom > mid));
-      // The nav turns dark glass while it sits over the black hall.
-      nav.classList.toggle('on-dark', allDark || (hall.top < 48 && hall.bottom > 48));
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
   /* ---------- Awards Hall: cover flow of every award ---------- */
   function buildHall(recs) {
     var items = recs.filter(function (r) { return r.type === '어워드'; })
@@ -313,7 +259,7 @@
     document.getElementById('hall-count').textContent = items.length;
 
     var flow = document.getElementById('flow');
-    var fPrev = document.getElementById('flow-prev'), fNext = document.getElementById('flow-next');
+    var pager = document.getElementById('flow-pager');
     var n = items.length;
     var idx = Math.max(0, n - 2), hov = null;
 
@@ -339,8 +285,13 @@
       return b;
     });
 
-    fPrev.addEventListener('click', function () { go(idx - 1); });
-    fNext.addEventListener('click', function () { go(idx + 1); });
+    var dots = items.map(function (r, i) {
+      var d = document.createElement('button');
+      d.setAttribute('aria-label', L.projectName(r) + ' 보기');
+      d.addEventListener('click', function () { go(i); });
+      pager.appendChild(d);
+      return d;
+    });
 
     function go(i) { idx = Math.max(0, Math.min(n - 1, i)); hov = null; layout(); }
 
@@ -362,7 +313,7 @@
       var shown = items[hov != null ? hov : idx];
       document.getElementById('flow-project').textContent = L.projectName(shown);
       document.getElementById('flow-award').textContent = L.awardLine(shown).split(' · ')[0];
-      fPrev.disabled = idx === 0; fNext.disabled = idx === n - 1;
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
     }
 
     flow.addEventListener('keydown', function (e) {
