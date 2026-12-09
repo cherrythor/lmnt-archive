@@ -240,7 +240,10 @@
       return wins.map(function (r) {
         var a = L.awardOf(r) || {};
         var line = L.awardLine(r).split(' · ');
-        return card(linkOpen(r, pic(r)), icon(a) + esc(line[0]), linkOpen(r, esc(L.projectName(r))), line[1] ? '<p>' + esc(line[1]) + '</p>' : '');
+        var intro = (L.config.intros || {})[r.code];
+        // PORTO ROCHA news card: award and category on the grey line, the project as title, a short summary below.
+        return card(linkOpen(r, pic(r)), icon(a) + esc(line[0]) + (line[1] ? ' · ' + esc(line[1]) : ''), linkOpen(r, esc(L.projectName(r))),
+          intro ? '<p>' + esc(intro) + '</p>' : '');
       }).join('');
     }
     function draw() {

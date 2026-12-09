@@ -126,6 +126,22 @@ LMNT.config = {
 
   // A short introduction shown on a record's page (books for now), in our own words.
   intros: {
+    // Awards: what the project is, in about three lines, summarised from the award page (or the client's announcement).
+    "AW-2022-001": "A grocery store in Gwangjang Market, Seoul's oldest traditional market, rebranded for a younger generation that tends to stay away from old markets. It brought contemporary design into a traditional Korean market for the first time and drew more young visitors.",
+    "AW-2022-002": "A wine bar opened in Gwangjang Market, a long-established market that had never had one. The identity mixes the market's history with a modern sensibility and was shaped with care for the merchants already working there.",
+    "AW-2022-003": "The space for Hidden Hour, a rooftop wine bar in Gwangjang Market. Red light and the bar's wordmark bring a new evening energy to one of Seoul's oldest traditional markets.",
+    "AW-2022-004": "A new visual identity for Lotte Duty Free's 42nd year, as it grows from a duty-free shop into a travel retailer. The hot air balloon, humanity's first flight, is the motif, with six balloons for the store's main product categories.",
+    "AW-2025-001": "A Global AI Basecamp that trains AI talent and opens its doors to local communities and the digitally excluded. A single circle morphs into many icons, and Trans Blue, a counterpart to Kakao yellow, runs through a system built on universal design.",
+    "AW-2025-004": "Kakao's campus for nurturing AI talent, open to employees, neighbours, civic groups and people left behind by digital change. Its visual identity deliberately steps away from the familiar Kakao brand to give the campus a voice of its own.",
+    "AW-2025-002": "A pop-up at The Hyundai Seoul for Namuh's round-the-clock overseas stock trading. Built on investment as a journey, visitors pass through departures, currency exchange, a duty-free reward zone and arrivals, in an airport that never closes, like the service.",
+    "AW-2025-003": "Barogo, a Korean delivery platform, recast as Meta Logistics around Vitality: a better life for riders and value for local communities. A flag-shaped B and Vital Orange, with wider reflective strips, make riders safer on the road.",
+    "AW-2025-005": "A rebrand that turns a stock-trading app into a growth platform for Millennials and Gen Z. Its concept, Daily Shift, turns everyday spending into steps toward the future, told through playful illustration and a door motif for new opportunities.",
+    "AW-2026-001": "The new name for the airline formerly known as Fly Gangwon. Parata comes from the Korean word for blue, the colour of a clear sky, and carries owner Winix's long-held values of transparency and comfort into the air.",
+    "AW-2026-002": "Soomgo, Korea's expert-matching app, moves from one-off problem solving to lifelong personal growth. The focus shifts from quality of service to quality of life, with strategy and identity unified under the essence Life Progress.",
+    "AW-2026-003": "A toothpaste tube with a recessed I3 monogram and a wide, flat base that stands upright for hygienic storage. A protruding orange tab works as a lever for opening and closing, and colour codes separate Sensitive, Whitening and Gum Care.",
+    "AW-2026-004": "LG U+'s rebrand around Simply. U+: easing customers' complex choices and giving them confidence. The idea goes beyond logo and guidelines into products, customer support, stores and digital channels as a working principle for the whole company.",
+    "AW-2026-005": "Choe Jangsoon is the first recipient of the SEMA Award, given by the Asian semiotics association at ACS 2026 in India, for bringing semiotics and philosophy into corporate brand strategy.",
+    // Books
     'BK-2017-001': '업(業)의 본질에서 출발해 브랜드 컨셉을 찾아가는 방법을 인문학의 시선으로 정리한 첫 책. 실제 브랜딩 프로젝트를 사례로, 경영과 인문학이 현장에서 어떻게 만나는지 보여준다.',
     'BK-2018-001': '좋은 기획은 일상의 습관에서 나온다는 생각으로, 관찰하고 질문하고 생각을 다듬는 크리에이티브 디렉터의 방법을 모았다. 기획자·마케터에게 오래 읽혀 온 책으로, 2023년 개정판이 나왔다.',
     'BK-2020-001': '물건이 아니라 의미를 파는 법. 기호학을 바탕으로 브랜드에 담긴 의미를 찾고, 옮기고, 넓혀 가는 사고법을 국내외 브랜드 사례와 함께 풀었다.',
