@@ -2,10 +2,50 @@
  "updated": "2026-12-09",
  "note": "승인된 대표 이미지(기사·영상 원본 주소). 수상작 사진은 config.js images(assets/img/awards)가 우선.",
  "images": {
+  "AW-2022-001": {
+   "src": "https://ifdalivestorage.blob.core.windows.net/user-uploads/781477/350063/00000000-0000-0000-0000-000000000000/01_main_entry_img.jpg",
+   "grain": false,
+   "award": true
+  },
+  "AW-2022-002": {
+   "src": "https://ifdalivestorage.blob.core.windows.net/user-uploads/781477/350065/00000000-0000-0000-0000-000000000000/01_main_entry_img.jpg",
+   "grain": false,
+   "award": true
+  },
+  "AW-2022-004": {
+   "src": "https://www.red-dot.org/fileadmin/user_upload/projects_pim/2022/BC/02-04759-2022BC-BK03.jpg",
+   "grain": false,
+   "award": true
+  },
+  "AW-2023-001": {
+   "src": "https://www.red-dot.org/fileadmin/user_upload/projects_pim/2023/BC/02-04137-2023BC.0974476_CO.jpg",
+   "grain": false,
+   "award": true
+  },
   "AW-2024-001": {
    "src": "assets/img/records/AW-2024-001.jpg",
    "grain": true,
    "origin": "https://cdn.iconsumer.or.kr/news/photo/202412/27001_35169_3239.jpg"
+  },
+  "AW-2025-002": {
+   "src": "https://worldbranddesign.com/api/storage/objects/uploads/entry-media/55724530/entry-25105-183081-main.webp",
+   "grain": false,
+   "award": true
+  },
+  "AW-2025-003": {
+   "src": "https://worldbranddesign.com/api/storage/objects/uploads/entry-media/55724530/entry-25106-183094-main.webp",
+   "grain": false,
+   "award": true
+  },
+  "AW-2026-001": {
+   "src": "https://worldbranddesign.com/api/storage/objects/uploads/entry-media/99326dbb-af1e-47a0-9e25-b3a32cde26c1/entry-28289-208965-main.webp",
+   "grain": false,
+   "award": true
+  },
+  "AW-2026-002": {
+   "src": "https://ifdalivestorage.blob.core.windows.net/user-uploads/781477/768918/3412bdb3-f304-410a-8ddc-9b3daabdec57/ifaward_soomgo_1.jpg",
+   "grain": false,
+   "award": true
   },
   "BK-2018-001": {
    "src": "assets/img/records/BK-2018-001.jpg",

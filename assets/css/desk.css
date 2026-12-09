@@ -230,3 +230,9 @@
 /* Chip rows: even 8px spacing both ways, like Design Desk */
 .dk-rooms, .dk-filters { gap: 8px; }
 .dk-chip { height: 32px; padding: 0 12px; }
+
+/* No picture: soft off-white with the LMNT logo in the middle */
+.ph { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: #ECEAE5; }
+.ph img { width: 44%; max-width: 160px; height: auto !important; object-fit: contain !important; opacity: .8; background: none !important; }
+.dk-card-img .ph img { width: 70%; }
+.sleeve-face .ph { width: 260px; height: 260px; }

@@ -52,7 +52,7 @@
       }).join('');
 
     function thumb(r) {
-      return r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg">' + esc((r.source || '').slice(0, 2)) + '</span>';
+      return r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : L.placeholder();
     }
     function drawCards() {
       var list = curRoom ? recs.filter(curRoom.test) : recs;
@@ -151,7 +151,7 @@
       grid.hidden = mode !== 'grid'; listEl.hidden = mode !== 'list';
       if (mode === 'grid') grid.innerHTML = out.map(function (r) {
         return '<a class="dk-tile" ' + openAttrs(r) + '>' +
-          '<span class="dk-tile-img' + (r.grain ? ' grain' : '') + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg dk-noimg--big">' + esc(r.source) + '</span>') + '</span>' +
+          '<span class="dk-tile-img' + (r.grain ? ' grain' : '') + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : L.placeholder()) + '</span>' +
           '<span class="dk-tile-cap"><span>' + esc(r.title) + '</span><span class="dk-mute">' + esc(r.source) + ' · ' + esc(r.date) + '</span></span></a>';
       }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
       else listEl.innerHTML = out.map(function (r) {
@@ -187,7 +187,7 @@
       var inner = ic.logo ? '<img src="' + esc(ic.logo) + '" alt="" style="object-fit:' + ic.fit + '">' : '<span class="letter" style="color:' + ic.ink + '">' + esc(ic.letter) + '</span>';
       return '<span class="dk-win-icon" style="background:' + ic.tile + ';padding:' + Math.round((ic.pad || 0) * 0.1) + 'px">' + inner + '</span>';
     }
-    function pic(r) { return r && r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : ''; }
+    function pic(r) { return r && r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : L.placeholder(); }
     function linkOpen(r, inner) { return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }
     // One card each, like PORTO ROCHA's news cards: picture on top, then a grey line, a title and grey text.
     function card(img, meta, title, text) {

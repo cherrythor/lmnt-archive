@@ -277,7 +277,7 @@
       b.setAttribute('aria-label', name + ', ' + L.awardLine(r));
       var face = r.img
         ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">'
-        : '<div class="text-cover" style="background:' + a.spine + ';color:' + a.spineInk + '">' + esc(name) + '</div>';
+        : L.placeholder();
       b.innerHTML =
         '<div class="sleeve-face">' + face + '</div>' +
         '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#1D1D1F' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">' : '') + '</div>';

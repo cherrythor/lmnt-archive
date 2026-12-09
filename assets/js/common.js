@@ -60,7 +60,8 @@ window.LMNT = window.LMNT || {};
           var o = {};
           f.forEach(function (k, i) { o[k] = row[i]; });
           var own = L.config.images[o.code], p = pics[o.code];
-          o.img = own || (p && p.src) || '';
+          // A high-res award photo ("award": true) replaces our smaller copy of the same picture.
+          o.img = (p && p.award && p.src) || own || (p && p.src) || '';
           o.grain = false;  // grain retired 2026-12-09: pictures now show as they are
           return o;
         });
@@ -100,6 +101,10 @@ window.LMNT = window.LMNT || {};
     if (!words.length) return true;
     var hay = L.searchText(r);
     return words.every(function (w) { return hay.indexOf(w) > -1; });
+  };
+  // Stand-in for a record with no picture: soft off-white with the LMNT logo in the middle.
+  L.placeholder = function () {
+    return '<span class="ph"><img src="assets/img/logos/lmnt-wordmark-black.svg" alt=""></span>';
   };
   L.openModal = function (modal, opener) {
     modal._opener = opener || document.activeElement;

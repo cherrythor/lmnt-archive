@@ -6,7 +6,12 @@ an outside address, it downloads the file to assets/img/records/<code>.<ext>, ke
 original address as "origin", and points "src" at the local copy. Pictures that fail
 to download keep their outside address and are listed in the run log.
 """
-import json, os, urllib.request
+import io, json, os, urllib.request
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+MAX = 2400  # longest side kept; larger award originals (4000px+) are scaled down
 
 PATH = 'data/record-images.json'
 OUT = 'assets/img/records'
@@ -29,6 +34,16 @@ for code, item in data['images'].items():
         failed.append((code, src, 'not an image (%s, %d bytes)' % (kind, len(body))))
         continue
     ext = '.png' if 'png' in kind else '.webp' if 'webp' in kind else '.gif' if 'gif' in kind else '.jpg'
+    if Image is not None and ext != '.gif':
+        try:
+            im = Image.open(io.BytesIO(body))
+            if max(im.size) > MAX or ext == '.webp':
+                im.thumbnail((MAX, MAX))
+                buf = io.BytesIO()
+                im.convert('RGB').save(buf, 'JPEG', quality=88, optimize=True)
+                body, ext = buf.getvalue(), '.jpg'
+        except Exception as e:
+            print('kept as is', code, e)
     name = '%s/%s%s' % (OUT, code, ext)
     with open(name, 'wb') as f:
         f.write(body)
