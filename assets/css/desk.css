@@ -47,7 +47,7 @@
 .dk-foot a { text-decoration: underline; }
 
 /* right */
-.dk-main { flex: 1 1 0; min-width: 0; padding: var(--gap); display: block; overflow: hidden; }
+.dk-main { flex: 1 1 0; min-width: 0; padding: var(--gap); display: block; }
 .dk-panel { border-radius: 8px; background: var(--panel); overflow: hidden; margin-bottom: var(--gap); position: relative; }
 .dk-cap { display: flex; justify-content: space-between; gap: 16px; padding: 16px; font-size: 23px; line-height: 27px; letter-spacing: .02em; }
 .dk-cap .dk-mute { font-size: 14px; letter-spacing: 0; }
@@ -167,24 +167,33 @@
 .dk-win-icon { flex: none; width: 20px; height: 20px; border-radius: 5px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
 .dk-win-icon img { width: 100%; height: 100%; display: block; }
 .dk-win-icon .letter { font-size: 11px; line-height: 1; font-weight: 500; }
-.dk-win-title { margin: 0; font-size: 23px; line-height: 27px; font-weight: 400; }
+.dk-win-title { margin: 0; font-size: 19px; line-height: 24px; font-weight: 400; }
 .dk-win-text { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--mute); }
 .dk-win-text p { margin: 0; }
 .dk-win-text a { color: var(--fg); }
 .dk-win a:hover { color: var(--accent); }
 
-/* Blog pill and mobile jump buttons */
-.dk-jump { display: none; }
+/* Phones */
+.dk-mtabs { display: none; }
 @media (max-width: 900px) {
-  /* Phones: the archive and awards come first, the record list after them (PORTO ROCHA mobile). */
+  /* Archive first, then two tabs: Awards (hall + cards) or All records (room chips + list). */
+  .dk { align-items: stretch; }
   .dk-nav { display: contents; }
-  .dk-top { order: 0; height: auto; padding: var(--gap); gap: 32px; }
-  .dk-mid { padding: 24px 0 0; gap: 20px; }
-  .dk-jump { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-  .dk-main { order: 1; flex: none; width: 100%; }
-  .dk-rooms { order: 2; padding: 0 var(--gap); scroll-margin-top: 8px; }
+  .dk-top { order: 0; width: 100%; height: auto; padding: var(--gap); gap: 0; }
+  .dk-mid { padding: 72px 0 56px; gap: 20px; }
+  .dk-main { order: 1; flex: none; width: 100%; overflow: visible; }
+  .dk-rooms { order: 2; padding: 0 var(--gap); }
   .dk-cards { order: 3; max-height: none; overflow: visible; padding: 0 var(--gap) var(--gap); }
   .dk-ring-panel { height: 72vh; min-height: 380px; }
+  .dk-mtabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: var(--gap); }
+  .dk-mtab { height: 56px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--mute); font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+  .dk-mtab[aria-selected="true"] { color: var(--fg); background: var(--card-h); }
+  .m-awards .dk-rooms, .m-awards .dk-cards { display: none; }
+  .m-records .dk-hall, .m-records .dk-wins { display: none; }
   .dk-wins-grid { grid-template-columns: 1fr; }
   .dk-cap { font-size: 19px; }
 }
+
+/* iOS Safari flattens 3D inside a rounded, clipped box — the hall panel must not clip; the flow viewport clips instead. */
+.dk-panel.dk-hall { overflow: visible; }
+.dk-hall .flow-viewport { overflow: hidden; }

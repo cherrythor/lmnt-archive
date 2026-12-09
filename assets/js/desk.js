@@ -99,6 +99,16 @@
        Switch on: one card per win, newest first. */
     buildWins(recs);
 
+    /* Phones: two tabs under the archive, like PORTO ROCHA's About us / Studio updates. */
+    document.querySelectorAll('.dk-mtab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = b.getAttribute('data-m');
+        document.body.classList.toggle('m-awards', m === 'awards');
+        document.body.classList.toggle('m-records', m === 'records');
+        document.querySelectorAll('.dk-mtab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      });
+    });
+
     /* ---------- right: the archive ring ---------- */
     buildRing(recs, rooms, setRoom);
 
@@ -151,7 +161,7 @@
     function icon(a) {
       var ic = a.icon || {};
       var inner = ic.logo ? '<img src="' + esc(ic.logo) + '" alt="" style="object-fit:' + ic.fit + '">' : '<span class="letter" style="color:' + ic.ink + '">' + esc(ic.letter) + '</span>';
-      return '<span class="dk-win-icon" style="background:' + ic.tile + ';padding:' + Math.round((ic.pad || 0) * 0.28) + 'px">' + inner + '</span>';
+      return '<span class="dk-win-icon" style="background:' + ic.tile + ';padding:' + Math.round((ic.pad || 0) * 0.1) + 'px">' + inner + '</span>';
     }
     function pic(r) { return r && r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : ''; }
     function linkOpen(r, inner) { return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }

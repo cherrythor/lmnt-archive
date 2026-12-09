@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>LMNT Archive</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26120919248">
-<link rel="stylesheet" href="assets/css/desk.css?v=26120919248">
+<link rel="stylesheet" href="assets/css/site.css?v=26120919329">
+<link rel="stylesheet" href="assets/css/desk.css?v=26120919329">
 </head>
-<body class="desk-page">
+<body class="desk-page m-awards">
 <!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, awards cards; #r=CODE opens a record. -->
 <div class="dk" id="dk">
   <aside class="dk-nav" id="dk-nav">
@@ -20,9 +20,6 @@
         <button class="dk-pill" id="dk-all" type="button">Show all records</button>
         <a class="dk-pill dk-pill--quiet" href="https://lmnt.company/insight" target="_blank" rel="noopener">Blog</a>
       </div>
-      <nav class="dk-jump" aria-label="바로가기">
-        <a class="dk-pill" href="#dk-ring-sec">Archive</a><a class="dk-pill" href="#dk-hall">Awards Hall</a><a class="dk-pill" href="#dk-wins-sec">Awards</a><a class="dk-pill" href="#dk-rooms">Records</a>
-      </nav>
       <div class="dk-mid">
         <a class="dk-logo" href="index.html">LMNT ARCHIVE</a>
         <div class="dk-count" id="dk-count"></div>
@@ -38,6 +35,10 @@
         <div class="dk-cap"><span>Archive</span><span class="dk-mute">7 rooms</span></div>
         <div class="dk-ring" id="dk-ring"><p class="dk-ring-core" id="dk-ring-core"></p></div>
       </section>
+      <div class="dk-mtabs" role="tablist" aria-label="보기">
+        <button class="dk-mtab" role="tab" data-m="awards" aria-selected="true">Awards</button>
+        <button class="dk-mtab" role="tab" data-m="records" aria-selected="false">All records</button>
+      </div>
       <section class="dk-panel dk-hall" id="dk-hall" aria-label="awards hall">
         <div class="dk-cap"><span>Awards Hall<sup class="h-count" id="hall-count"></sup></span></div>
     <div class="flow-viewport">
@@ -77,9 +78,9 @@
   <div class="dk-list" id="dk-list" hidden><table class="cat-table"><thead><tr><th>유형</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead><tbody id="dk-tbody"></tbody></table></div>
 </div>
 
-<script src="assets/js/config.js?v=26120919248"></script>
-<script src="assets/js/common.js?v=26120919248"></script>
-<script src="assets/js/main.js?v=26120919248"></script>
-<script src="assets/js/desk.js?v=26120919248"></script>
+<script src="assets/js/config.js?v=26120919329"></script>
+<script src="assets/js/common.js?v=26120919329"></script>
+<script src="assets/js/main.js?v=26120919329"></script>
+<script src="assets/js/desk.js?v=26120919329"></script>
 </body>
 </html>
