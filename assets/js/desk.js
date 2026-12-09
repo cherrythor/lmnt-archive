@@ -133,17 +133,29 @@
     buildWins(recs);
 
     /* Phones: two tabs under the archive, like PORTO ROCHA's About us / Studio updates. */
+    function setMobileTab(m) {
+      document.body.classList.toggle('m-awards', m === 'awards');
+      document.body.classList.toggle('m-records', m === 'records');
+      document.querySelectorAll('.dk-mtab').forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-m') === m ? 'true' : 'false'); });
+    }
     document.querySelectorAll('.dk-mtab').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var m = b.getAttribute('data-m');
-        document.body.classList.toggle('m-awards', m === 'awards');
-        document.body.classList.toggle('m-records', m === 'records');
-        document.querySelectorAll('.dk-mtab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-      });
+      b.addEventListener('click', function () { setMobileTab(b.getAttribute('data-m')); });
     });
+    var isPhone = window.matchMedia('(max-width: 900px)');
+    // A room picked on the archive ring: on phones, switch to All records and bring the list into view.
+    function pickRoom(name) {
+      setRoom(name);
+      if (isPhone.matches) {
+        setMobileTab('records');
+        var tabs = document.querySelector('.dk-mtabs');
+        if (tabs) window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 8, behavior: 'smooth' });
+      } else {
+        document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
     /* ---------- right: the archive ring ---------- */
-    buildRing(recs, rooms, setRoom);
+    buildRing(recs, rooms, pickRoom);
 
     /* ---------- all records: Grid / List ---------- */
     var allView = document.getElementById('dk-allview');
@@ -262,7 +274,7 @@
       lab.className = 'dk-room';
       lab.innerHTML = '<span class="dk-room-name">' + L.esc(rm.name) + ' <span class="room-count">' + mine.length + '</span></span><span class="dk-mute">' + L.esc(rm.en || '') + '</span>';
       lab.addEventListener('click', function () {
-        onRoom(rm.name); document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' });
+        onRoom(rm.name);
       });
       lab.addEventListener('mouseenter', function () { focus = ri; });
       lab.addEventListener('mouseleave', function () { focus = null; });
