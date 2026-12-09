@@ -207,7 +207,11 @@
       var fams = L.config.awards.map(function (a) {
         return { a: a, list: wins.filter(function (r) { return a.match.test(r.source); }) };
       }).filter(function (f) { return f.list.length; });
-      fams.sort(function (x, y) { return L.sortKey(x.list[0].date) < L.sortKey(y.list[0].date) ? 1 : -1; });
+      // Most wins first; a tie goes to the award won most recently.
+      fams.sort(function (x, y) {
+        if (y.list.length !== x.list.length) return y.list.length - x.list.length;
+        return L.sortKey(x.list[0].date) < L.sortKey(y.list[0].date) ? 1 : -1;
+      });
       return fams.map(function (f) {
         var lead = f.list.filter(function (r) { return r.img; })[0];
         return card(lead ? linkOpen(lead, pic(lead)) : '',
