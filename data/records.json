@@ -2,7 +2,7 @@
   "updated": "2026-12-09",
   "fields": ["code", "type", "scope", "date", "title", "source", "note", "project", "link"],
   "records": [
-    ["AW-2021-001", "어워드", "회사", "2021", "German Design Award – Package Design", "German Design Award", "Winner", "8perscent", ""],
+    ["AW-2021-001", "어워드", "회사", "2021", "German Design Award – Package Design", "German Design Award", "Special Mention", "8perscent", ""],
     ["AW-2022-001", "어워드", "회사", "2022", "iF Design Award – Branding", "iF Design Award", "Winner", "365 Days Market", "https://ifdesign.com/en/winner-ranking/project/365-days-market/350063"],
     ["AW-2022-002", "어워드", "회사", "2022", "iF Design Award – Branding", "iF Design Award", "Winner", "Hidden Hour", "https://ifdesign.com/en/winner-ranking/project/hidden-hour/350065"],
     ["AW-2022-003", "어워드", "회사", "2022", "iF Design Award – Interior (와인바 공간)", "iF Design Award", "Winner", "Hidden Hour", ""],
