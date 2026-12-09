@@ -6,12 +6,19 @@
   var esc = L.esc;
   var STEP = 14;
 
+  // Date and Seoul time under the logo, the same clock as Design Desk.
+  function tick() {
+    var now = new Date();
+    document.getElementById('dk-count').innerHTML =
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'long', month: 'long', day: 'numeric' }).format(now) +
+      '<br>Seoul, ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+  }
+  tick(); setInterval(tick, 1000);
+
   L.load().then(function (recs) {
     recs = recs.slice().sort(L.newestFirst);
     var rooms = L.config.rooms;
     var roomOf = function (r) { return rooms.filter(function (rm) { return rm.test(r); })[0]; };
-    var years = recs.map(function (r) { return L.year(r.date); }).filter(Boolean);
-    document.getElementById('dk-count').innerHTML = recs.length + ' records<br><span class="dk-mute">' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years) + '</span>';
 
     /* ---------- left: room chips + cards ---------- */
     var chips = document.getElementById('dk-rooms');
