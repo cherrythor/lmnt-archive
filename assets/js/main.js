@@ -100,11 +100,12 @@
 
     var labels = rooms.map(function (room, i) {
       var a = document.createElement('a');
-      a.className = 'room' + (room.href ? '' : ' is-soon');
+      a.className = 'room';
       a.href = room.href || '#catalog';
       a.innerHTML = '<div class="room-name">' + esc(room.name) + '</div>' +
         '<div class="room-sub">' + esc(room.label) + ' · ' + room.n + '</div>' +
-        '<div class="room-enter">' + (room.href ? 'Enter ›' : 'Catalogue에서 보기 ›') + '</div>';
+        '<div class="room-enter">Enter ›</div>';
+      if (!room.href && room.find) a.addEventListener('click', function () { if (L.findInCatalogue) L.findInCatalogue(room.find); });
       a.addEventListener('mouseenter', function () { focus(i); });
       a.addEventListener('mouseleave', function () { focus(-1); });
       a.addEventListener('focus', function () { focus(i); });
@@ -509,7 +510,7 @@
       var out = rows.filter(function (r) {
         if (state.type && r.type !== state.type) return false;
         if (!words.length) return true;
-        var hay = [r.code, r.type, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
+        var hay = [r.code, r.type, r.scope, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) > -1; });
       });
       countEl.textContent = out.length === rows.length ? '전체 ' + rows.length + '건' : rows.length + '건 중 ' + out.length + '건';
@@ -529,6 +530,12 @@
       typesEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       render();
     });
+    // Used by the intro's room labels: open the catalogue showing just that room's records.
+    L.findInCatalogue = function (f) {
+      state.type = f.type || ''; state.q = f.q || ''; q.value = state.q;
+      typesEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-type') === state.type ? 'true' : 'false'); });
+      render();
+    };
     document.querySelectorAll('[data-focus-search]').forEach(function (a) {
       a.addEventListener('click', function () { setTimeout(function () { q.focus({ preventScroll: true }); }, 500); });
     });

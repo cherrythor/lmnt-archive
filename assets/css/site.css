@@ -153,7 +153,6 @@ button { font-family: inherit; }
 .room-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .room-sub { font-size: 14px; line-height: 1.4; color: var(--ink-2); margin-top: 2px; }
 .room-enter { font-size: 14px; color: var(--orange); margin-top: 4px; }
-.room.is-soon .room-enter { color: var(--ink-3); }
 .story-core {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
   font-family: var(--serif); font-size: 22px; line-height: 1.25; text-align: center; color: var(--ink);
@@ -362,7 +361,7 @@ body.has-modal { overflow: hidden; }
 .view-text strong { color: var(--ink); font-weight: 600; }
 .feature { background: var(--bg-2); padding: 56px 0; }
 .feature .wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-.feature-img { flex: 999 1 640px; min-width: 0; border-radius: 18px; background: var(--fill); width: 100%; height: auto; }
+.feature-img { flex: 999 1 640px; min-width: 0; border-radius: 12px; background: var(--fill); width: 100%; height: auto; }
 .feature-text { flex: 1 1 260px; max-width: 340px; }
 .feature-kicker { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .feature-title { margin: 6px 0 0; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; }
@@ -386,8 +385,8 @@ body.has-modal { overflow: hidden; }
 .group-rel a { color: var(--ink-2); }
 .group-rel a:hover { color: var(--orange); }
 .group-items { flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; align-items: start; }
-.work img { width: 100%; height: auto; border-radius: 14px; background: var(--bg-2); }
-.work .text-tile { aspect-ratio: 4 / 3; border-radius: 14px; display: flex; align-items: flex-end; padding: 22px; font-size: 22px; font-weight: 600; line-height: 1.15; }
+.work img { width: 100%; height: auto; border-radius: 8px; background: var(--bg-2); }
+.work .text-tile { aspect-ratio: 4 / 3; border-radius: 8px; display: flex; align-items: flex-end; padding: 22px; font-size: 22px; font-weight: 600; line-height: 1.15; }
 .work-code { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 14px; }
 .work-title { font-size: 19px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
 .work-title a { color: var(--ink); }
@@ -402,7 +401,7 @@ body.has-modal { overflow: hidden; }
 .founder-box h2 { margin: 0; font-size: 40px; }
 .founder-cards { flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .founder-card { background: #FFF; border-radius: 18px; padding: 24px; }
-.founder-card img { width: 140px; height: auto; border-radius: 10px; margin-bottom: 14px; }
+.founder-card img { width: 140px; height: auto; border-radius: 6px; margin-bottom: 14px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
