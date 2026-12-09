@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="엘레멘트컴퍼니 수상·기사·강연 기록">
+<meta name="theme-color" content="#FFFFFF">
+<title>LMNT Archive</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="아카이브">
+    <a class="nav-logo" href="index.html" aria-label="LMNT Archive 처음으로"><img src="assets/img/logos/lmnt-wordmark-white.svg" alt="lmnt company"></a>
+    <span class="nav-rule" aria-hidden="true"></span>
+    <div class="nav-links">
+      <a href="#intro">Archive</a>
+      <a href="#awards">Awards</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#catalog">Catalogue</a>
+    </div>
+    <a class="nav-search" href="#catalog" data-focus-search>Search</a>
+  </nav>
+</div>
+
+<main>
+  <section id="intro" class="intro">
+    <div class="wrap center">
+      <h1 class="h-hero">Nine years of records</h1>
+      <p class="lede" id="intro-lede">2017–2026, 엘레멘트컴퍼니의 기록이 일곱 개의 방에 모여 있어요.</p>
+    </div>
+    <div class="cluster-stage">
+      <div class="cluster" id="cluster" aria-label="유형별 기록 묶음"></div>
+    </div>
+    <p class="intro-note">스크롤하면 기록이 방마다 모여요</p>
+  </section>
+
+  <section id="awards" class="hall" aria-labelledby="hall-title">
+    <div class="wrap center">
+      <h2 class="h-section" id="hall-title">Awards Hall</h2>
+      <p class="lede" id="hall-lede"></p>
+    </div>
+    <div class="flow-viewport">
+      <div class="flow" id="flow" role="listbox" aria-label="수상작" tabindex="0"></div>
+      <div class="flow-caption" aria-live="polite">
+        <div class="project" id="flow-project"></div>
+        <div class="award" id="flow-award"></div>
+      </div>
+      <div class="pager">
+        <div class="pager-dots" id="flow-pager" role="group" aria-label="수상작 넘기기"></div>
+        <button class="play" id="flow-play" aria-pressed="false" aria-label="자동 넘김 멈추기">
+          <span class="bar"></span><span class="bar"></span>
+          <svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20"><path d="M3 2 L16 10 L3 18 Z" fill="#F5F5F7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="by-award" aria-labelledby="by-award-title">
+    <div class="wrap">
+      <h2 class="h-section" id="by-award-title">By award</h2>
+    </div>
+    <div class="card-rail" id="card-rail">
+      <div class="card-track" id="card-track"></div>
+    </div>
+    <div class="wrap">
+      <div class="rail-nav">
+        <button id="rail-prev" aria-label="이전 카드"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="rail-next" aria-label="다음 카드"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights" class="highlights" aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="hl-title">Get the highlights</h2>
+        <a class="more" href="#catalog">전체 기록 보기 ›</a>
+      </div>
+      <div class="hl-frame" id="hl-frame"></div>
+      <div class="pager">
+        <div class="pager-dots" id="hl-pager" role="group" aria-label="하이라이트 넘기기"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog" aria-labelledby="cat-title">
+    <div class="wrap-narrow">
+      <div class="center">
+        <h2 class="h-section" id="cat-title">Catalogue</h2>
+        <p class="lede">모든 기록을 한곳에서 찾기</p>
+      </div>
+      <div class="cat-tools">
+        <label class="sr-only" for="q">검색</label>
+        <input id="q" class="cat-search" type="search" placeholder="제목, 매체, 프로젝트 검색" autocomplete="off">
+        <div class="seg" role="group" aria-label="범위" id="cat-scope">
+          <button aria-pressed="true" data-scope="">전체</button>
+          <button aria-pressed="false" data-scope="회사">회사</button>
+          <button aria-pressed="false" data-scope="대표 개인">대표 개인</button>
+        </div>
+      </div>
+      <div class="cat-types" id="cat-types" role="group" aria-label="유형"></div>
+      <p class="cat-count" id="cat-count" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table class="cat-table">
+          <thead><tr><th>소장번호</th><th>유형</th><th>범위</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead>
+          <tbody id="cat-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-narrow">
+    <span>LMNT Archive · 엘레멘트컴퍼니 내부 기록용</span>
+    <span id="updated"></span>
+  </div>
+</footer>
+
+<div class="modal" id="award-modal" aria-hidden="true">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" data-close aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="modal-eyebrow" id="modal-eyebrow"></p>
+    <p class="modal-title" id="modal-title"></p>
+    <div class="modal-list" id="modal-list"></div>
+    <a class="modal-more" id="modal-more" href="awards.html">Awards 방에서 보기 ›</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

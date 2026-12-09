@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FFFFFF">
+<title>Awards · LMNT Archive</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="아카이브">
+    <a class="nav-logo" href="index.html" aria-label="LMNT Archive 처음으로"><img src="assets/img/logos/lmnt-wordmark-white.svg" alt="lmnt company"></a>
+    <span class="nav-rule" aria-hidden="true"></span>
+    <div class="nav-links">
+      <a href="index.html">Archive</a>
+      <a href="awards.html" aria-current="page">Awards</a>
+      <a href="#founder">The Founder</a>
+    </div>
+    <a class="nav-search" href="index.html#catalog">Search</a>
+  </nav>
+</div>
+
+<main>
+  <section class="room-hero">
+    <div class="wrap">
+      <h1 class="h-hero">Awards</h1>
+      <p class="lede" id="room-lede"></p>
+      <div class="seg" role="group" aria-label="보기" id="views">
+        <button aria-pressed="true" data-view="project">By Project</button>
+        <button aria-pressed="false" data-view="award">By Award</button>
+        <button aria-pressed="false" data-view="year">By Year</button>
+      </div>
+      <p class="view-text" id="view-text"></p>
+    </div>
+  </section>
+
+  <section class="feature" id="feature" aria-label="최근 수상"></section>
+
+  <div class="room-main">
+    <div id="groups"></div>
+    <section class="singles" id="singles" aria-labelledby="singles-title">
+      <h2 id="singles-title">Single entries</h2>
+      <p class="group-sub">수상이 한 건씩인 프로젝트</p>
+      <div class="masonry" id="singles-list"></div>
+    </section>
+    <section class="founder-box" id="founder" aria-labelledby="founder-title">
+      <div>
+        <h2 id="founder-title">The Founder</h2>
+        <p class="group-sub">최장순 대표 개인 수상. The Founder 방에도 함께 놓여요.</p>
+      </div>
+      <div class="founder-cards" id="founder-cards"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap-narrow">
+    <span>LMNT Archive · 엘레멘트컴퍼니 내부 기록용</span>
+    <a href="index.html">Archive로 돌아가기 ›</a>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/awards.js"></script>
+</body>
+</html>
