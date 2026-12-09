@@ -308,7 +308,7 @@
       .sort(function (a, b) { var ka = L.sortKey(a.date), kb = L.sortKey(b.date); return ka === kb ? (a.code < b.code ? -1 : 1) : (ka < kb ? -1 : 1); });
     var fams = {};
     items.forEach(function (r) { var a = L.awardOf(r); if (a) fams[a.key] = 1; });
-    document.getElementById('hall-lede').textContent = '어워드 ' + Object.keys(fams).length + '곳에서 받은 ' + items.length + '개의 상';
+    document.getElementById('hall-count').textContent = items.length;
 
     var flow = document.getElementById('flow');
     var pager = document.getElementById('flow-pager');
@@ -328,8 +328,8 @@
       b.innerHTML =
         '<div class="sleeve-face">' + face + '</div>' +
         '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#DDDDDA' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '') + '</div>' +
-        '<div class="spine spine-l" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(r.code) + '</span></div>' +
-        '<div class="spine spine-r" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(r.code) + '</span></div>';
+        '<div class="spine spine-l" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(a.short || a.name) + '</span></div>' +
+        '<div class="spine spine-r" style="background:' + a.spine + ';color:' + a.spineInk + '"><span>' + esc(a.short || a.name) + '</span></div>';
       b.addEventListener('click', function () { go(i); });
       b.addEventListener('mouseenter', function () { if (i !== idx) { hov = i; layout(); } });
       b.addEventListener('mouseleave', function () { if (hov === i) { hov = null; layout(); } });
@@ -514,10 +514,10 @@
         return words.every(function (w) { return hay.indexOf(w) > -1; });
       });
       countEl.textContent = out.length === rows.length ? '전체 ' + rows.length + '건' : rows.length + '건 중 ' + out.length + '건';
-      if (!out.length) { body.innerHTML = '<tr><td colspan="6" class="cat-empty">맞는 기록이 없어요.</td></tr>'; return; }
+      if (!out.length) { body.innerHTML = '<tr><td colspan="5" class="cat-empty">맞는 기록이 없어요.</td></tr>'; return; }
       body.innerHTML = out.map(function (r) {
         var title = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : esc(r.title);
-        return '<tr><td class="c-code">' + esc(r.code) + '</td><td class="c-muted" style="color:var(--ink)">' + esc(r.type) + '</td>' +
+        return '<tr><td class="c-muted" style="color:var(--ink)">' + esc(r.type) + '</td>' +
           '<td class="c-muted">' + esc(r.scope) + '</td><td class="c-muted">' + esc(r.date) + '</td>' +
           '<td class="c-title">' + title + '</td><td class="c-src">' + esc(r.source) + '</td></tr>';
       }).join('');

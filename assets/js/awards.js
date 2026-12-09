@@ -18,8 +18,6 @@
     var personal = awards.filter(function (r) { return r.scope === '대표 개인'; });
     var others = recs.filter(function (r) { return r.type !== '어워드'; }).sort(L.newestFirst);
 
-    document.getElementById('room-lede').textContent =
-      '프로젝트별로 모은 수상 ' + company.length + '건과 대표 개인 수상 ' + personal.length + '건';
 
     feature(company[0], others);
     founder(personal);
@@ -37,7 +35,6 @@
     function render() {
       seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
       var v = VIEWS[view];
-      document.getElementById('view-text').innerHTML = '<strong>' + v.head + '</strong> ' + v.text;
       var singles = document.getElementById('singles');
       if (view === 'project') { byProject(company, others); singles.hidden = false; }
       else { singles.hidden = true; view === 'award' ? byAward(awards) : byYear(awards); }
@@ -57,7 +54,7 @@
       ? '<img src="' + esc(r.img) + '" alt="' + esc(L.projectName(r)) + '" loading="lazy">'
       : '<div class="text-tile" style="background:' + a.spine + ';color:' + a.spineInk + '">' + esc(L.projectName(r)) + '</div>';
     var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
-    return '<div class="work"><div class="work-media">' + pic + '<span class="work-tag">' + esc(r.code) + '</span></div>' +
+    return '<div class="work"><div class="work-media">' + pic + L.awardBadge(r) + '</div>' +
       '<div class="work-title">' + t + '</div><div class="work-sub">' + esc(sub) + '</div></div>';
   }
 
@@ -150,7 +147,7 @@
         '<dl class="info-meta"><div><dt>분야</dt><dd>' + esc(line[1] || '—') + '</dd></div>' +
         '<div><dt>수상일</dt><dd>' + esc(r.date) + '</dd></div>' +
         '<div><dt>주최</dt><dd>' + esc(r.source) + '</dd></div>' +
-        '<div><dt>아카이브 번호</dt><dd>' + esc(r.code) + '</dd></div></dl>' +
+        '</dl>' +
         (r.link ? '<a class="modal-more" href="' + esc(r.link) + '" target="_blank" rel="noopener">수상 페이지 보기 ›</a>' : '') });
 
     var el = document.getElementById('feature');
@@ -158,7 +155,7 @@
       (r.img ? '<img class="feature-img" src="' + esc(r.img) + '" alt="' + esc(L.projectName(r)) + '">' : '') +
       '<div class="feature-text"><p class="feature-kicker">Latest</p>' +
       '<h2 class="feature-title">' + name + '</h2>' +
-      '<p class="feature-sub">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + ' · ' + esc(r.code) + '</p>' +
+      '<p class="feature-sub">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + '</p>' +
       '<div class="chips">' + chips.map(function (c, i) {
         return '<div><button class="plus-chip" aria-haspopup="dialog" data-chip="' + i + '">' +
           '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 13 H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="v" d="M13 8 V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
@@ -183,8 +180,7 @@
       var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
       return '<div class="founder-card">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '') +
         '<div class="work-title">' + t + '</div>' +
-        '<div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div>' +
-        '<div class="work-code">' + esc(r.code) + '</div></div>';
+        '<div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div></div>';
     }).join('');
   }
 
