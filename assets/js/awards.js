@@ -20,7 +20,6 @@
 
 
     feature(company[0], others);
-    founder(personal);
 
     var params = new URLSearchParams(location.search);
     var view = VIEWS[params.get('view')] ? params.get('view') : 'project';
@@ -36,7 +35,7 @@
       seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
       var v = VIEWS[view];
       var singles = document.getElementById('singles');
-      if (view === 'project') { byProject(company, others); singles.hidden = false; }
+      if (view === 'project') { byProject(company, others, personal); singles.hidden = false; }
       else { singles.hidden = true; view === 'award' ? byAward(awards) : byYear(awards); }
     }
     render();
@@ -77,7 +76,7 @@
       '<p class="group-sub">' + esc(sub) + '</p>' + rel + '</div><div class="group-items">' + itemsHTML + '</div></section>';
   }
 
-  function byProject(company, others) {
+  function byProject(company, others, extra) {
     var groups = {}, order = [];
     company.forEach(function (r) {
       var k = brandOf(r);
@@ -99,8 +98,8 @@
       }).join(''));
     }).join('');
 
-    document.getElementById('singles-list').innerHTML = single.map(function (k) {
-      var r = groups[k][0];
+    var singleRecs = single.map(function (k) { return groups[k][0]; }).concat(extra || []).sort(L.newestFirst);
+    document.getElementById('singles-list').innerHTML = singleRecs.map(function (r) {
       return work(r, L.projectName(r), L.awardLine(r));
     }).join('');
   }
@@ -174,15 +173,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) L.closeModal(modal); });
   }
 
-  function founder(personal) {
-    document.getElementById('founder-cards').innerHTML = personal.map(function (r) {
-      var title = L.projectName(r);
-      var t = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title);
-      return '<div class="founder-card">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '') +
-        '<div class="work-title">' + t + '</div>' +
-        '<div class="work-sub">' + esc(r.source) + ' · ' + esc(r.date) + '</div></div>';
-    }).join('');
-  }
 
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 })(window.LMNT);
