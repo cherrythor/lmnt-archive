@@ -59,7 +59,7 @@
       cardsEl.innerHTML = list.slice(0, limit).map(function (r) {
         var rm = roomOf(r);
         return '<a class="dk-card" href="#r=' + esc(r.code) + '" data-code="' + esc(r.code) + '">' +
-          '<span class="dk-card-img">' + thumb(r) + '</span>' +
+          '<span class="dk-card-img' + (r.grain ? ' grain' : '') + '">' + thumb(r) + '</span>' +
           '<span class="dk-card-body"><span class="dk-meta">' + esc(rm ? rm.name : r.type) + ' · ' + esc(r.date) + '</span>' +
           '<span class="dk-card-title">' + esc(r.title) + '</span><span class="dk-meta">' + esc(r.source) + '</span></span></a>';
       }).join('') + (list.length > limit ? '<button class="dk-card dk-more" id="dk-more">Show more · ' + (list.length - limit) + '</button>' : '');
@@ -91,7 +91,7 @@
       detail.innerHTML =
         '<a class="dk-pill dk-back" href="#">← Back</a>' +
         '<article class="dk-panel dk-rec">' +
-          (r.img ? '<div class="dk-rec-img">' + '<img src="' + esc(r.img) + '" alt="">' + L.awardBadge(r) + '</div>' : '') +
+          (r.img ? '<div class="dk-rec-img' + (r.grain ? ' grain' : '') + '">' + '<img src="' + esc(r.img) + '" alt="">' + L.awardBadge(r) + '</div>' : '') +
           '<div class="dk-rec-text">' +
             '<p class="dk-mute dk-small">' + esc(rm ? rm.name : r.type) + '</p>' +
             '<h1>' + esc(r.title) + '</h1>' +
@@ -151,7 +151,7 @@
       grid.hidden = mode !== 'grid'; listEl.hidden = mode !== 'list';
       if (mode === 'grid') grid.innerHTML = out.map(function (r) {
         return '<a class="dk-tile" ' + openAttrs(r) + '>' +
-          '<span class="dk-tile-img">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg dk-noimg--big">' + esc(r.source) + '</span>') + '</span>' +
+          '<span class="dk-tile-img' + (r.grain ? ' grain' : '') + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg dk-noimg--big">' + esc(r.source) + '</span>') + '</span>' +
           '<span class="dk-tile-cap"><span>' + esc(r.title) + '</span><span class="dk-mute">' + esc(r.source) + ' · ' + esc(r.date) + '</span></span></a>';
       }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
       else listEl.innerHTML = out.map(function (r) {

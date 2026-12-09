@@ -47,21 +47,27 @@ window.LMNT = window.LMNT || {};
     return L.config.hallNames[r.code] || r.project || r.title;
   };
 
+  // Records plus their pictures: our own award photos first (config.images), then the approved
+  // pictures from each record's article or video (data/record-images.json), which get a light grain.
   L.load = function () {
-    return fetch('data/records.json', { cache: 'no-cache' })
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
+    if (L._loading) return L._loading;
+    var get = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (res) { return res.ok ? res.json() : {}; }).catch(function () { return {}; }); };
+    return (L._loading = Promise.all([get('data/records.json'), get('data/record-images.json')])
+      .then(function (both) {
+        var json = both[0], pics = (both[1] && both[1].images) || {};
         var f = json.fields;
         var recs = json.records.map(function (row) {
           var o = {};
           f.forEach(function (k, i) { o[k] = row[i]; });
-          o.img = L.config.images[o.code] || '';
+          var own = L.config.images[o.code], p = pics[o.code];
+          o.img = own || (p && p.src) || '';
+          o.grain = !own && !!(p && p.grain);
           return o;
         });
         L.updated = json.updated;
         L.records = recs;
         return recs;
-      });
+      }));
   };
 
   // Lock page scroll while a modal is open and give focus back afterwards.
