@@ -451,3 +451,16 @@ body.has-modal { overflow: hidden; }
   html { scroll-behavior: auto; }
   .sleeve, .hl-slide, .award-card, .story-rooms .room { transition: none; }
 }
+
+/* ---------- Awards room: dark, like Apple's Pro pages ---------- */
+.theme-dark {
+  --ink: #F5F5F7; --ink-2: #A1A1A6; --ink-3: #86868B;
+  --bg: #000000; --bg-2: #1D1D1F; --line: #333336; --fill: #2C2C2E;
+  background: #000; color: var(--ink); color-scheme: dark;
+}
+.theme-dark .chip { background: #1D1D1F; border-color: #333336; color: var(--ink); }
+.theme-dark .chip[aria-pressed="true"] { background: #F5F5F7; border-color: #F5F5F7; color: #000; }
+.theme-dark .founder-card { background: #1D1D1F; }
+.theme-dark .work-tag { color: #F5F5F7; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.16); }
+.theme-dark .work img, .theme-dark .feature-img { background: #1D1D1F; }
+.theme-dark .seg button[aria-pressed="true"] { background: #F5F5F7; color: #000; }

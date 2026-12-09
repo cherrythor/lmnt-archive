@@ -153,7 +153,7 @@
       '<p class="feature-sub">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + ' · ' + esc(r.code) + '</p>' +
       '<div class="chips">' + chips.map(function (c, i) {
         return '<div><button class="plus-chip" aria-expanded="false" aria-controls="chip-' + i + '">' +
-          '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#1D1D1F" stroke-width="1.5"/><path d="M8 13 H18" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round"/><path class="v" d="M13 8 V18" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+          '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 13 H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="v" d="M13 8 V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
           esc(c.label) + '</button><div class="chip-body" id="chip-' + i + '" hidden>' + c.body + '</div></div>';
       }).join('') + '</div></div></div>';
     el.addEventListener('click', function (e) {
