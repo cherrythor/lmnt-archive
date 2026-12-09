@@ -78,17 +78,19 @@ button { font-family: inherit; }
 .nav-rule { flex: none; width: 1px; height: 26px; background: rgba(0, 0, 0, 0.14); }
 .nav-links { flex: 1 1 auto; min-width: 0; display: flex; gap: 28px; }
 .nav-links a { color: var(--ink); font-size: 16px; white-space: nowrap; transition: color 0.35s ease; }
-.nav-links a[aria-current="page"] { font-weight: 600; }
+.nav-links a, .nav-search { color: var(--ink-2); }
+.nav-links a:hover, .nav-search:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
 .nav-search {
   flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px;
-  border-radius: 999px; background: transparent; color: var(--ink); font-size: 16px; font-weight: 500;
+  border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 16px;
   transition: color 0.35s ease, background 0.2s ease;
 }
 .nav-search:hover { text-decoration: none; background: rgba(0, 0, 0, 0.05); }
 .nav.on-dark { background: rgba(29, 29, 31, 0.6); border-color: rgba(255, 255, 255, 0.14); }
 .nav.on-dark .nav-logo img { filter: invert(1); }
 .nav.on-dark .nav-rule { background: rgba(255, 255, 255, 0.24); }
-.nav.on-dark .nav-links a, .nav.on-dark .nav-search { color: #F5F5F7; }
+.nav.on-dark .nav-links a, .nav.on-dark .nav-search { color: #86868B; }
+.nav.on-dark .nav-links a:hover, .nav.on-dark .nav-search:hover, .nav.on-dark .nav-links a[aria-current="page"] { color: #F5F5F7; }
 .nav.on-dark .nav-search:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* ---------- Segmented control ---------- */
