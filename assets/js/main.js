@@ -264,6 +264,9 @@
     // Cover flow on a continuous position: `pos` glides toward `target`, so dragging,
     // trackpad swipes and clicks all move the row smoothly and always settle with one cover centred.
     var pos = Math.max(0, n - 2), target = pos, shownIdx = -1, raf = null;
+    // On a mouse, hovering a side cover pulls it a little out of the row, like taking a record from a crate.
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var hv = items.map(function () { return 0; }), hovI = null;
 
     var sleeves = items.map(function (r, i) {
       var a = L.awardOf(r) || {};
@@ -279,6 +282,10 @@
         '<div class="sleeve-face">' + face + '</div>' +
         '<div class="sleeve-mirror" aria-hidden="true" style="background:' + (r.img ? '#1D1D1F' : a.spine) + '">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" draggable="false">' : '') + '</div>';
       b.addEventListener('click', function () { if (!dragged) go(i); });
+      if (canHover) {
+        b.addEventListener('mouseenter', function () { hovI = i; kick(); });
+        b.addEventListener('mouseleave', function () { if (hovI === i) { hovI = null; kick(); } });
+      }
       flow.appendChild(b);
       return b;
     });
@@ -298,8 +305,15 @@
       raf = null;
       var diff = target - pos;
       pos = Math.abs(diff) < 0.0008 ? target : pos + diff * 0.16;
+      var moving = pos !== target;
+      hv = hv.map(function (h, i) {
+        var want = (i === hovI && dragX == null && Math.abs(i - pos) > 0.5) ? 1 : 0;
+        var nh = h + (want - h) * 0.22;
+        if (Math.abs(want - nh) < 0.002) nh = want; else moving = true;
+        return nh;
+      });
       render();
-      if (pos !== target) kick();
+      if (moving) kick();
     }
 
     function render() {
@@ -307,10 +321,11 @@
       var gap = narrow ? 30 : 46, first = narrow ? 150 : 215, tilt = 70;
       sleeves.forEach(function (el, i) {
         var d = i - pos, ad = Math.abs(d), sg = d < 0 ? -1 : 1, t = Math.min(ad, 1);
+        var h = hv[i] || 0;
         var x = ad <= 1 ? d * first : sg * (first + (ad - 1) * gap);
-        var z = 90 * (1 - t) - 60 * t;
-        var ry = -sg * tilt * t;
-        el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        var z = 90 * (1 - t) - 60 * t + 16 * h;
+        var ry = -sg * (tilt - 6 * h) * t;
+        el.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateY(' + (-26 * h).toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
         el.style.zIndex = 1000 - Math.round(ad * 10);
       });
       var c = Math.round(pos);

@@ -89,4 +89,74 @@ window.LMNT = window.LMNT || {};
     document.body.classList.remove('has-modal');
     if (modal._opener && modal._opener.focus) modal._opener.focus();
   };
+
+  /* ---------- Nav: menu button on phones, search that opens in place ---------- */
+  function setupNav() {
+    var nav = document.querySelector('.nav'); if (!nav) return;
+    var links = nav.querySelector('.nav-links');
+
+    // Phones hide the links; a menu button shows them in a panel.
+    var menuBtn = document.createElement('button');
+    menuBtn.className = 'nav-menu-btn';
+    menuBtn.setAttribute('aria-label', '메뉴');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<span></span><span></span>';
+    var panel = document.createElement('div');
+    panel.className = 'nav-panel'; panel.hidden = true;
+    panel.innerHTML = links ? links.innerHTML : '';
+    nav.appendChild(menuBtn);
+    nav.parentNode.appendChild(panel);
+    function setMenu(open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open; nav.classList.toggle('menu-open', open);
+    }
+    menuBtn.addEventListener('click', function () { setMenu(panel.hidden); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+    // Search opens a panel right here instead of jumping to the catalogue.
+    var box = document.createElement('div');
+    box.className = 'search-layer'; box.hidden = true;
+    box.innerHTML =
+      '<div class="search-scrim" data-close></div>' +
+      '<div class="search-sheet" role="dialog" aria-modal="true" aria-label="검색">' +
+        '<div class="search-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 15 15"><circle cx="6.3" cy="6.3" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+        '<input type="search" placeholder="Search the archive — 제목, 매체, 프로젝트" autocomplete="off" aria-label="아카이브 검색">' +
+        '<button class="search-close" data-close aria-label="닫기">Cancel</button></div>' +
+        '<p class="search-hint"></p><ul class="search-results"></ul>' +
+      '</div>';
+    document.body.appendChild(box);
+    var input = box.querySelector('input'), list = box.querySelector('.search-results'), hint = box.querySelector('.search-hint');
+    var recs = null;
+    function draw() {
+      if (!recs) return;
+      var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var out = !words.length ? recs.slice(0, 8) : recs.filter(function (r) {
+        var hay = [r.code, r.type, r.scope, r.title, r.source, r.note, r.project, r.date].join(' ').toLowerCase();
+        return words.every(function (w) { return hay.indexOf(w) >= 0; });
+      });
+      hint.textContent = words.length ? out.length + ' records' : 'Latest records';
+      list.innerHTML = out.slice(0, 40).map(function (r) {
+        var meta = '<span class="sr-meta">' + L.esc(r.type) + ' · ' + L.esc(r.source) + ' · ' + L.esc(r.date) + '</span>';
+        var t = '<span class="sr-title">' + L.esc(r.title) + '</span>';
+        return '<li>' + (r.link ? '<a href="' + L.esc(r.link) + '" target="_blank" rel="noopener">' + t + meta + '</a>' : '<div>' + t + meta + '</div>') + '</li>';
+      }).join('') || '<li class="sr-empty">맞는 기록이 없어요.</li>';
+    }
+    function openSearch() {
+      setMenu(false);
+      box.hidden = false; document.body.classList.add('has-modal');
+      setTimeout(function () { input.focus(); }, 30);
+      if (!recs) L.load().then(function (r) { recs = r.slice().sort(L.newestFirst); draw(); }); else draw();
+    }
+    function closeSearch() { box.hidden = true; document.body.classList.remove('has-modal'); }
+    input.addEventListener('input', draw);
+    box.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSearch(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !box.hidden) closeSearch();
+      if (e.key === '/' && box.hidden && !/input|textarea/i.test((e.target.tagName || ''))) { e.preventDefault(); openSearch(); }
+    });
+    document.querySelectorAll('.nav-search').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); openSearch(); }, true);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupNav); else setupNav();
 })(window.LMNT);
