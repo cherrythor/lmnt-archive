@@ -138,12 +138,20 @@
     var rel = relatedTo([r.project], others);
     var name = L.projectName(r).replace(' — ', '<br>');
     var line = L.awardLine(r).split(' · ');
+    var name0 = L.projectName(r);
     var chips = [];
-    if (rel.length) chips.push({ label: '관련 기사', body: rel.map(function (x) {
-      var t = x.source + ' · ' + x.title;
-      return x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : '<span>' + esc(t) + '</span>';
-    }).join('') });
-    chips.push({ label: '수상 정보', body: esc(r.title) + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">수상 페이지 보기 ›</a>' : '') });
+    if (rel.length) chips.push({ label: '관련 기사', eyebrow: '관련 기사 ' + rel.length + '건', title: name0,
+      body: '<ul class="info-list">' + rel.map(function (x) {
+        var t = '<span class="info-src">' + esc(x.source) + ' · ' + esc(x.date) + '</span><span class="info-t">' + esc(x.title) + '</span>';
+        return '<li>' + (x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + t + '<span class="info-go">기사 보기 ›</span></a>' : '<div>' + t + '</div>') + '</li>';
+      }).join('') + '</ul>' });
+    chips.push({ label: '수상 정보', eyebrow: name0, title: line[0],
+      body: '<p class="info-text">' + esc(r.title) + '</p>' +
+        '<dl class="info-meta"><div><dt>분야</dt><dd>' + esc(line[1] || '—') + '</dd></div>' +
+        '<div><dt>수상일</dt><dd>' + esc(r.date) + '</dd></div>' +
+        '<div><dt>주최</dt><dd>' + esc(r.source) + '</dd></div>' +
+        '<div><dt>아카이브 번호</dt><dd>' + esc(r.code) + '</dd></div></dl>' +
+        (r.link ? '<a class="modal-more" href="' + esc(r.link) + '" target="_blank" rel="noopener">수상 페이지 보기 ›</a>' : '') });
 
     var el = document.getElementById('feature');
     el.innerHTML = '<div class="wrap">' +
@@ -152,16 +160,21 @@
       '<h2 class="feature-title">' + name + '</h2>' +
       '<p class="feature-sub">' + esc(line[0]) + (line[1] ? '<br>' + esc(line[1]) : '') + ' · ' + esc(r.code) + '</p>' +
       '<div class="chips">' + chips.map(function (c, i) {
-        return '<div><button class="plus-chip" aria-expanded="false" aria-controls="chip-' + i + '">' +
+        return '<div><button class="plus-chip" aria-haspopup="dialog" data-chip="' + i + '">' +
           '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 13 H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="v" d="M13 8 V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
-          esc(c.label) + '</button><div class="chip-body" id="chip-' + i + '" hidden>' + c.body + '</div></div>';
+          esc(c.label) + '</button></div>';
       }).join('') + '</div></div></div>';
+    var modal = document.getElementById('info-modal');
     el.addEventListener('click', function (e) {
       var b = e.target.closest('.plus-chip'); if (!b) return;
-      var open = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+      var c = chips[+b.getAttribute('data-chip')];
+      document.getElementById('info-eyebrow').textContent = c.eyebrow;
+      document.getElementById('info-title').textContent = c.title;
+      document.getElementById('info-body').innerHTML = c.body;
+      L.openModal(modal, b);
     });
+    modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) L.closeModal(modal); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) L.closeModal(modal); });
   }
 
   function founder(personal) {

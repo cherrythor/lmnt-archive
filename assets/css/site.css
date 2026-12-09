@@ -372,9 +372,6 @@ body.has-modal { overflow: hidden; }
   background: var(--fill); color: var(--ink); font-size: 17px; font-weight: 600; cursor: pointer;
 }
 .plus-chip .v { transition: opacity 0.2s ease; }
-.plus-chip[aria-expanded="true"] .v { opacity: 0; }
-.chip-body { margin: 10px 0 4px 12px; max-width: 320px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.chip-body a { display: block; }
 .room-main { max-width: var(--wide); margin: 0 auto; padding: 24px var(--gutter) 96px; }
 .group { display: flex; flex-wrap: wrap; gap: 40px; padding: 56px 0; border-bottom: 1px solid var(--line); }
 .group-head { flex: 1 1 260px; max-width: 320px; }
@@ -464,3 +461,20 @@ body.has-modal { overflow: hidden; }
 .theme-dark .work-tag { color: #F5F5F7; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.16); }
 .theme-dark .work img, .theme-dark .feature-img { background: #1D1D1F; }
 .theme-dark .seg button[aria-pressed="true"] { background: #F5F5F7; color: #000; }
+
+/* Info popup (관련 기사 / 수상 정보) — always a white card, even on the dark Awards page */
+.theme-dark .modal-card { --ink: #1D1D1F; --ink-2: #6E6E73; --ink-3: #86868B; --fill: #E8E8ED; --line: #D2D2D7; color: var(--ink); }
+.theme-dark .modal-scrim { background: rgba(0, 0, 0, 0.55); }
+.modal-body { margin-top: 28px; font-size: 19px; line-height: 1.55; }
+.info-text { margin: 0; }
+.info-meta { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px; }
+.info-meta dt { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.info-meta dd { margin: 4px 0 0; font-size: 17px; }
+.info-list { list-style: none; margin: 0; padding: 0; }
+.info-list li { border-top: 1px solid var(--fill); }
+.info-list li > a, .info-list li > div { display: block; padding: 18px 0; color: var(--ink); }
+.info-src { display: block; font-size: 14px; color: var(--ink-3); }
+.info-t { display: block; margin-top: 4px; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.info-go { display: inline-block; margin-top: 6px; font-size: 15px; color: var(--orange); }
+.info-list a:hover .info-t { color: var(--orange); }
+@media (max-width: 600px) { .modal-card { padding: 56px 28px 40px; } .info-meta { grid-template-columns: 1fr; } }
