@@ -8,8 +8,8 @@
   --line: #D2D2D7;
   --fill: #E8E8ED;
   --mint: #E8FFE0;
-  --mint-2: #CFF7C0;
-  --accent: #CFF7C0; /* mint (LMNT main colour) for links, Enter and highlights */
+  --mint-2: #E8FFE0;
+  --accent: #E8FFE0; /* LMNT brand mint, same as Design Desk: links, Enter and highlights */
   --wide: 1200px;
   --gutter: 22px;
   --serif: "Times New Roman", Times, "Nanum Myeongjo", "AppleMyungjo", serif;
