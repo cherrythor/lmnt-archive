@@ -29,6 +29,7 @@
 <main class="rv">
   <h1>Image review</h1>
   <p class="lede" id="lede">각 기록 링크에서 가져온 대표 이미지 후보예요. 바꾸거나 뺄 것을 소장번호로 알려주세요.</p>
+  <p style="margin-top:20px"><button class="chip" id="grain-toggle" aria-pressed="true">그레인 켜짐 · 눌러서 끄고 비교</button></p>
   <div class="rv-grid" id="grid"></div>
   <section class="rv-missing">
     <h2>Still missing</h2>
@@ -45,10 +46,16 @@ Promise.all([fetch('data/records.json').then(r => r.json()), fetch('data/image-c
   document.getElementById('grid').innerHTML = codes.map(function (k) {
     var r = recs[k] || {}, it = c[k];
     var tag = it.from === 'youtube' ? 'YouTube 썸네일' : (it.from === 'focus9-project' ? 'Focus 9 안의 LMNT 이미지' : (it.from.indexOf('same') === 0 ? '같은 링크' : '기사 대표 이미지'));
-    return '<figure class="rv-card"><div class="rv-img"><img src="' + esc(it.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'불러오지 못함\'"></div>' +
+    return '<figure class="rv-card"><div class="rv-img' + (it.grain ? ' grain' : '') + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'불러오지 못함\'"></div>' +
       '<div class="rv-code">' + esc(k) + '</div><div class="rv-title">' + esc(r.title) + '</div>' +
       '<div class="rv-src">' + esc(r.source) + ' · ' + esc(r.date) + '</div><span class="rv-tag">' + tag + '</span></figure>';
   }).join('');
+  var tg = document.getElementById('grain-toggle');
+  tg.addEventListener('click', function () {
+    var on = !document.body.classList.toggle('no-grain');
+    tg.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tg.textContent = on ? '그레인 켜짐 · 눌러서 끄고 비교' : '그레인 꺼짐 · 눌러서 켜기';
+  });
   document.getElementById('missing').innerHTML = res[1].missing.map(function (k) {
     var r = recs[k] || {}; return '<li><strong>' + esc(k) + '</strong> ' + esc(r.title) + ' <span style="color:var(--ink-2)">— ' + esc(r.source) + '</span></li>';
   }).join('');
