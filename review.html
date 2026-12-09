@@ -19,6 +19,10 @@
   .rv-code { margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
   .rv-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
   .rv-src { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .rv-alts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .rv-alts figure { margin: 0; }
+  .rv-alts img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+  .rv-alts figcaption { font-size: 11px; color: var(--ink-3); text-align: center; margin-top: 2px; }
   .rv-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mint); font-size: 11px; color: #000; }
   .rv-missing { margin-top: 64px; }
   .rv-missing h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; margin: 0; }
@@ -47,6 +51,7 @@ Promise.all([fetch('data/records.json').then(r => r.json()), fetch('data/image-c
     var r = recs[k] || {}, it = c[k];
     var tag = it.from === 'youtube' ? 'YouTube 썸네일' : (it.from === 'focus9-project' ? 'Focus 9 안의 LMNT 이미지' : (it.from.indexOf('same') === 0 ? '같은 링크' : '기사 대표 이미지'));
     return '<figure class="rv-card"><div class="rv-img' + (it.grain ? ' grain' : '') + '"><img src="' + esc(it.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'불러오지 못함\'"></div>' +
+      (it.alts ? '<div class="rv-alts">' + it.alts.map(function (a, n) { return '<figure><div class="grain" style="border-radius:8px"><img src="' + esc(a) + '" alt="" loading="lazy"></div><figcaption>장면 ' + (n + 1) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
       '<div class="rv-code">' + esc(k) + '</div><div class="rv-title">' + esc(r.title) + '</div>' +
       '<div class="rv-src">' + esc(r.source) + ' · ' + esc(r.date) + '</div><span class="rv-tag">' + tag + '</span></figure>';
   }).join('');

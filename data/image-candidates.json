@@ -90,7 +90,12 @@
   "PR-2022-003": {
    "src": "https://i.ytimg.com/vi/M0yDBlY2A-s/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/M0yDBlY2A-s/maxres1.jpg",
+    "https://i.ytimg.com/vi/M0yDBlY2A-s/maxres2.jpg",
+    "https://i.ytimg.com/vi/M0yDBlY2A-s/maxres3.jpg"
+   ]
   },
   "PR-2023-003": {
    "src": "https://asap.heypop.kr/wp-content/uploads/2023/07/스크린샷-2023-07-12-오전-12.20.20-300x162.png",
@@ -205,32 +210,62 @@
   "TK-2020-002": {
    "src": "https://i.ytimg.com/vi/cKzd2ep3cQE/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/cKzd2ep3cQE/maxres1.jpg",
+    "https://i.ytimg.com/vi/cKzd2ep3cQE/maxres2.jpg",
+    "https://i.ytimg.com/vi/cKzd2ep3cQE/maxres3.jpg"
+   ]
   },
   "TK-2021-001": {
    "src": "https://i.ytimg.com/vi/UG-_m-AARmA/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/UG-_m-AARmA/maxres1.jpg",
+    "https://i.ytimg.com/vi/UG-_m-AARmA/maxres2.jpg",
+    "https://i.ytimg.com/vi/UG-_m-AARmA/maxres3.jpg"
+   ]
   },
   "TK-2021-002": {
    "src": "https://i.ytimg.com/vi/L4FRFHDtF20/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/L4FRFHDtF20/maxres1.jpg",
+    "https://i.ytimg.com/vi/L4FRFHDtF20/maxres2.jpg",
+    "https://i.ytimg.com/vi/L4FRFHDtF20/maxres3.jpg"
+   ]
   },
   "TK-2021-003": {
    "src": "https://i.ytimg.com/vi/CGyMu-d5lBE/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/CGyMu-d5lBE/maxres1.jpg",
+    "https://i.ytimg.com/vi/CGyMu-d5lBE/maxres2.jpg",
+    "https://i.ytimg.com/vi/CGyMu-d5lBE/maxres3.jpg"
+   ]
   },
   "TK-2023-001": {
    "src": "https://i.ytimg.com/vi/LWP0RvjaB-E/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/LWP0RvjaB-E/maxres1.jpg",
+    "https://i.ytimg.com/vi/LWP0RvjaB-E/maxres2.jpg",
+    "https://i.ytimg.com/vi/LWP0RvjaB-E/maxres3.jpg"
+   ]
   },
   "TK-2023-002": {
    "src": "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxres1.jpg",
+    "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxres2.jpg",
+    "https://i.ytimg.com/vi/Z3GMXcF0z2E/maxres3.jpg"
+   ]
   },
   "TK-2024-001": {
    "src": "https://www.koreadaily.com/data/photo/thumbnail/2024/07/04/56b79717-0739-443c-8902-564048f1f207.jpg",
@@ -240,7 +275,12 @@
   "TK-2024-002": {
    "src": "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxres1.jpg",
+    "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxres2.jpg",
+    "https://i.ytimg.com/vi/fFgXK1Z6xvY/maxres3.jpg"
+   ]
   },
   "TK-2024-003": {
    "src": "https://design-science.or.kr/society/designScience/board/downloadBoardImage?uploadedFileId=93912",
@@ -270,7 +310,12 @@
   "TK-2025-003": {
    "src": "https://i.ytimg.com/vi/E8YJhFoz0NI/maxresdefault.jpg",
    "from": "youtube",
-   "grain": true
+   "grain": true,
+   "alts": [
+    "https://i.ytimg.com/vi/E8YJhFoz0NI/maxres1.jpg",
+    "https://i.ytimg.com/vi/E8YJhFoz0NI/maxres2.jpg",
+    "https://i.ytimg.com/vi/E8YJhFoz0NI/maxres3.jpg"
+   ]
   },
   "TK-2026-002": {
    "src": "https://s.bizhankook.com/attachments_og/2026/10/136766_og_616052c7.jpg",
