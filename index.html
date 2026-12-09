@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>LMNT Archive</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26120919329">
-<link rel="stylesheet" href="assets/css/desk.css?v=26120919329">
+<link rel="stylesheet" href="assets/css/site.css?v=26120919561">
+<link rel="stylesheet" href="assets/css/desk.css?v=26120919561">
 </head>
 <body class="desk-page m-awards">
 <!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, awards cards; #r=CODE opens a record. -->
@@ -33,7 +33,7 @@
     <div id="dk-home">
       <section class="dk-panel dk-ring-panel" id="dk-ring-sec" aria-label="archive">
         <div class="dk-cap"><span>Archive</span><span class="dk-mute">7 rooms</span></div>
-        <div class="dk-ring" id="dk-ring"><p class="dk-ring-core" id="dk-ring-core"></p></div>
+        <div class="dk-ring" id="dk-ring"></div>
       </section>
       <div class="dk-mtabs" role="tablist" aria-label="보기">
         <button class="dk-mtab" role="tab" data-m="awards" aria-selected="true">Awards</button>
@@ -54,8 +54,7 @@
       </section>
       <section class="dk-panel dk-wins" id="dk-wins-sec" aria-label="Awards">
         <div class="dk-cap"><span>Awards</span>
-          <label class="dk-switch"><span class="dk-mute" id="dk-wins-label">By award</span>
-            <input type="checkbox" id="dk-wins-toggle" role="switch" aria-label="최신순으로 보기"><span class="dk-switch-track" aria-hidden="true"><span></span></span></label>
+          <label class="dk-switch"><input type="checkbox" id="dk-wins-toggle" role="switch" aria-label="어워드별 / 최신순 전환"><span class="dk-switch-track" aria-hidden="true"><span></span></span></label>
         </div>
         <div class="dk-wins-grid" id="dk-wins"></div>
       </section>
@@ -67,20 +66,17 @@
 <div class="dk-all" id="dk-allview" hidden>
   <div class="dk-allbar">
     <input class="dk-search" id="dk-q" type="search" placeholder="I want to see… — 제목, 매체, 프로젝트" autocomplete="off">
-    <div class="dk-filters" id="dk-filters"></div>
-    <div class="dk-toggle" role="group" aria-label="보기">
-      <button class="dk-pill" data-mode="grid" aria-pressed="true">Grid</button>
-      <button class="dk-pill" data-mode="list" aria-pressed="false">List</button>
-    </div>
+    <label class="dk-switch dk-viewswitch" title="Grid / List"><input type="checkbox" id="dk-mode" role="switch" aria-label="목록으로 보기"><span class="dk-switch-track" aria-hidden="true"><span></span></span></label>
     <button class="dk-close" id="dk-close" aria-label="닫기">×</button>
+    <div class="dk-filters" id="dk-filters"></div>
   </div>
   <div class="dk-grid" id="dk-grid"></div>
-  <div class="dk-list" id="dk-list" hidden><table class="cat-table"><thead><tr><th>유형</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead><tbody id="dk-tbody"></tbody></table></div>
+  <div class="dk-list" id="dk-list" hidden></div>
 </div>
 
-<script src="assets/js/config.js?v=26120919329"></script>
-<script src="assets/js/common.js?v=26120919329"></script>
-<script src="assets/js/main.js?v=26120919329"></script>
-<script src="assets/js/desk.js?v=26120919329"></script>
+<script src="assets/js/config.js?v=26120919561"></script>
+<script src="assets/js/common.js?v=26120919561"></script>
+<script src="assets/js/main.js?v=26120919561"></script>
+<script src="assets/js/desk.js?v=26120919561"></script>
 </body>
 </html>

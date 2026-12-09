@@ -197,3 +197,36 @@
 /* iOS Safari flattens 3D inside a rounded, clipped box — the hall panel must not clip; the flow viewport clips instead. */
 .dk-panel.dk-hall { overflow: visible; }
 .dk-hall .flow-viewport { overflow: hidden; }
+
+/* Show all records: search · Grid/List switch · close on one line, room chips under it */
+.dk-allbar { display: grid; grid-template-columns: minmax(0, 420px) auto 40px; justify-content: start; align-items: center; gap: var(--gap); }
+.dk-search { width: 100%; }
+.dk-viewswitch { justify-self: start; }
+.dk-filters { grid-column: 1 / -1; }
+.dk-close { justify-self: end; }
+@media (min-width: 901px) { .dk-allbar { grid-template-columns: minmax(0, 420px) auto 1fr; } .dk-filters { grid-column: auto; grid-row: 2; grid-column: 1 / -1; } }
+@media (max-width: 900px) { .dk-allbar { grid-template-columns: minmax(0, 1fr) auto 40px; } }
+.dk-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 20px; background: var(--mint); color: #111; font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
+.dk-badge[hidden] { display: none; }
+#dk-all { position: relative; }
+.dk-card { position: relative; }
+.dk-card.is-new::after { content: ''; position: absolute; top: 12px; right: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
+/* List: one aligned row per record */
+.dk-list { padding: 0 16px; }
+.dk-lrow { display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px 90px; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.08); align-items: baseline; }
+.dk-lrow:first-child { border-top: 0; }
+.dk-l-room, .dk-l-src, .dk-l-date { color: var(--mute); font-size: 12px; }
+.dk-l-date { text-align: right; white-space: nowrap; }
+.dk-lrow:hover .dk-l-title { color: var(--accent); }
+@media (max-width: 900px) {
+  .dk-lrow { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .dk-l-room { grid-column: 1; grid-row: 1; }
+  .dk-l-date { grid-column: 2; grid-row: 1; }
+  .dk-l-title { grid-column: 1 / -1; grid-row: 2; }
+  .dk-l-src { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* Chip rows: even 8px spacing both ways, like Design Desk */
+.dk-rooms, .dk-filters { gap: 8px; }
+.dk-chip { height: 32px; padding: 0 12px; }

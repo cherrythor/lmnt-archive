@@ -20,6 +20,27 @@
     var rooms = L.config.rooms;
     var roomOf = function (r) { return rooms.filter(function (rm) { return rm.test(r); })[0]; };
 
+    /* ---------- new records: badge on "Show all records" and a dot on the card, like Design Desk ----------
+       New = dated within the last 30 days and not opened yet in this browser. */
+    var byCode = {}; recs.forEach(function (r) { byCode[r.code] = r; });
+    var READ_KEY = 'lmnt-archive-read', read = {};
+    try { read = JSON.parse(localStorage.getItem(READ_KEY) || '{}'); } catch (e) {}
+    var today = new Date();
+    function isRecent(r) {
+      var m = String(r.date || '').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); if (!m) return false;
+      var d = new Date(+m[1], +m[2] - 1, m[3] ? +m[3] : 28);
+      return (today - d) / 864e5 <= 30;
+    }
+    function isNew(r) { return isRecent(r) && !read[r.code]; }
+    function markRead(code) { read[code] = 1; try { localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) {} updateBadge(); }
+    var showAllBtn = document.getElementById('dk-all'), badge = document.createElement('span');
+    badge.className = 'dk-badge'; showAllBtn.appendChild(badge);
+    function updateBadge() {
+      var n = recs.filter(isNew).length;
+      badge.textContent = n; badge.hidden = !n; showAllBtn.title = n ? n + ' new record' + (n > 1 ? 's' : '') : '';
+      document.querySelectorAll('.dk-card[data-code]').forEach(function (c) { var r = byCode[c.getAttribute('data-code')]; c.classList.toggle('is-new', !!r && isNew(r)); });
+    }
+
     /* ---------- left: room chips + cards ---------- */
     var chips = document.getElementById('dk-rooms');
     var cardsEl = document.getElementById('dk-cards');
@@ -44,7 +65,7 @@
       }).join('') + (list.length > limit ? '<button class="dk-card dk-more" id="dk-more">Show more · ' + (list.length - limit) + '</button>' : '');
       var more = document.getElementById('dk-more');
       if (more) more.addEventListener('click', function () { limit += STEP * 2; drawCards(); });
-      markActive();
+      markActive(); updateBadge();
     }
     function setRoom(name) {
       curRoom = rooms.filter(function (rm) { return rm.name === name; })[0] || null;
@@ -64,6 +85,7 @@
     function showRecord(code) {
       var r = recs.filter(function (x) { return x.code === code; })[0];
       if (!r) { detail.hidden = true; home.hidden = false; markActive(); return; }
+      markRead(r.code);
       var rm = roomOf(r);
       var related = r.project ? recs.filter(function (x) { return x !== r && x.project && (x.project.indexOf(r.project) > -1 || r.project.indexOf(x.project) > -1); }) : [];
       detail.innerHTML =
@@ -114,7 +136,7 @@
 
     /* ---------- all records: Grid / List ---------- */
     var allView = document.getElementById('dk-allview');
-    var q = document.getElementById('dk-q'), grid = document.getElementById('dk-grid'), listEl = document.getElementById('dk-list'), tbody = document.getElementById('dk-tbody');
+    var q = document.getElementById('dk-q'), grid = document.getElementById('dk-grid'), listEl = document.getElementById('dk-list'), modeEl = document.getElementById('dk-mode');
     var filters = document.getElementById('dk-filters');
     var mode = 'grid', fRoom = null;
     filters.innerHTML = '<button class="dk-chip" data-room="" aria-pressed="true">All</button>' + rooms.map(function (rm) {
@@ -128,9 +150,12 @@
           '<span class="dk-tile-img">' + (r.img ? '<img src="' + esc(r.img) + '" alt="" loading="lazy">' : '<span class="dk-noimg dk-noimg--big">' + esc(r.source) + '</span>') + '</span>' +
           '<span class="dk-tile-cap"><span>' + esc(r.title) + '</span><span class="dk-mute">' + esc(r.source) + ' · ' + esc(r.date) + '</span></span></a>';
       }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
-      else tbody.innerHTML = out.map(function (r) {
-        return '<tr><td class="c-muted">' + esc(r.type) + '</td><td class="c-muted">' + esc(r.date) + '</td><td class="c-title"><a href="#r=' + esc(r.code) + '" data-close-all>' + esc(r.title) + '</a></td><td class="c-src">' + esc(r.source) + '</td></tr>';
-      }).join('');
+      else listEl.innerHTML = out.map(function (r) {
+        var rm = roomOf(r);
+        return '<a class="dk-lrow" href="#r=' + esc(r.code) + '" data-close-all>' +
+          '<span class="dk-l-room">' + esc(rm ? rm.name : r.type) + '</span><span class="dk-l-title">' + esc(r.title) + '</span>' +
+          '<span class="dk-l-src">' + esc(r.source) + '</span><span class="dk-l-date">' + esc(r.date) + '</span></a>';
+      }).join('') || '<p class="dk-mute">맞는 기록이 없어요.</p>';
     }
     L.openSearch = openAll;  // '/' opens the full view with its search box
     function openAll() { allView.hidden = false; document.body.classList.add('has-modal'); drawAll(); setTimeout(function () { q.focus(); }, 30); }
@@ -146,17 +171,12 @@
       filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       drawAll();
     });
-    allView.querySelector('.dk-toggle').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      mode = b.getAttribute('data-mode');
-      allView.querySelectorAll('.dk-toggle button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      drawAll();
-    });
+    modeEl.addEventListener('change', function () { mode = modeEl.checked ? 'list' : 'grid'; drawAll(); });
     route();
   });
 
   function buildWins(recs) {
-    var grid = document.getElementById('dk-wins'), toggle = document.getElementById('dk-wins-toggle'), label = document.getElementById('dk-wins-label');
+    var grid = document.getElementById('dk-wins'), toggle = document.getElementById('dk-wins-toggle');
     var wins = recs.filter(function (r) { return r.type === '어워드'; });   // already newest first
     function icon(a) {
       var ic = a.icon || {};
@@ -194,7 +214,7 @@
     }
     function draw() {
       grid.innerHTML = toggle.checked ? latest() : byAward();
-      label.textContent = toggle.checked ? 'Latest' : 'By award';
+      toggle.title = toggle.checked ? 'Latest' : 'By award';
     }
     toggle.addEventListener('change', draw);
     draw();
@@ -204,7 +224,6 @@
      Hovering a room brings it forward; clicking it filters the list on the left. */
   function buildRing(recs, rooms, onRoom) {
     var box = document.getElementById('dk-ring');
-    document.getElementById('dk-ring-core').textContent = recs.length;
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     var tiles = [], labels = [];
     var arc = (Math.PI * 2 / rooms.length) * 0.8;
