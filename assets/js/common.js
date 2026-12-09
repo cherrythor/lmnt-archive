@@ -111,10 +111,8 @@ window.LMNT = window.LMNT || {};
   };
 
   /* ---------- Nav: menu button on phones, search that opens in place ---------- */
-  function setupNav() {
-    var nav = document.querySelector('.nav'); if (!nav) return;
+  function setupMenu(nav) {
     var links = nav.querySelector('.nav-links');
-
     // Phones hide the links; a menu button shows them in a panel.
     var menuBtn = document.createElement('button');
     menuBtn.className = 'nav-menu-btn';
@@ -132,9 +130,16 @@ window.LMNT = window.LMNT || {};
     }
     menuBtn.addEventListener('click', function () { setMenu(panel.hidden); });
     panel.addEventListener('click', function (e) {
-      if (e.target.closest('.nav-panel-search')) { e.preventDefault(); openSearch(); return; }
+      if (e.target.closest('.nav-panel-search')) { e.preventDefault(); setMenu(false); if (L.openSearch) L.openSearch(); return; }
       if (e.target.closest('a')) setMenu(false);
     });
+
+    return setMenu;
+  }
+  function setupNav() {
+    var nav = document.querySelector('.nav');
+    var setMenu = function () {};
+    if (nav) setMenu = setupMenu(nav);
 
     // Search opens a panel right here instead of jumping to the catalogue.
     var box = document.createElement('div');
@@ -167,6 +172,7 @@ window.LMNT = window.LMNT || {};
       setTimeout(function () { input.focus(); }, 30);
       if (!recs) L.load().then(function (r) { recs = r.slice().sort(L.newestFirst); draw(); }); else draw();
     }
+    L.openSearch = openSearch;
     function closeSearch() { box.hidden = true; document.body.classList.remove('has-modal'); }
     input.addEventListener('input', draw);
     box.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSearch(); });

@@ -4,14 +4,16 @@
   var esc = L.esc;
 
   L.load().then(function (recs) {
-    document.getElementById('updated').textContent = '소장품 목록 시트 기준 · ' + L.updated;
-
-    buildStory(recs);
-    buildHall(recs);
-    buildCards(recs);
+    var up = document.getElementById('updated');
+    if (up) up.textContent = '소장품 목록 시트 기준 · ' + L.updated;
+    // Each block builds only if its markup is on the page (index.html and desk.html share these).
+    if (document.getElementById('intro')) buildStory(recs);
+    if (document.getElementById('flow')) buildHall(recs);
+    if (document.getElementById('card-track')) buildCards(recs);
   }).catch(function (err) {
     console.error(err);
-    document.getElementById('updated').textContent = '기록을 불러오지 못했어요. 새로고침해 주세요.';
+    var up = document.getElementById('updated');
+    if (up) up.textContent = '기록을 불러오지 못했어요. 새로고침해 주세요.';
   });
 
   /* ---------- Intro: a scroll story in four scenes ----------
