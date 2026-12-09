@@ -9,7 +9,6 @@
     buildStory(recs);
     buildHall(recs);
     buildCards(recs);
-    buildCatalogue(recs);
   }).catch(function (err) {
     console.error(err);
     document.getElementById('updated').textContent = '기록을 불러오지 못했어요. 새로고침해 주세요.';
@@ -100,11 +99,10 @@
     var labels = rooms.map(function (room, i) {
       var a = document.createElement('a');
       a.className = 'room';
-      a.href = room.href || '#catalog';
+      a.href = room.href;
       a.innerHTML = '<div class="room-name">' + esc(room.name) + '<span class="room-count">' + room.n + '</span></div>' +
         '<div class="room-sub">' + esc(room.en || room.label) + '</div>' +
         '<div class="room-enter">Enter ›</div>';
-      if (!room.href && room.find) a.addEventListener('click', function () { if (L.findInCatalogue) L.findInCatalogue(room.find); });
       a.addEventListener('mouseenter', function () { focus(i); });
       a.addEventListener('mouseleave', function () { focus(-1); });
       a.addEventListener('focus', function () { focus(i); });
@@ -486,58 +484,4 @@
     if (slides.length) { show(0); restart(); }
   }
 
-  /* ---------- Catalogue: search and filter every record ---------- */
-  function buildCatalogue(recs) {
-    var rows = recs.slice().sort(L.newestFirst);
-    var q = document.getElementById('q');
-    var body = document.getElementById('cat-body');
-    var countEl = document.getElementById('cat-count');
-    var typesEl = document.getElementById('cat-types');
-    var state = { q: '', type: '' };
-    var STEP = 12, limit = STEP;
-    var moreBtn = document.getElementById('cat-more');
-    moreBtn.addEventListener('click', function () { limit += STEP * 2; render(); });
-    var types = ['어워드', '언론 기사', '해외 매체', '강연·학회', '칼럼·기고', '저서', '기타'];
-
-    typesEl.innerHTML = ['전체 유형'].concat(types).map(function (tp, i) {
-      return '<button class="chip" aria-pressed="' + (i === 0) + '" data-type="' + (i === 0 ? '' : esc(tp)) + '">' + esc(tp) + '</button>';
-    }).join('');
-
-    function render() {
-      var out = rows.filter(function (r) {
-        if (state.type && r.type !== state.type) return false;
-        return L.matches(r, state.q);
-      });
-      countEl.textContent = out.length === rows.length ? '전체 ' + rows.length + '건' : rows.length + '건 중 ' + out.length + '건';
-      if (!out.length) { moreBtn.hidden = true; body.innerHTML = '<tr><td colspan="5" class="cat-empty">맞는 기록이 없어요.</td></tr>'; return; }
-      // Long lists open in steps: the first rows, then "Show more".
-      var shown = out.slice(0, limit);
-      moreBtn.hidden = out.length <= limit;
-      moreBtn.lastChild.textContent = 'Show more · ' + (out.length - limit);
-      body.innerHTML = shown.map(function (r) {
-        var title = r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : esc(r.title);
-        return '<tr><td class="c-muted" style="color:var(--ink)">' + esc(r.type) + '</td>' +
-          '<td class="c-muted">' + esc(r.scope) + '</td><td class="c-muted">' + esc(r.date) + '</td>' +
-          '<td class="c-title">' + title + '</td><td class="c-src">' + esc(r.source) + '</td></tr>';
-      }).join('');
-    }
-
-    q.addEventListener('input', function () { state.q = q.value.trim(); limit = STEP; render(); });
-    typesEl.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      state.type = b.getAttribute('data-type'); limit = STEP;
-      typesEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      render();
-    });
-    // Used by the intro's room labels: open the catalogue showing just that room's records.
-    L.findInCatalogue = function (f) {
-      state.type = f.type || ''; state.q = f.q || ''; q.value = state.q;
-      typesEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-type') === state.type ? 'true' : 'false'); });
-      render();
-    };
-    document.querySelectorAll('[data-focus-search]').forEach(function (a) {
-      a.addEventListener('click', function () { setTimeout(function () { q.focus({ preventScroll: true }); }, 500); });
-    });
-    render();
-  }
 })(window.LMNT);

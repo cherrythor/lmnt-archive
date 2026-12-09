@@ -112,14 +112,14 @@ LMNT.config = {
 
 
   // The seven rooms of the intro, in clockwise order from the top.
-  // Rooms without a page yet open the catalogue already filtered to their records (`find`).
+  // Every room but Awards opens its tab in the wunderkammer.
   rooms: [
     { name: 'Awards', label: '어워드', en: 'Design Awards', test: r => r.type === '어워드' && r.scope === '회사', href: 'awards.html' },
-    { name: 'Press', label: '언론 기사', en: 'News, Features', test: r => r.type === '언론 기사' && r.scope === '회사', find: { type: '언론 기사' } },
-    { name: 'International', label: '해외 매체', en: 'Global Media', test: r => r.type === '해외 매체', find: { type: '해외 매체' } },
-    { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회' && r.scope === '회사', find: { type: '강연·학회' } },
-    { name: 'Columns', label: '칼럼·기고', en: 'Columns, Essays', test: r => r.type === '칼럼·기고', find: { type: '칼럼·기고' } },
-    { name: 'Miscellany', label: '기타', en: 'Other Records', test: r => r.type === '기타' && r.scope === '회사', find: { type: '기타' } },
-    { name: 'The Founder', label: '최장순 대표 · 저서, 인터뷰, 강연', en: 'Published, Interview, Lecture', test: r => r.scope === '대표 개인', find: { q: '대표 개인' } }
+    { name: 'Press', label: '언론 기사', en: 'News, Features', test: r => r.type === '언론 기사' && r.scope === '회사', key: 'press', href: 'wunderkammer.html?room=press' },
+    { name: 'International', label: '해외 매체', en: 'Global Media', test: r => r.type === '해외 매체', key: 'international', href: 'wunderkammer.html?room=international' },
+    { name: 'Talks & Lectures', label: '강연·학회', en: 'Talks, Conferences', test: r => r.type === '강연·학회' && r.scope === '회사', key: 'talks', href: 'wunderkammer.html?room=talks' },
+    { name: 'Columns', label: '칼럼·기고', en: 'Columns, Essays', test: r => r.type === '칼럼·기고', key: 'columns', href: 'wunderkammer.html?room=columns' },
+    { name: 'Miscellany', label: '기타', en: 'Other Records', test: r => r.type === '기타' && r.scope === '회사', key: 'miscellany', href: 'wunderkammer.html?room=miscellany' },
+    { name: 'The Founder', label: '최장순 대표 · 저서, 인터뷰, 강연', en: 'Published, Interview, Lecture', test: r => r.scope === '대표 개인', key: 'founder', href: 'wunderkammer.html?room=founder' }
   ]
 };

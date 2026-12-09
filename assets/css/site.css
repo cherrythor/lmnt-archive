@@ -555,3 +555,17 @@ html.theme-dark, html.theme-dark body { background: #000; }
 .cat-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
 .cat-more-wrap .scroll-down { margin-top: 0; }
 .cat-more-wrap .scroll-down[hidden] { display: none; }
+
+/* Wunderkammer */
+.wk { padding-top: 24px; }
+.wk-tabs { margin-top: 0; }
+.chip-n { margin-left: 4px; font-size: 12px; color: var(--ink-3); }
+.chip[aria-pressed="true"] .chip-n { color: inherit; opacity: .6; }
+.wk .cat-tools { margin-top: 24px; }
+.wk-cards { margin-top: 32px; }
+.wk-cards[hidden], .table-wrap[hidden] { display: none; }
+.wk-tile { background: #1D1D1F; color: var(--ink-2); font-size: 15px; font-weight: 500; align-items: flex-end; }
+.wk .work-title { font-size: 17px; line-height: 1.4; }
+.wk .work-title a { color: var(--ink); }
+.wk .work-title a:hover { color: var(--accent); }
+.wk .table-wrap { margin-top: 24px; }
