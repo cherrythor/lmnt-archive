@@ -45,6 +45,7 @@
     var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     var tri = function () { return (rnd() + rnd()) / 2; };   // bunches toward the middle
     var greys = ['#1D1D1F', '#3A3A3C', '#56565A', '#6E6E73', '#86868B', '#A1A1A6', '#AEAEB2', '#C7C7CC'];
+    var DARK = document.documentElement.classList.contains('theme-dark');
 
     var rooms = L.config.rooms.map(function (room) { return Object.assign({ n: 0 }, room); });
     var N = rooms.length;
@@ -77,7 +78,7 @@
 
     var arc = (Math.PI * 2 / N) * 0.82;
     tiles.forEach(function (t) {
-      t.grey = t.filler ? '#DCDCE0' : greys[Math.floor(rnd() * greys.length)];
+      t.grey = t.filler ? (DARK ? '#2A2A2C' : '#DCDCE0') : greys[Math.floor(rnd() * greys.length)];
       t.size = 0.55 + rnd() * 0.9;
       // Polar place on the ring: angle along the room's arc, radius within a band.
       if (t.ambient) { t.pa = rnd() * Math.PI * 2; t.pr = Math.sqrt(rnd()) * 0.62; }
@@ -87,9 +88,9 @@
       var el = document.createElement('div');
       el.className = 'tile' + (t.img ? '' : ' is-faint');
       if (t.img) el.innerHTML = '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async">';
-      else el.style.background = t.ambient ? '#E8E8ED' : t.grey;
+      else el.style.background = t.ambient ? (DARK ? '#232325' : '#E8E8ED') : t.grey;
       t.veil = document.createElement('div');
-      t.veil.style.cssText = 'position:absolute;inset:0;background:#F4F4F6';
+      t.veil.style.cssText = 'position:absolute;inset:0;background:' + (DARK ? '#161618' : '#F4F4F6');
       if (!t.img) el.appendChild(t.veil);
       t.el = el;
       box.appendChild(el);
@@ -293,9 +294,10 @@
       // Light bar over white sections, dark bar over the black hall.
       var hall = document.getElementById('awards').getBoundingClientRect();
       var mid = window.innerHeight / 2;
-      bar.classList.toggle('on-dark', hall.top < mid && hall.bottom > mid);
+      var allDark = document.documentElement.classList.contains('theme-dark');
+      bar.classList.toggle('on-dark', allDark || (hall.top < mid && hall.bottom > mid));
       // The nav turns dark glass while it sits over the black hall.
-      nav.classList.toggle('on-dark', hall.top < 48 && hall.bottom > 48);
+      nav.classList.toggle('on-dark', allDark || (hall.top < 48 && hall.bottom > 48));
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', update);

@@ -489,3 +489,15 @@ body.has-modal { overflow: hidden; }
 
 /* Awards Hall: the same prev / next arrows as By Award */
 .hall .hall-nav { margin-top: 28px; }
+
+/* Whole-archive dark preview (index.html?theme=dark) */
+html.theme-dark, html.theme-dark body { background: #000; }
+.theme-dark .tile { background: #1C1C1E; }
+.theme-dark .tile.is-faint { background: #161618; }
+.theme-dark .award-card { background: #1D1D1F; color: var(--ink); }
+.theme-dark .cat-search, .theme-dark .rail-nav button { background: #1D1D1F; color: var(--ink); }
+.theme-dark .rail-nav button path { stroke: #F5F5F7; }
+.theme-dark .rail-nav button:disabled { background: #111113; }
+.theme-dark .rail-nav button:disabled path { stroke: #48484A; }
+.theme-dark .scroll-down { background: #1D1D1F; color: var(--ink); }
+.theme-dark .scroll-down:hover { background: #2C2C2E; }
