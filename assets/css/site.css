@@ -158,7 +158,7 @@ button { font-family: inherit; }
 .room-enter { font-size: 14px; color: var(--orange); margin-top: 4px; }
 .story-core {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
-  font-family: var(--serif); font-size: 22px; line-height: 1.25; text-align: center; color: var(--ink);
+  font-family: var(--serif); font-size: 44px; line-height: 1; text-align: center; color: var(--ink);
   opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
 }
 .story.is-gathered .story-core { opacity: 1; }
@@ -321,7 +321,7 @@ body.has-modal { overflow: hidden; }
 .hl-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hl-title {
   position: absolute; left: 48px; right: 48px; bottom: 44px; margin: 0; max-width: 620px;
-  font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.015em;
+  font-size: clamp(19px, 1.9vw, 24px); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em;
 }
 
 /* ---------- Catalogue ---------- */
@@ -501,3 +501,15 @@ html.theme-dark, html.theme-dark body { background: #000; }
 .theme-dark .scroll-down:hover { background: #2C2C2E; }
 .theme-dark .hall .pager-dots { background: #1D1D1F; }
 .theme-dark .hall .pager-dots button { background: #48484A; }
+
+/* Room labels: name with a count pill, English sub-line */
+.room-count { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #E8E8ED; color: #1D1D1F; font-size: 12px; font-weight: 600; line-height: 18px; vertical-align: 3px; letter-spacing: 0; }
+/* By Award on dark: black cards so they read against the section, gray project names */
+.theme-dark .award-card { background: #000; }
+.theme-dark .award-card .body { color: var(--ink-2); }
+/* Arrows on dark: visible when active, faint when disabled */
+.theme-dark .rail-nav button { background: #333336; }
+.theme-dark .rail-nav button:hover:not(:disabled) { background: #424245; }
+.theme-dark .rail-nav button path { stroke: #F5F5F7; }
+.theme-dark .rail-nav button:disabled { background: #2A2A2C; }
+.theme-dark .rail-nav button:disabled path { stroke: #6E6E73; }

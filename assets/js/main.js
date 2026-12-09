@@ -96,14 +96,14 @@
     });
 
     var y0 = recs.map(function (r) { return L.year(r.date); }).sort()[0];
-    document.getElementById('story-core').innerHTML = recs.length + ' records<br>' + y0 + '–2026';
+    document.getElementById('story-core').textContent = recs.length;
 
     var labels = rooms.map(function (room, i) {
       var a = document.createElement('a');
       a.className = 'room';
       a.href = room.href || '#catalog';
-      a.innerHTML = '<div class="room-name">' + esc(room.name) + '</div>' +
-        '<div class="room-sub">' + esc(room.label) + ' · ' + room.n + '</div>' +
+      a.innerHTML = '<div class="room-name">' + esc(room.name) + '<span class="room-count">' + room.n + '</span></div>' +
+        '<div class="room-sub">' + esc(room.en || room.label) + '</div>' +
         '<div class="room-enter">Enter ›</div>';
       if (!room.href && room.find) a.addEventListener('click', function () { if (L.findInCatalogue) L.findInCatalogue(room.find); });
       a.addEventListener('mouseenter', function () { focus(i); });
