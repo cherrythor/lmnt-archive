@@ -8,42 +8,36 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>LMNT Archive</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26120918389">
+<link rel="stylesheet" href="assets/css/site.css?v=26120918553">
+<link rel="stylesheet" href="assets/css/desk.css?v=26120918553">
 </head>
-<body>
-
-<div class="nav-shell">
-  <nav class="nav on-dark" aria-label="아카이브">
-    <a class="nav-logo" href="index.html" aria-label="LMNT Archive 처음으로">LMNT ARCHIVE</a>
-    <span class="nav-rule" aria-hidden="true"></span>
-    <div class="nav-links">
-      <a href="awards.html">Awards</a>
-      <a href="wunderkammer.html">Wunderkammer</a>
-    </div>
-    <a class="nav-search" href="wunderkammer.html">Search</a>
-  </nav>
-</div>
-
-<main>
-  <section id="intro" class="story" aria-label="LMNT Archive 소개">
-    <div class="story-stage">
-      <div class="story-tiles" id="tiles" aria-hidden="true"></div>
-      <div class="story-rooms" id="rooms" aria-label="유형별 기록 묶음"></div>
-      <p class="story-core" id="story-core"></p>
-      <div class="story-title" id="s-title">
-        <span class="t-lmnt">lmnt</span><span class="t-rest">company archive</span>
+<body class="desk-page">
+<!-- Design Desk layout. Left: every record. Right: archive ring, awards hall, by award; #awards swaps in the awards views, #r=CODE a record. -->
+<div class="dk" id="dk">
+  <aside class="dk-nav" id="dk-nav">
+    <div class="dk-top">
+      <div class="dk-row">
+        <button class="dk-pill" id="dk-all" type="button">Show all records</button>
+        <a class="dk-pill dk-pill--quiet" id="dk-awards-btn" href="#awards">Awards</a>
       </div>
-      <div class="story-statement" id="s-statement">
-        <h1 class="h-hero">A business humanist that designs stakeholders&#8217; brand experiences for their business impact.</h1>
-        <button class="scroll-down" id="scroll-down"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1.5 8.5 7 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll down</button>
+      <div class="dk-mid">
+        <a class="dk-logo" href="index.html">LMNT ARCHIVE</a>
+        <div class="dk-count" id="dk-count"></div>
       </div>
     </div>
-  </section>
+    <div class="dk-rooms" id="dk-rooms" role="group" aria-label="방"></div>
+    <div class="dk-cards" id="dk-cards"></div>
+    <p class="dk-foot">LMNT Archive · 엘레멘트컴퍼니 내부 기록용</p>
+  </aside>
 
-  <section id="awards" class="hall" aria-labelledby="hall-title">
-    <div class="wrap center">
-      <h2 class="h-section" id="hall-title">awards hall<sup class="h-count" id="hall-count"></sup></h2>
-    </div>
+  <main class="dk-main" id="dk-main">
+    <div id="dk-home">
+      <section class="dk-panel dk-ring-panel" aria-label="archive">
+        <div class="dk-cap"><span>archive</span><span class="dk-mute">7 rooms</span></div>
+        <div class="dk-ring" id="dk-ring"><p class="dk-ring-core" id="dk-ring-core"></p></div>
+      </section>
+      <section class="dk-panel dk-hall" id="dk-hall" aria-label="awards hall">
+        <div class="dk-cap"><span>awards hall<sup class="h-count" id="hall-count"></sup></span><a class="dk-mute" href="#awards">Awards ›</a></div>
     <div class="flow-viewport">
       <div class="flow" id="flow" role="listbox" aria-label="수상작" tabindex="0"></div>
       <div class="flow-caption" aria-live="polite">
@@ -54,12 +48,9 @@
         <div class="pager-dots" id="flow-pager" role="group" aria-label="수상작 넘기기"></div>
       </div>
     </div>
-  </section>
-
-  <section class="by-award" aria-labelledby="by-award-title">
-    <div class="wrap">
-      <h2 class="h-section" id="by-award-title">by award</h2>
-    </div>
+      </section>
+      <section class="dk-panel by-award" aria-label="by award">
+        <div class="dk-cap"><span>by award</span></div>
     <div class="card-rail" id="card-rail">
       <div class="card-track" id="card-track"></div>
     </div>
@@ -69,18 +60,51 @@
         <button id="rail-next" aria-label="다음 카드"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
+      </section>
+    </div>
+    <div id="dk-detail" hidden></div>
+    <div id="dk-awards" class="dk-awards" hidden>
+      <a class="dk-pill dk-back" href="#">← Back</a>
+      <div class="dk-panel dk-awards-panel">
+  <section class="room-hero">
+    <div class="wrap">
+      <h1 class="h-hero">awards</h1>
+      <div class="seg" role="group" aria-label="보기" id="views">
+        <button aria-pressed="true" data-view="project">Project</button>
+        <button aria-pressed="false" data-view="award">Award</button>
+        <button aria-pressed="false" data-view="year">Year</button>
+      </div>
+    </div>
   </section>
 
+  <section class="feature" id="feature" aria-label="최근 수상"></section>
 
-</main>
-
-<footer class="footer">
-  <div class="wrap-narrow">
-    <span>LMNT Archive · 엘레멘트컴퍼니 내부 기록용</span>
-    <span id="updated"></span>
+  <div class="room-main">
+    <div id="groups"></div>
+    <section class="singles" id="singles" aria-labelledby="singles-title">
+      <h2 id="singles-title">single entries</h2>
+      <p class="group-sub">수상이 한 건씩인 프로젝트와 수상</p>
+      <div class="masonry" id="singles-list"></div>
+    </section>
   </div>
-</footer>
+      </div>
+    </div>
+  </main>
+</div>
 
+<div class="dk-all" id="dk-allview" hidden>
+  <div class="dk-allbar">
+    <input class="dk-search" id="dk-q" type="search" placeholder="I want to see… — 제목, 매체, 프로젝트" autocomplete="off">
+    <div class="dk-filters" id="dk-filters"></div>
+    <div class="dk-toggle" role="group" aria-label="보기">
+      <button class="dk-pill" data-mode="grid" aria-pressed="true">Grid</button>
+      <button class="dk-pill" data-mode="list" aria-pressed="false">List</button>
+    </div>
+    <button class="dk-close" id="dk-close" aria-label="닫기">×</button>
+  </div>
+  <div class="dk-grid" id="dk-grid"></div>
+  <div class="dk-list" id="dk-list" hidden><table class="cat-table"><thead><tr><th>유형</th><th>날짜</th><th>제목</th><th>출처</th></tr></thead><tbody id="dk-tbody"></tbody></table></div>
+</div>
 
 <div class="modal" id="award-modal" aria-hidden="true">
   <div class="modal-scrim" data-close></div>
@@ -93,8 +117,20 @@
   </div>
 </div>
 
-<script src="assets/js/config.js?v=26120918389"></script>
-<script src="assets/js/common.js?v=26120918389"></script>
-<script src="assets/js/main.js?v=26120918389"></script>
+<div class="modal" id="info-modal" aria-hidden="true">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <button class="modal-close" data-close aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="modal-eyebrow" id="info-eyebrow"></p>
+    <p class="modal-title" id="info-title"></p>
+    <div class="modal-body" id="info-body"></div>
+  </div>
+</div>
+
+<script src="assets/js/config.js?v=26120918553"></script>
+<script src="assets/js/common.js?v=26120918553"></script>
+<script src="assets/js/main.js?v=26120918553"></script>
+<script src="assets/js/awards.js?v=26120918553"></script>
+<script src="assets/js/desk.js?v=26120918553"></script>
 </body>
 </html>

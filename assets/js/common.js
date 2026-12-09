@@ -178,7 +178,7 @@ window.LMNT = window.LMNT || {};
     box.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSearch(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !box.hidden) closeSearch();
-      if (e.key === '/' && box.hidden && !/input|textarea/i.test((e.target.tagName || ''))) { e.preventDefault(); openSearch(); }
+      if (e.key === '/' && box.hidden && !/input|textarea/i.test((e.target.tagName || ''))) { e.preventDefault(); L.openSearch(); }
     });
     document.querySelectorAll('.nav-search').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); openSearch(); }, true);

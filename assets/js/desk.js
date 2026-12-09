@@ -82,16 +82,21 @@
         (related.length ? '<section class="dk-panel dk-rel"><p class="dk-mute dk-small">Related records</p>' + related.map(function (x) {
           return '<a class="dk-rel-row" href="#r=' + esc(x.code) + '"><span>' + esc(x.title) + '</span><span class="dk-mute">' + esc(x.source) + ' · ' + esc(x.date) + '</span></a>';
         }).join('') + '</section>' : '');
-      home.hidden = true; detail.hidden = false;
+      home.hidden = true; detail.hidden = false; document.getElementById('dk-awards').hidden = true;
       window.scrollTo({ top: 0 });
       markActive();
     }
+    var awardsView = document.getElementById('dk-awards'), awardsBtn = document.getElementById('dk-awards-btn');
     function route() {
-      var m = location.hash.match(/^#r=(.+)$/);
-      if (m) showRecord(decodeURIComponent(m[1])); else { detail.hidden = true; home.hidden = false; markActive(); }
+      var h = location.hash, m = h.match(/^#r=(.+)$/);
+      var onAwards = h === '#awards';
+      awardsView.hidden = !onAwards;
+      awardsBtn.setAttribute('aria-pressed', onAwards ? 'true' : 'false');
+      if (m) { awardsView.hidden = true; showRecord(decodeURIComponent(m[1])); }
+      else { detail.hidden = true; home.hidden = onAwards; markActive(); if (onAwards) window.scrollTo({ top: 0 }); }
+      if (h === '#all') { history.replaceState(null, '', location.pathname); openAll(); }
     }
     window.addEventListener('hashchange', route);
-    route();
 
     /* ---------- right: the archive ring ---------- */
     buildRing(recs, rooms, setRoom);
@@ -116,6 +121,7 @@
         return '<tr><td class="c-muted">' + esc(r.type) + '</td><td class="c-muted">' + esc(r.date) + '</td><td class="c-title"><a href="#r=' + esc(r.code) + '" data-close-all>' + esc(r.title) + '</a></td><td class="c-src">' + esc(r.source) + '</td></tr>';
       }).join('');
     }
+    L.openSearch = openAll;  // '/' opens the full view with its search box
     function openAll() { allView.hidden = false; document.body.classList.add('has-modal'); drawAll(); setTimeout(function () { q.focus(); }, 30); }
     function closeAll() { allView.hidden = true; document.body.classList.remove('has-modal'); }
     document.getElementById('dk-all').addEventListener('click', openAll);
@@ -135,6 +141,7 @@
       allView.querySelectorAll('.dk-toggle button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       drawAll();
     });
+    route();
   });
 
   /* The ring: every record as a tile, gathered by room around a circle, turning slowly.
@@ -161,7 +168,7 @@
       lab.className = 'dk-room';
       lab.innerHTML = '<span class="dk-room-name">' + L.esc(rm.name) + ' <span class="room-count">' + mine.length + '</span></span><span class="dk-mute">' + L.esc(rm.en || '') + '</span>';
       lab.addEventListener('click', function () {
-        if (rm.href && rm.href.indexOf('awards') === 0) location.href = rm.href; else { onRoom(rm.name); document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (rm.href === '#awards') location.hash = 'awards'; else { onRoom(rm.name); document.getElementById('dk-nav').scrollTo({ top: 0, behavior: 'smooth' }); }
       });
       lab.addEventListener('mouseenter', function () { focus = ri; });
       lab.addEventListener('mouseleave', function () { focus = null; });

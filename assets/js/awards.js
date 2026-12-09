@@ -27,7 +27,7 @@
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       view = b.getAttribute('data-view');
-      history.replaceState(null, '', '?view=' + view);
+      history.replaceState(null, '', '?view=' + view + location.hash);
       render();
       // Jump straight to the list that changed, below the Latest block.
       var list = document.getElementById('groups');

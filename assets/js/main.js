@@ -426,7 +426,7 @@
           '<div><p class="modal-row-title">' + esc(L.projectName(r)) + '</p>' +
           '<p class="modal-row-sub">' + esc(L.awardLine(r)) + '</p></div></' + tag + '>';
       }).join('');
-      document.getElementById('modal-more').href = 'awards.html?view=award#' + a.key;
+      document.getElementById('modal-more').href = '#awards';
       L.openModal(modal, opener);
     }
     modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) L.closeModal(modal); });
